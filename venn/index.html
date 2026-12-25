@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="겹치는 사람은 딱 한 번만 세어요. 두 원을 직접 겹치고 합치며 눈으로 이해하는 벤다이어그램 모션 활동지 · With 마이찡">
+<title>With 마이찡 · 벤다이어그램 모션</title>
+<style>
+/* ==========================================================================
+   디자인 노트 — With 마이찡 블로그 배포용 (공개 체험판)
+   - 기준: 'With 마이찡' 스펙트럼 리본 시그니처
+     (downloads/with_myjjing_sig_final.png · memory/topics/myjjing-blog/docs/brand-design.md)
+   - 헤더: 로열 네이비 #0A2A66 → 오션 블루 #0D8ABC 그라데이션 + 화이트·민트 기하 패싯
+     + 마이찌우 로고(파란 후디, 입을 다문 미소) base64 WebP
+   - 헤더 바로 아래 5색 스펙트럼 리본 스트립(순서 고정)
+   - 바탕 순백 #FFFFFF, 글씨 Pretendard Black/Bold, 고대비
+   - 스토리 카드는 접었다 펼 수 있는 가벼운 카드 1장 + 사용 순서 3개 칩
+   - 공개 체험판: 브라우저에 아무것도 저장하지 않는다(새 방문자는 언제나 깨끗한 상태)
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --white:#FFFFFF; --surface:#F5F8FC;
+  --navy:#0B2C6B; --navy-deep:#081E4A; --ink2:#2B4263;
+  --ocean:#0069B4; --sky:#008AC7; --mint:#11998E; --lime:#4C9A2A;
+  --lime-deep:#3B7A1E; --mint-deep:#0A6E64; --mint-line:#0E9E91;
+  --slate:#5B6B80; --slate-text:#475569;
+  --coral:#D9480F; --coral-deep:#B33A0C;
+  --line:#C5D7E8; --line-soft:#DCE7F2;
+  --soft-navy:#E6EEF9; --soft-ocean:#E2F0FB; --soft-sky:#E0F3FC;
+  --soft-mint:#E0F5F3; --soft-lime:#E9F5E3; --soft-coral:#FFF1E6;
+  --grad-head: linear-gradient(118deg, #0A2A66 0%, #0B3D86 40%, #0D8ABC 100%);
+  --shadow: 0 10px 26px rgba(11,44,107,.10), 0 2px 6px rgba(11,44,107,.06);
+  --font-read:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-disp:'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+body{
+  margin:0; background:var(--white); color:var(--navy);
+  font-family:var(--font-read); font-weight:500;
+  font-size:clamp(17px, 4.55vw, 19px); line-height:1.6;
+  letter-spacing:-0.01em; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button{font:inherit; color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--sky); outline-offset:2px}
+.tabpanel[hidden]{display:none}
+img,svg{max-width:100%}
+
+/* ---------- brand header (With 마이찡 스펙트럼 리본 시그니처) ---------- */
+.hero{position:relative; overflow:hidden; background:var(--grad-head); color:#fff}
+.hero-facets{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.hero-inner{position:relative; max-width:1080px; margin:0 auto; padding:16px 18px 18px; display:flex; align-items:center; gap:10px 14px}
+.hero-txt{flex:1 1 auto; min-width:0}
+.hero-badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:7px}
+.hero-badge{display:inline-flex; align-items:center; font-weight:800; font-size:clamp(12.5px,3.3vw,14.5px); color:#fff; background:rgba(255,255,255,.16); border:1.5px solid rgba(255,255,255,.34); border-radius:999px; padding:1px 12px; line-height:1.6; white-space:nowrap; letter-spacing:.01em}
+.hero-badge.mint{background:#DFF6F2; color:#0A5B54; border-color:#DFF6F2}
+.hero h1{font-family:var(--font-disp); font-weight:900; font-size:clamp(29px,7.8vw,44px); line-height:1.1; color:#fff; letter-spacing:-0.02em; text-shadow:0 2px 10px rgba(4,20,52,.25)}
+.hero-sub{font-size:clamp(15.5px,4vw,19px); font-weight:700; color:#CFEFF7; margin-top:5px; letter-spacing:-0.01em}
+.hero-mascot{flex:none; display:block; width:clamp(78px,21vw,102px); height:auto; filter:drop-shadow(0 6px 12px rgba(3,18,48,.38))}
+.ribbon5{display:grid; grid-template-columns:repeat(5,1fr); height:10px}
+.ribbon5 i{display:block}
+.ribbon5 i:nth-child(1){background:#0B2C6B}
+.ribbon5 i:nth-child(2){background:#0069B4}
+.ribbon5 i:nth-child(3){background:#008AC7}
+.ribbon5 i:nth-child(4){background:#11998E}
+.ribbon5 i:nth-child(5){background:#4C9A2A}
+.dots{display:inline-flex; gap:4px}
+.dots i{display:block; width:9px; height:9px; border-radius:50%}
+.d1{background:#0B2C6B}.d2{background:#0069B4}.d3{background:#008AC7}.d4{background:#11998E}.d5{background:#4C9A2A}
+
+/* ---------- tabs ---------- */
+.tabbar{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.95); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1.5px solid var(--line-soft); padding:8px 12px}
+.tabs{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; background:#E9F0F8; padding:5px; border-radius:999px}
+.tab-btn{min-height:56px; border:2px solid transparent; background:transparent; border-radius:22px; font-weight:800; font-size:clamp(15px,4vw,18px); color:var(--navy); cursor:pointer; padding:4px 4px; line-height:1.18; white-space:normal; word-break:keep-all; touch-action:manipulation; transition:background .2s, color .2s, box-shadow .2s}
+.tab-btn[aria-selected="true"]{background:var(--navy); color:#fff; box-shadow:0 4px 12px rgba(16,42,92,.28)}
+.tab-btn:active{transform:scale(.985)}
+.tab-btn .nw{white-space:nowrap}
+
+/* ---------- layout ---------- */
+.main{max-width:1080px; margin:0 auto; padding:14px 16px 6px}
+.stack{display:flex; flex-direction:column; gap:12px; min-width:0}
+.v1-layout,.t2-layout,.lab-grid{display:grid; gap:12px; margin-top:12px; grid-template-columns:minmax(0,1fr)}
+.v1-top{display:flex; justify-content:center}
+@media (min-width:960px){
+  .v1-layout,.t2-layout{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:22px; align-items:start}
+  .lab-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:22px; align-items:start}
+}
+
+/* ---------- cards, stage, buttons ---------- */
+.stage{background:var(--surface); border:2px solid var(--line); border-radius:26px; padding:6px 6px 4px; box-shadow:var(--shadow); min-width:0}
+.venn-svg{display:block; width:100%; height:auto; max-width:660px; margin:0 auto; user-select:none; -webkit-user-select:none; touch-action:manipulation}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:54px; padding:0 16px; border-radius:18px; font-weight:800; font-size:clamp(17px,4.4vw,19px); cursor:pointer; border:2.5px solid transparent; touch-action:manipulation; white-space:nowrap; transition:transform .12s, box-shadow .15s, background .15s}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn.primary{background:linear-gradient(180deg,#0B3D86 0%,#0B2C6B 100%); color:#fff; box-shadow:0 6px 14px rgba(16,42,92,.28)}
+.btn.ghost{background:#fff; color:var(--navy); border-color:var(--navy)}
+.btn[disabled]{opacity:.4; pointer-events:none}
+.btn-row{display:grid; gap:8px}
+.btn-row.two{grid-template-columns:1fr 1fr}
+.btn-row.four{grid-template-columns:1fr 1fr}
+
+/* ---------- segmented toggle ---------- */
+.seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#E9F0F8; border-radius:22px; padding:5px; width:100%; max-width:540px; margin:0 auto}
+.seg-btn{min-height:54px; border:2px solid transparent; background:transparent; border-radius:17px; font-weight:800; font-size:clamp(15.5px,4.1vw,18px); color:var(--navy); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.22; padding:4px 4px; touch-action:manipulation}
+.seg-btn small{font-size:13px; font-weight:700; color:var(--ink2)}
+.seg-btn.active{background:#fff; border-color:var(--navy); box-shadow:0 3px 8px rgba(16,42,92,.18)}
+.seg-btn.active small{color:var(--ocean)}
+
+/* ---------- callout ---------- */
+.callout{display:flex; align-items:center; gap:10px; border-radius:18px; padding:11px 13px; font-weight:800; font-size:clamp(17px,4.5vw,20px); line-height:1.35; border:2.5px solid transparent; min-height:58px; transition:background .25s, border-color .25s, color .25s}
+.callout .cico{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-family:var(--font-disp); font-size:20px; line-height:1; color:#fff}
+.callout.warn{background:var(--soft-coral); border-color:var(--coral); color:var(--coral-deep)}
+.callout.warn .cico{background:var(--coral-deep)}
+.callout.good{background:var(--soft-mint); border-color:var(--mint); color:#074B46}
+.callout.good .cico{background:var(--mint-deep)}
+.callout.info{background:var(--soft-ocean); border-color:#8CC0EE; color:#0B3D74}
+.callout.info .cico{background:var(--ocean)}
+
+/* ---------- equation box ---------- */
+.eq-box{background:#fff; border:2.5px solid var(--navy); border-radius:22px; padding:14px 12px; box-shadow:0 8px 20px rgba(16,42,92,.08)}
+.eq-line{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:2px 9px; font-family:var(--font-disp); font-weight:400; font-size:clamp(27px,7vw,36px); line-height:1.28; color:var(--navy)}
+.eq-line b{font-weight:400}
+.eq-line .op{color:#8FA4BF}
+.t-ocean{color:var(--ocean)} .t-lime{color:var(--lime-deep)} .t-mint{color:var(--mint-deep)} .t-navy{color:var(--navy)} .t-coral{color:var(--coral-deep)}
+.eq-note{display:block; text-align:center; font-weight:800; font-size:clamp(16px,4.1vw,18px); line-height:1.4; margin-top:4px}
+.eq-note.warn{color:var(--coral-deep)}
+.eq-note.info{color:var(--ink2)}
+.eq-sub{text-align:center; font-weight:700; font-size:clamp(16px,4.1vw,18px); color:var(--ink2); margin-top:6px; line-height:1.45}
+.eq-sub.warn{color:var(--coral-deep); font-weight:800}
+.eq-face{display:none}
+#v1-eqbox:not(.is-merged) .eq-face.eq-sep{display:block; animation:eqIn .3s ease-out}
+#v1-eqbox.is-merged .eq-face.eq-merged{display:block; animation:eqIn .3s ease-out}
+.eq-merged .eq-line.small2{font-size:clamp(21px,5.2vw,26px); margin-top:6px}
+.eq-panel{display:none}
+.eq-panel.on{display:block; animation:eqIn .35s ease-out}
+.eq-panel .eq-line + .eq-sub{margin-top:8px}
+@keyframes eqIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.eq-bigline{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:2px 9px; font-family:var(--font-disp); font-size:clamp(28px,7.4vw,38px); line-height:1.25; color:var(--navy)}
+.eq-bigline.huge{font-size:clamp(31px,8.6vw,44px)}
+.eq-bigline .answer{color:var(--mint-deep); background:var(--soft-mint); border-radius:16px; padding:0 12px; border:2.5px solid var(--mint)}
+.eq-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:6px}
+.pill{display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:clamp(16px,4.1vw,18px); border-radius:999px; padding:4px 13px; border:2px solid transparent; white-space:nowrap}
+.pill.big{font-family:var(--font-disp); font-weight:400; font-size:clamp(20px,5.2vw,24px); padding:4px 14px; border-radius:16px}
+.pill.ocean{background:var(--soft-ocean); color:var(--ocean); border-color:#9CC5E8}
+.pill.lime{background:var(--soft-lime); color:var(--lime-deep); border-color:#A9D48C}
+.pill.mint{background:var(--soft-mint); color:var(--mint-deep); border-color:#7FD6CD}
+.pill.navy{background:var(--soft-navy); color:var(--navy); border-color:#A9C0E0}
+.method-switch{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+.method-btn{min-height:50px; border-radius:16px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:clamp(15px,3.9vw,17px); color:var(--navy); cursor:pointer; padding:4px 6px; line-height:1.25; touch-action:manipulation}
+.method-btn.active{background:var(--navy); color:#fff; border-color:var(--navy); box-shadow:0 4px 10px rgba(16,42,92,.25)}
+.mline{font-family:var(--font-disp); font-size:clamp(25px,6.4vw,33px); line-height:1.3; text-align:center; color:var(--navy); border-radius:16px; padding:4px 8px; border:2.5px dashed transparent; margin-top:6px}
+.mline b{font-weight:400; color:var(--mint-deep)}
+.mline.mA{color:var(--navy)}
+.mline.mA.on{background:var(--soft-ocean); border-color:var(--ocean); border-style:solid}
+.mline.mB.on{background:var(--soft-mint); border-color:var(--mint); border-style:solid}
+.check-strip{margin-top:10px; text-align:center; font-weight:800; font-size:clamp(16.5px,4.2vw,18.5px); color:#074B46; background:var(--soft-mint); border:2px solid #8EDCD4; border-radius:16px; padding:8px 10px; line-height:1.45}
+
+/* ---------- slider ---------- */
+.slider-block{padding:2px 2px 0}
+.sl-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:800; font-size:clamp(17px,4.4vw,19px); color:var(--navy)}
+.sl-val{font-family:var(--font-disp); font-size:clamp(22px,5.6vw,26px); color:var(--ocean); line-height:1}
+.sl-range{-webkit-appearance:none; appearance:none; display:block; width:100%; height:48px; margin:0; background:transparent; cursor:pointer; touch-action:manipulation; --p:0%; --fill1:#0069B4; --fill2:#11998E}
+.sl-range:focus-visible{outline:3px solid var(--sky); outline-offset:2px; border-radius:14px}
+.sl-range::-webkit-slider-runnable-track{height:16px; border-radius:999px; background:linear-gradient(90deg, var(--fill1) 0%, var(--fill2) var(--p), #D5E2F0 var(--p), #D5E2F0 100%)}
+.sl-range::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:34px; height:34px; border-radius:50%; background:#fff; border:5px solid var(--navy); margin-top:-9px; box-shadow:0 3px 8px rgba(16,42,92,.35)}
+.sl-range::-moz-range-track{height:16px; border-radius:999px; background:#D5E2F0}
+.sl-range::-moz-range-progress{height:16px; border-radius:999px; background:linear-gradient(90deg, var(--fill1), var(--fill2))}
+.sl-range::-moz-range-thumb{width:26px; height:26px; border-radius:50%; background:#fff; border:5px solid var(--navy)}
+.sl-ends{display:flex; justify-content:space-between; font-weight:700; font-size:15px; color:var(--ink2); margin-top:-2px}
+
+/* ---------- tab1 extras ---------- */
+.legend{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.lg{display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:clamp(15px,3.9vw,17px); background:var(--surface); border:1.5px solid var(--line); border-radius:999px; padding:6px 13px 6px 10px; white-space:nowrap; color:var(--navy)}
+.dot{width:14px; height:14px; border-radius:50%; display:inline-block; flex:none}
+.dot.ocean{background:#0069B4}.dot.lime{background:#63B33A}.dot.mint{background:#11998E}.dot.slate{background:#5B6B80}.dot.navy{background:#0B2C6B}.dot.coral{background:#D9480F}
+.hint-line{font-size:clamp(16px,4.1vw,18px); font-weight:600; color:var(--ink2); text-align:center; line-height:1.5}
+.hint-line b{color:var(--navy); font-weight:800}
+.note-box{background:var(--soft-ocean); border:2px solid #B8D6F1; border-radius:20px; padding:12px 14px; font-size:clamp(16px,4.05vw,18px); color:#123B66; line-height:1.55}
+.note-box b{display:block; color:var(--navy); font-weight:800; margin-bottom:2px}
+.round-note{background:var(--surface); border:2px dashed var(--line); border-radius:18px; padding:10px 13px; font-weight:700; font-size:clamp(15.5px,3.95vw,17.5px); color:var(--ink2); line-height:1.5}
+
+/* ---------- SVG shared text ---------- */
+.venn-svg text{font-family:var(--font-read)}
+.sv-total{font-family:var(--font-read); font-weight:800; font-size:13.5px; fill:var(--navy); letter-spacing:-0.01em}
+.sv-clbl{font-family:var(--font-disp); font-weight:400; font-size:17.5px; letter-spacing:-0.01em}
+.sv-out{font-family:var(--font-read); font-weight:800; font-size:15px; fill:var(--ink2)}
+.plate-bg{fill:#fff; fill-opacity:.95; stroke:#B9CDE3; stroke-width:2}
+.plate-cap{font-family:var(--font-read); font-weight:800; font-size:12.5px}
+.plate-num{font-family:var(--font-disp); font-weight:400; font-size:22px; fill:var(--navy)}
+.cap-ocean{fill:#0069B4}.cap-lime{fill:#3B7A1E}.cap-mint{fill:#0A6E64}.cap-navy{fill:#0B2C6B}.cap-slate{fill:#475569}
+.p-ocean .plate-bg{stroke:#0069B4}
+.p-lime .plate-bg{stroke:#3B7A1E}
+.p-mint .plate-bg{stroke:#11998E; fill:#F0FBF9}
+
+/* ---------- tab1 tokens ---------- */
+#v1-tokens .tok{cursor:pointer}
+.tok-hit{fill:transparent; pointer-events:all}
+.tok-body{stroke:#fff; stroke-width:2.4}
+.tok-num{font-family:var(--font-disp); font-weight:400; font-size:15.5px; text-anchor:middle; pointer-events:none}
+.tok-badge{font-family:var(--font-read); font-weight:800; font-size:11px; fill:#074F4A; text-anchor:middle; opacity:0; pointer-events:none; paint-order:stroke; stroke:#fff; stroke-width:3.4px; stroke-linejoin:round}
+#v1.v1-badge .tok-badge{opacity:1}
+.tok-left .tok-body{fill:#0069B4}
+.tok-left .tok-num{fill:#fff}
+.tok-right .tok-body{fill:#63B33A}
+.tok-right .tok-num{fill:#0B2C4A}
+.tok-both .tok-body{fill:#1FB3A4; fill-opacity:.86; transition:fill-opacity .25s ease}
+#v1.v1-bothfull .tok-both .tok-body{fill-opacity:1}
+.tok-both .tok-num{fill:#04241F}
+.tok-none .tok-body{fill:#5B6B80}
+.tok-none .tok-num{fill:#fff}
+.tok-both .tok-body{stroke:#fff; stroke-width:2.4}
+.tok-in{transform-box:fill-box; transform-origin:center}
+.tok-pop .tok-in{animation:tokPop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tokPop{0%{transform:scale(.55)} 60%{transform:scale(1.16)} 100%{transform:scale(1)}}
+.halo-ring{transform-box:fill-box; transform-origin:center; animation:haloRing 1.7s ease-out infinite}
+@keyframes haloRing{0%{transform:scale(1); opacity:.95} 100%{transform:scale(1.65); opacity:0}}
+
+/* ---------- tab2 steps ---------- */
+.step-head{display:flex; flex-direction:column; gap:2px}
+.step-chip{display:inline-flex; align-self:flex-start; font-family:var(--font-disp); font-size:clamp(16px,4vw,18px); color:#fff; background:var(--navy); border-radius:999px; padding:1px 14px; line-height:1.5}
+.step-title{font-family:var(--font-disp); font-weight:400; font-size:clamp(25px,6.4vw,34px); line-height:1.22; color:var(--navy)}
+.step-desc{font-size:clamp(16.5px,4.25vw,18.5px); font-weight:600; color:var(--ink2); line-height:1.55; margin-top:4px}
+.step-dots{display:flex; gap:8px; justify-content:space-between}
+.sdot{flex:1 1 0; min-height:50px; border-radius:16px; border:2.5px solid var(--line); background:#fff; font-family:var(--font-disp); font-size:22px; color:var(--navy); cursor:pointer; touch-action:manipulation; line-height:1; padding:0}
+.sdot.done{background:var(--soft-ocean); border-color:#9CC5E8; color:var(--ocean)}
+.sdot.active{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 4px 10px rgba(16,42,92,.25)}
+.t2-slider{margin-top:2px; padding:4px 8px 2px}
+#v2wrap .t2-tint{transition:opacity .65s ease}
+#v2wrap.is-outside .t2-tint{opacity:1}
+#v2wrap .t2-regions{opacity:0; transform:scale(.93); transform-box:fill-box; transform-origin:center; transition:opacity .42s ease .04s, transform .46s cubic-bezier(.2,1.35,.4,1) .04s; pointer-events:none}
+#v2wrap.is-split .t2-regions{opacity:1; transform:none}
+#v2wrap .t2-totals{transition:opacity .28s ease}
+#v2wrap.is-split .t2-totals{opacity:0}
+#v2wrap .t2-plate-move{transition:transform .4s cubic-bezier(.2,1.1,.4,1); transform-box:fill-box; transform-origin:center}
+#v2wrap.is-two .t2-plate-move{transform:translateY(-30px)}
+#v2wrap .t2-outplate{opacity:0; transition:opacity .5s ease .12s}
+#v2wrap.is-outside .t2-outplate{opacity:1}
+#v2wrap .t2-out-in{transform-box:fill-box; transform-origin:center}
+#v2wrap.is-outside .t2-out-in{animation:platePop .6s cubic-bezier(.2,1.4,.4,1) .15s both}
+#v2wrap .plate-in{transform-box:fill-box; transform-origin:center}
+#v2wrap.m-A .t2-reg.plate-lens .plate-in{animation:platePop .95s ease .05s 2}
+#v2wrap.m-B .t2-reg.plate-l .plate-in{animation:platePop .8s ease .05s 1}
+#v2wrap.m-B .t2-reg.plate-lens .plate-in{animation:platePop .8s ease .28s 1}
+#v2wrap.m-B .t2-reg.plate-r .plate-in{animation:platePop .8s ease .5s 1}
+@keyframes platePop{0%{transform:scale(1)} 45%{transform:scale(1.14)} 100%{transform:scale(1)}}
+.ghost-num{font-family:var(--font-disp); font-weight:400; font-size:20px; fill:var(--coral-deep); text-anchor:middle}
+.rule-banner{margin-top:16px; display:flex; align-items:center; gap:12px; background:linear-gradient(115deg, #0B2C6B 0%, #0B2C6B 35%, #0069B4 78%, #0D8ABC 100%); color:#fff; border-radius:24px; padding:16px 18px; box-shadow:0 10px 22px rgba(16,42,92,.25)}
+.rb-badge{flex:none; width:46px; height:46px; border-radius:50%; background:#22B3A5; color:#063E39; display:grid; place-items:center; font-family:var(--font-disp); font-size:27px; line-height:1}
+.rule-banner p{font-family:var(--font-disp); font-size:clamp(22px,5.5vw,31px); line-height:1.3; letter-spacing:-0.01em}
+
+/* ---------- tab3 quiz ---------- */
+.t3-head{display:flex; align-items:center; justify-content:space-between; gap:8px 10px; flex-wrap:wrap}
+.sec-title{font-family:var(--font-disp); font-weight:400; font-size:clamp(25px,6.2vw,33px); color:var(--navy); line-height:1.2}
+.sec-title span{color:var(--ocean)}
+.t3-progress{font-weight:800; font-size:clamp(15.5px,4vw,18px); color:var(--navy); background:var(--soft-mint); border:2px solid #8EDCD4; border-radius:999px; padding:4px 14px; white-space:nowrap}
+.t3-progress b{font-family:var(--font-disp); font-weight:400; font-size:1.3em; color:var(--mint-deep); padding:0 1px}
+.sec-desc{font-size:clamp(16.5px,4.2vw,18px); font-weight:600; color:var(--ink2); margin-top:4px; line-height:1.55}
+.sec-desc b{color:var(--navy); font-weight:800}
+.quiz-grid{display:grid; gap:14px; margin-top:12px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){ .quiz-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.quiz-card{position:relative; background:#fff; border:2.5px solid var(--line); border-radius:24px; padding:14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; overflow:hidden; min-width:0}
+.quiz-card.done{border-color:var(--mint); box-shadow:0 10px 24px rgba(30,182,168,.20)}
+.quiz-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.quiz-no{font-family:var(--font-disp); font-size:clamp(21px,5.2vw,25px); color:var(--navy); line-height:1.1}
+.quiz-level{font-weight:800; font-size:14.5px; border-radius:999px; padding:1px 12px; color:#fff; line-height:1.5}
+.lv-1{background:#0069B4}.lv-2{background:#0A6E64}.lv-3{background:#B33A0C}
+.quiz-done{margin-left:auto; font-weight:800; font-size:15px; color:#074B46; background:var(--soft-mint); border:2px solid var(--mint); border-radius:999px; padding:1px 12px; line-height:1.5; white-space:nowrap}
+.quiz-done[hidden]{display:none}
+.quiz-text{font-size:clamp(17px,4.45vw,19px); font-weight:600; line-height:1.64; color:var(--navy)}
+.quiz-text b.n{font-weight:800; padding:1px 6px; border-radius:8px; white-space:nowrap}
+b.n.navy{background:var(--soft-navy); color:var(--navy)}
+b.n.ocean{background:var(--soft-ocean); color:var(--ocean)}
+b.n.lime{background:var(--soft-lime); color:var(--lime-deep)}
+b.n.mint{background:var(--soft-mint); color:var(--mint-deep)}
+.quiz-ask{font-weight:800; color:var(--navy); white-space:nowrap}
+.q-venn{background:var(--surface); border:2px solid var(--line-soft); border-radius:18px; padding:4px}
+.q-svg{max-width:520px}
+.q-svg .plate-cap{font-size:11.5px}
+.q-svg .plate-num{font-size:19px}
+.q-svg .sv-total{font-size:12.5px}
+.q-svg .qplate .plate-bg{fill:#fff; fill-opacity:.95; stroke:#B9CDE3; stroke-width:2}
+.q-svg .qplate.p-ocean .plate-bg{stroke:#9CC5E8}
+.q-svg .qplate.p-lime .plate-bg{stroke:#A9D48C}
+.q-svg .qplate.p-mint .plate-bg{stroke:#7FD6CD}
+.q-svg .qplate.p-navy .plate-bg{stroke:#A9C0E0}
+.q-svg .qplate[data-state="ok"] .plate-bg{stroke:var(--mint-line); stroke-width:3; fill:#F0FBF9}
+.q-svg .qplate[data-state="bad"] .plate-bg{stroke:var(--coral); stroke-width:3; fill:#FFF3EA}
+.q-svg .q-sv-val.is-empty{fill:#5B6B80}
+.q-fields{display:flex; flex-direction:column; gap:8px}
+.q-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:var(--surface); border:2px solid var(--line); border-radius:16px; padding:6px 9px}
+.q-row.ok{background:#EEFAF8; border-color:#7FD6CD}
+.q-row.bad{background:#FFF4EA; border-color:#E08A5A}
+.q-name{display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:clamp(15.5px,4vw,17px); color:var(--navy); margin-right:auto; line-height:1.3}
+.q-name small{font-weight:700; color:#3A5478; font-size:.86em}
+.q-calc{display:flex; align-items:center; gap:6px; margin-left:auto}
+.q-scaf{font-family:var(--font-disp); font-size:clamp(18px,4.5vw,20px); color:var(--navy); white-space:nowrap; line-height:1.3}
+.q-in{width:76px; height:50px; border:2.5px solid var(--navy); border-radius:13px; background:#fff; text-align:center; font-family:var(--font-disp); font-size:25px; color:var(--navy); padding:0 4px; -webkit-appearance:none; appearance:none; line-height:1}
+.q-in::placeholder{color:#5B6B80}
+.q-in:focus{outline:3px solid var(--sky); outline-offset:1px}
+.q-row.ok .q-in{border-color:var(--mint-line); color:#074B46; background:#F3FCFB}
+.q-row.bad .q-in{border-color:#C2400D; color:#8F2A06; background:#FFF7F1}
+.q-unit{font-weight:800; font-size:17px}
+.q-mark{width:24px; text-align:center; font-weight:900; font-size:21px; line-height:1}
+.q-row.ok .q-mark{color:#0A857A}
+.q-row.bad .q-mark{color:var(--coral-deep)}
+.q-feedback{display:none; font-size:clamp(16px,4.1vw,18px); font-weight:700; line-height:1.5; border-radius:16px}
+.q-feedback.warn{display:flex; flex-direction:column; gap:5px; background:var(--soft-coral); border:2px solid #EE9A68; color:var(--coral-deep); padding:10px 13px}
+.q-feedback.ok{display:block; background:var(--soft-mint); border:2px solid var(--mint); color:#074B46; padding:10px 13px}
+.q-feedback .hint{display:block}
+.q-feedback .fb-sub{display:block; font-weight:700; color:#0B4F49; margin-top:2px}
+.q-actions{display:grid; grid-template-columns:1.25fr 1fr; gap:8px}
+.confetti-layer{position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:5}
+.confetti{position:absolute; display:block; width:9px; height:13px; border-radius:2.5px; opacity:0; animation:confettiFly .95s cubic-bezier(.15,.7,.35,1) forwards}
+@keyframes confettiFly{0%{transform:translate(-50%,-50%) rotate(0deg); opacity:1} 80%{opacity:1} 100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)); opacity:0}}
+
+/* ---------- tab3 lab ---------- */
+.lab{margin-top:26px; padding-top:16px; border-top:2px dashed var(--line)}
+.lab-controls{display:flex; flex-direction:column; gap:8px; min-width:0}
+.lab-row{background:#fff; border:2px solid var(--line); border-radius:18px; padding:6px 12px 2px}
+.lab-row-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.lab-row label{font-weight:800; font-size:clamp(16px,4.05vw,18px); color:var(--navy); line-height:1.35}
+.lab-val{font-family:var(--font-disp); font-size:clamp(21px,5.2vw,25px); color:var(--ocean); white-space:nowrap; line-height:1.2}
+.lab-note{font-size:14.5px; font-weight:700; color:var(--ink2); margin:0 0 2px 2px; line-height:1.4}
+.lab-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px}
+@media (min-width:600px){ .lab-stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.stat{background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:9px 12px; display:flex; flex-direction:column; gap:1px; min-width:0}
+.stat.a{background:var(--soft-ocean); border-color:#9CC5E8}
+.stat.b{background:var(--soft-lime); border-color:#A9D48C}
+.stat.m{background:var(--soft-mint); border-color:#7FD6CD}
+.stat.n{background:var(--soft-navy); border-color:#A9C0E0}
+.stat-cap{font-weight:800; font-size:14.5px; color:var(--ink2); line-height:1.3}
+.stat-num{font-family:var(--font-disp); font-size:clamp(23px,5.6vw,28px); color:var(--navy); line-height:1.2}
+.lab-formula{margin-top:10px; display:flex; flex-direction:column; gap:6px}
+.fline{font-size:clamp(16.5px,4.1vw,18px); font-weight:700; color:var(--ink2); line-height:1.45}
+.fline b{font-family:var(--font-disp); font-weight:400; font-size:1.25em; color:var(--navy); white-space:nowrap}
+
+/* ---------- footer ---------- */
+.footer{max-width:1080px; margin:18px auto 0; padding:18px 16px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center; color:var(--navy); border-top:2px solid var(--line-soft)}
+.footer-brand{display:inline-flex; align-items:center; gap:9px; font-weight:900; font-size:19px; letter-spacing:-0.01em; color:var(--navy)}
+.footer .dots i{width:11px; height:11px}
+.footer-link{font-weight:800; font-size:15.5px; color:var(--ocean); text-decoration:none; border-bottom:1.5px solid #9CC5E8; line-height:1.5}
+.footer-copy{font-weight:700; font-size:13.5px; color:var(--ink2)}
+
+/* ---------- phones: let each board use the full screen width ---------- */
+@media (max-width: 600px){
+  .tabpanel .stage{margin-left:-12px; margin-right:-12px; padding:4px 2px}
+  .t2-slider{padding:4px 12px 2px}
+}
+/* ---------- wide screens: keep equations on one line inside the side column ---------- */
+@media (min-width:960px){
+  .eq-line{font-size:33px}
+  .eq-merged .eq-line.small2{font-size:24px}
+  .eq-bigline{font-size:34px}
+  .eq-bigline.huge{font-size:40px}
+  .mline{font-size:31px}
+  .pill.big{font-size:23px}
+  .eq-sub{font-size:17.5px}
+}
+/* ---------- story strip ---------- */
+.story{max-width:1080px; margin:12px auto 0; padding:0 16px}
+.story details{background:linear-gradient(180deg,#F7FAFE 0%,#EEF5FC 100%); border:2px solid var(--line); border-radius:22px; overflow:hidden}
+.story summary{list-style:none; display:flex; align-items:center; gap:8px; padding:11px 14px; cursor:pointer; min-height:54px; touch-action:manipulation}
+.story summary::-webkit-details-marker{display:none}
+.story summary:focus-visible{outline:3px solid var(--sky); outline-offset:-3px; border-radius:20px}
+.story-k{flex:none; font-weight:800; font-size:13.5px; color:#fff; background:linear-gradient(120deg,#0B2C6B,#0069B4); border-radius:999px; padding:1px 11px; line-height:1.65; white-space:nowrap}
+.story-t{font-weight:900; font-size:clamp(17px,4.3vw,20px); color:var(--navy); letter-spacing:-0.02em; min-width:0}
+.story-chev{margin-left:auto; flex:none; width:30px; height:30px; border-radius:50%; background:#fff; border:1.5px solid var(--line); display:grid; place-items:center; color:var(--navy); font-weight:900; font-size:13px; line-height:1; transition:transform .2s}
+.story details[open] .story-chev{transform:rotate(180deg)}
+.story-body{padding:0 14px 13px}
+.story-q{margin:0; font-size:clamp(16px,4.1vw,18.5px); font-weight:600; line-height:1.62; color:var(--navy); background:#fff; border:1.5px solid var(--line-soft); border-left:4px solid var(--mint); border-radius:12px; padding:10px 12px}
+.story-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.story-pill{flex:1 1 0; min-height:46px; display:inline-flex; align-items:center; justify-content:center; border-radius:14px; border:2px solid transparent; font-weight:800; font-size:clamp(14px,3.75vw,16px); cursor:pointer; padding:4px 6px; white-space:nowrap; touch-action:manipulation; line-height:1.2}
+.story-pill:active{transform:scale(.98)}
+.story-pill.p1{background:var(--soft-ocean); color:#0B4C85; border-color:#A9CDEB}
+.story-pill.p2{background:var(--soft-mint); color:#0A5B54; border-color:#93D8D0}
+.story-pill.p3{background:var(--soft-lime); color:#2F6518; border-color:#B3D79B}
+
+/* ---------- quiz note + blog CTA ---------- */
+.t3-note{font-size:clamp(14.5px,3.7vw,16px); font-weight:700; color:var(--ink2); margin-top:4px; line-height:1.5}
+.cta{max-width:1080px; margin:24px auto 0; padding:0 16px}
+.cta-inner{position:relative; overflow:hidden; display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; background:var(--grad-head); color:#fff; border-radius:26px; padding:18px; box-shadow:0 12px 26px rgba(11,44,107,.22)}
+.cta-inner::after{content:""; position:absolute; right:-50px; top:-80px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.07); pointer-events:none}
+.cta-txt{flex:1 1 230px; min-width:0; position:relative}
+.cta-kicker{display:inline-block; font-weight:800; font-size:13.5px; background:rgba(255,255,255,.18); border:1.5px solid rgba(255,255,255,.32); padding:1px 11px; border-radius:999px; line-height:1.65}
+.cta-title{font-weight:900; font-size:clamp(19px,4.7vw,25px); line-height:1.32; letter-spacing:-0.02em; margin-top:7px}
+.cta-title b{color:#9DEBE2; font-weight:900}
+.cta-sub{font-size:clamp(15px,3.9vw,16.5px); font-weight:600; color:#CFEFF7; margin-top:4px; line-height:1.5}
+.cta-btn{position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:54px; padding:0 20px; border-radius:16px; background:#fff; color:var(--navy); font-weight:900; font-size:clamp(16.5px,4.2vw,18px); text-decoration:none; box-shadow:0 6px 16px rgba(4,20,52,.28); touch-action:manipulation}
+.cta-btn:active{transform:scale(.985)}
+@media (max-width:600px){ .cta-btn{width:100%} }
+@media (max-width:380px){ .tab-btn{font-size:14.5px} }
+
+/* ---------- brand type: Pretendard Black for titles & numbers ---------- */
+.hero h1,.callout .cico,.eq-line,.eq-line b,.eq-bigline,.pill.big,.mline,.mline b,.sl-val,.sv-clbl,.plate-num,.tok-num,.step-title,.sdot,.ghost-num,.rb-badge,.rule-banner p,.sec-title,.t3-progress b,.quiz-no,.q-in,.lab-val,.stat-num,.fline b{font-weight:900}
+.step-chip,.q-scaf{font-weight:800}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="hero-facets" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,0 360,0 190,190 0,190" fill="#FFFFFF" opacity=".06"/>
+    <polygon points="610,0 1000,0 1000,84 790,190 520,190" fill="#FFFFFF" opacity=".07"/>
+    <polygon points="770,0 1000,0 1000,170" fill="#11998E" opacity=".30"/>
+    <polygon points="210,190 400,64 510,190" fill="#FFFFFF" opacity=".05"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-txt">
+      <div class="hero-badges">
+        <span class="hero-badge">WITH 마이찡</span>
+        <span class="hero-badge mint">무료 체험 활동지</span>
+      </div>
+      <h1>벤다이어그램 모션</h1>
+      <p class="hero-sub">겹치는 사람은 딱 한 번만 세어요</p>
+    </div>
+    <img class="hero-mascot" src="data:image/webp;base64,UklGRhA1AABXRUJQVlA4WAoAAAAQAAAAxwAAzwAAQUxQSBsPAAAB8Ib9kyJZ8f+9I6NmjuEc+MBZ3N2dD7qKs8IHd3d3d133Xdzd3d3tCEfwgzvH4UxFxPvBdFd313TV52lETAC6sOC3N742iewb9/jfthsOpIR6rtiWRSf+bU1A65nIIneTOclwCzLuWApJABFJzUWkBkGAPT9n07DgpEMATWhZM01SYyRppsDcl/4YDUgaef0goHf4Qhs33mSDn8zTK+gvmaY6klTRf5aF1lnjOnoTRs7rV7hs5PdT2TSmTBr1zNVn7rjaXAAgqlIrkgqAYSvv9PsHx08lZ7KwcypJRlM2/+zxC7deCAA01QXRBGDRHa94K9g/2KrTPILNI9zz3Nn/u6fP36AXkExqgCiApQ977DuSdDMPth5sb5g5SY65cHUAmiouKTBkh9umkDRzlj/Mgux75uCFAE0VJhkwz3FjSeYWHLBuJL+5cAlAU1UpsOjFH5NmwYEdnpPTr1gFUKkiFcxz0nekObthGDnjiqUBrRxRYP9PSQt2yzByyoVzIEm1KLD+I2Qe7KpGjtwG0CrJMORcpwW7beTkpfNBK0MS1n6DYezG7vxgC4hUgwIHT2XObm20UwCtggxz3k4au7cHbxoO7X4ZVh9JC3bzyPnm8si6neJ33zFnt8/5xRrQriaK/Uhj9zd+vz2yLiaK8+jOKnTa9si6lijOowWr0cO3R9alRHEec1ZmhG+DrDspzqexQp1frwLtRhnOo7FSnRMXgHSfDAcwj2qh8emeJN0mw3aWB6vW+A9ol0lY9/sIVm/OvaFdRTDfJ3RWcMQ3iyF1EdGeB2isZOPjPUm6h+J05qzonEchdY2ETfOcVR3+7aKSukSS4R/QK4vGa6BdQnE5c1a45xtAu0LCJjRWGp9JqRtImmUMvdJo3BXaBRSn0ljtzrFDRQZckqUmeVQcjXtBB5ziMhqr3mOUykBLWGG6s/o9toAOuLtpNcD4ENLASrKeO2tgxMzVoQNKcRmtDtB4wcBKssy0YC0MvjcrBrLiX7R6QOdm0IEjGPFVRE0w/msgZTiMxprofH82yICR7JmoDQyuizRQEtbII2qD8VhkA0XxRxprxH2SBojI0PH0+hD8bG7IwEjYOII1Mrgm0sDIcCGtTjh3gg4MSU/Wje1TNiASlpjBWmk8HxBN5VNsR68VzmcXGQFApXwXMa8VZN83n714/nJAKhl6nqLXjIYz/jgrUqkEQz9k1I0IN/Ll+ZHKlLD0jPrRP/r4+ghJJVJsGc56mvOxpFKeDMfQagpzHgkt0yXM60r45MUllSbhDlpdYc7/QEsj8mSNifhmAaSSCIZ9TK8tNB4LLc0sn9YZ56sqpZm11kT8uBpSORKWnc6oLzQeAy3L5sY663wQ0o7Ulr1Za4MT54S0oZ0Jm+W1hpGvhtSGJRTS2hozGXXGeAC0FcUJU06Btrbw93XnjNaQ3uSoTFoRDPmYXmdyXousJbwQM9eU1NKsX9Qb59M9IsUEQ98ir4G2APS8VndeH4SWFvue/uMK0BYED9Lqzaghrais7W68I0mWpIjiP15rglNHtJLhCBqNV/YASJqaZDidee1JhVIa+gGddL6y5yKzomDCEhMialQG/JlOkk5OHvvorRsiNUDCwayzrSgw5K80NnQjybugjSQtMq3eTBkBaYbB2z5PY9NwTrp1baRGCct/H1FfnCOHFDliJNnHpkFetgyaSxr+Gp115tVBRdg/rEFwyvZASk0UVzJnvektstPDT987jjSS4VN/hiyhacJqZlFnct4GRcFBwzBs04fppPFM9KJgwg001pvLCymQAJxLC36zQEoFBAtPiag1xhMKQQSiCbezjy/2CAoq9qWx1jp/V6xhkvm/dt6JVOyymhPRtwpSS1CcRV4ALZL0mbrDT+eBtJZksR/4h0KC2SbQa43zKZE2QLL7uVcLC33HqDXGi6FoB+bZIKFownKsuc6t2tN6wtJWb4LfLwxpj6RWlmO9dT4LQftFmglGfMGoM8YDoe0TIBWY4x16jQlOXRSpfRg8J6SJDBlZayzuRUK7E5Yd/dWJyKQfFLfTaozzN9C2KQ5n8ERkTc6tM85XekU6sJnn5nsgNdqlzhi3g6LtCctPpZO7IwOQsJGztjpf603SPqD3PXoYD0UPIDJ0DL2mhOUbQNFBwUM0hs/cCQokXEGrKX08HYpOZjiDORlhx0JFZYvwWhJ9vClT6YhiexrJCJ6OLGHWiYx64RERefDGWSDoaMKqOYNk5DwNqvg381oRbGjnCwSdFcz2UQPSeDp65Rfh1RfN3Pnm9Lzvy+vXhQg6LfIQrUEYT4fqi2FVF7To5zl5RlpunTXmBhI6n+Ei5g0YxtMgh7LiLDiFdHeSnx0AAYCUUELF1vRGDOPpGPF5RFVFnudBXrjEuR+SjNGn/A+SpJQEpRQsNJ3RiGE8GafSqqrhs9sAmOt/d//N8kMARYkFQ0bSmzDcV57jS/dK8hhzyp9P3QBISdFQBaVW3MK8GY0v40BaJRn3QH8FIEk1CUqe4SRaAeY8Ag/TKsjjk7mzniwJBqxiM0aR8G9HLD7JvXqMx0PRWESSqmoSKVPC4lMYBWi8FnvQomoivphLBJI0UxSWTKUsgsFvhRehxzY4h3nVGE9DryY0HLrgQutttcXmW6+94JwAoCWB4ixaMb4zO85hHpXifHtWAJhzpV0uuO7JCdN+CJKMHz587MKfDwGkHAnzfhxehMZLgLPpXikzf4HlfnP2Ax8Gm3qEs+HofRJSKaDYnVYofOYqwFE586iM4CtnPD+D/T3P3SPYPyIsd/LBhaClgMoTtCI0Pj+4Bz8fSZoHyWgluhAZJN0s2E7POX5xpFIkrGseRWg8HL0YfOxEkuFOjyLhjG5E82D7c46dS6QMUPybVih80hLoAYbv9+TXQQZp3iA8J6ewenPejFQKkRHfeBSh8R6oZAAW2OCYA9c/YRJJN3OSXxyy9NcRVcOcO0PLAMVRtEI07gCFqKDh0qe+4SQ5/bXT5gf+w7xyPCYMFSmDpMFv0gs5P5grCQBR1aRA72pbHrjXz5fIgJ60Yp9H1dC4L7QMUPzCrBCNl0DRPCmaqkBxPq2C3hwspUDCbbRCYTPXQWoGSFJVTQJA0tCRtKphxEbQcsjSkz2K0PlcT6HiCatP8aga43klgeI0WiEaT4I2kRag2It5VM7TKuWQNOzd8ELhU5eQBECyhJRJISiOpkW1BL+bF1IKKP6PVojGG6GAAugFoIWQcCHDqyV8HWg5oPIArRCNO0IT5jr49pF3HbMgUiFRHGG0KqFzm9IkrDTDo5DH5wsqfvke+3+9BbQIkOGXn9G8UrYqDRQX0grReCO2cObmlvPHDZAKQbHwHWQeFfKLVBpJc7wbXogeB4+lsb/zo4UkFYICe31I5lERwZ2RlQWKPdgC+WMEG+e8AloMIpjvn9NJi2rwyZtBywLVW2gtFA2fsQRSMSADVvjvDNK8Ahictga0JJLSzfQWogCNpyFrBaLA8n/9hnTvfjS+tyRSORRX0dl+jxd6RFoBkgKLnDaOlWh8dWiSMiiOYM4OBqcvgtQakBSYbaNLGd2POf8ILUGSFSZ7dILO7aDtAKQHw++IKqDZWtCOScIjNHY050XI2pOw7PsMVgKfzqRjit/Q2FnjrUhtkTT4FeasRuNm0A6JDBrTMecbvSLtUPyVOasibkbqkGJ3Gjv29iC0Q7EpjVXp/HROSGdEn+9ccNLCbZGe5yokwtdH6ohinTzYuZlLIbWWsEYEq9O4B7IO/Y3WMUb8vB0ZTqBVSM5jOiMYNJ7eOeN+0NYS7quYIzqTsHZfsPM5z0bWkkBfpFfKUZ1RHEUrgfEepDbM/SmjQow7QTtzSymc7/egDfoyvUJixjJIHRD0vl6K4LQVkFrqlRto1WHxNAQdme8zRglo3EO0mCiAiyuF+0A7kbBMXpbbkQopMGT7BycFK9N5a49KZ5b8sRzBbxeANEuCuU4cx0p1XpGhQ8vk5aBxN2gTBbYfT5pFhdD5+FxIHRDM+wm9JPdBGohi2fvI3FmxOW8TlU4MHl2S4HcLIAFIwM7f0pzVm/PfyNoHxa20UtC5KxRIGPon0ljJOfeDdmKvslhcBYVixOP0YDWHT1sVqW0JK81klMI5dhgyjHiLfaxs5wuDkrQL0vMqvRTBGQsDi41lzgrPuS+0bYrTaaVgxM/SYuNorHKP8cNE2pWw4o8RpTAeiGeYs9qN+0HbBcHj4aXIeeopzFl5z/dI2xS/ZTmC3zBY+ZGvjtQuoHckvQwkg9VvvAjatoTNvCTBGuh8pVfaBsW1tFLUwogflkb7kyz0XURNonGXDkBxCK0u5fxLJ0R7nqPVJOeTWQeQsH7uUY+CX8zXCSiuptUjsm+NjiRZ+Ht6PQpu3xEoDg+rR86jO7VOHvXI+N+OJKz8cdSm6zuRMPxDOutx8LWODH6MOWvTWx1QHM2c9WlM+5Is9J1HjRrZPsVZNNboaW0TzDIhvE7NbJtiUwbrc3B0B86j1aoxbUty9/8PBD0T6P8/mOdLRq16q10JK/bVp3DL/fbaF5az/3XtEsz3tdefMHOS/vatEyf+rH06lmFRX8LNnCQ/uff4dQZh3jnR9oQdJ84gc4/6EW65s//Ee0/YeF4ASEBqG4DhK1/5I8ncPOpCuFnu7N836pYTNxoOAEmTQAQdTACWP+mZPpK03NyjtQg3y/Pc3KPLhbtZ7mw4fezd52y37BAASKqCEkpSQFY54ub3f2DDcCvswcJu/T2im0S49fdg4ykfP/LPY7derBf9NUuC8qYMAIauvMOpN7784fdsedLnY++58KCDjrzmpQ+msrm7WZ67eUSULyLC3PLczNxZ8KuJL91wyQG/Wmo2NEyZJkHpU5bQcM7F1/3FgQcc/q9LL730v5edtN/Bv1pvyRG9aDzHMuvtctg/rn9+7Fd9bNXdrX807RdF3fq7u/drNf/q3Rcfu/K8A7Zac6G50Fg0UxEMWEmqSdDepFmmSdB0yIjl19nuwHP+9Z8nHh/51WdTw1lmD//6s6/eefzph//573P333ej9VcYMTuaS9JMk6ArStKWkwgaS9L+gqLD5p93mQ3X3eLwww7983XXXHXrqNGjR48eM+odkvb1hNFjRjcce9+V115z3X+POOywI7dcd4P1fzLvfHMgoagk7S+CEgIAVlA4IM4lAAAQeQCdASrIANAAPmEmj0UkIiEXy7YcQAYEsgHYD1Ac3Wnaw8d/WfRyrz+E/HHCrm27Sf5P3i/CL1Ifpz/oe4B+rn65/4T2iPUr5gv2+/br3jP9T+znuj/vnqAf2f/B9aJ6C/7Q+nB+3vwjf17/kftv7Rv/29gD0AOnv6r/2j8d/AX+4fkx/X/Tf8U+X/tn9p/bH+4+1x/feJ7o3zV/jf2k/H/2z9zP8L+33yH/u/B341f43qBfjv82/yn9x/cv++fGB8x/ou2Z3H/L/9X1Bfar6J/pf7v+6v+E9Kb+19Dvrz/qvcA/m39M/yn5zf4P5+/xPhM/cv9F/vv8P8AX8n/qv+v/vH7zf8D6W/5n/q/5H8xfbF+Zf3//nf4z/Tfth9g38j/pv+5/vf+O/+n+i///1bex39nP/F7mf64/7/88FNyC/7qZVyf53mX//5Y6vzpZwZvhaakWPr9aXT50YByTCsJMPpiJPzaiMVL9ShrDlqKwMLkayiv+ggffP5cZQQ/oJgXrrxP9sdxv8uWN9soTPRpMwqIYGMfNyVYUetCaDD0T3oHxiDEqMz+2Njo4gEYGwpNOeN+iYtBtQEJoaMDWkG/kdTCvNkv6c8jsWDqZXBEL+fVRKbYtlqVvjaA0rJ8166oWauII0nGAukBRtORM3PfnAnDdl9yR+sRrOGatdOson6myDhYqe0pyxMeOn6KuzfdOHaK2z6MRC230SCl19sBJVgi+NTccZlQ1frEy3c7c+Hrnkv3130GlQW1IcuivvR1a8zfL2uuEfYnKLiOa5zQhseOAOo/GYYhfPfxxu07R6bPO18Se91Wr92l7ENNU8NGP4/6AwrIyyV1qyIWSWyZMlBuIWWnDWq0BDNtzz+zPT9VK5rbdmuSTvFFuz6GXYrkC6kREy5sYWPNU2C7279mmXOwr0x/ZiV9YqUUDcMDm5+Q+OGLD6mCIgMO+O6PgnpWATA1fnPgLZbDSSTTni+DfCgsNeRal9mKiZyib6ubJp0PcMKqmATvaMlU0wxUBaKP7Q0ykAseul7SMjYQH6d4fPCtDcnlmoOtgtlwIv7ebcN+T3iFs11X1lFS+V5/ab+pdOGObYEaSveE15dTuK4ODb5njRLDbLzH++15aLXTafIo0L+pgQMiH9gXvFEEiwCCbBkwRnXFtVrk2wTKXNMf/Oj2p0DuasL5YAiR+Zmdd7hmCxbWpQEqfjSCUaAi0mSjadPuXJUWe6Rj3qFGjcuJHqt0gFqclT8W4Y41KocaeUmW/evoheSk8stxk+a9Q8AQhxzgkbzxcU18deN7EYAD+/gbR9N3EFlQp8MSaCg5HEwhyAYDUZPsEQsbrktRuMRjRtmiXA9xe9vmwGqj8IfEdDJtOUVInZEL7XVGrJCWeiNB2YvwMi/HK402d1zC1LygXxAI9DVbd00rGfoyBeVZL2xosOwvJlx8zOeBSJ8wHjn9aVnqVKDqN30AAHGnFtbJyHfGzEQ5fOYMqG1FZhP+kzpPNzL4dQJQQEAkJbrVRKLnZ9NGoC6im/wC9jFLtxUQCkhVEM4Fclp01lN4a3wafbRGVqfyEvPEDy+G9qoKATWCEyAyDWPH83x3C1/QGPZz5Nd9F63DoSD1dgbHHcFo2mLvmW77XVv59ZxrUJZE1R4BOr596W4/CGaRPE8iX0YHg+G88Oub89N+hvJVHR0+V72SS/bMDmLD/+uxAX0+xGNgT8aZ70UYaOwKKqP9PU1WvVUFN3+wgsukeLo56DTwX/yDbODfS8eJchcM/GRO5OuMcXYi/Tujwgvb6EvUzUunCTDAFhU8nKhgV7cEluzwbp8JxYr2J766zMiSllNwNxX7RLdypIBv9/4pqETVH1R0Ofz4y379SkNDJYHmK5rDMmx4EDJEiStrNgMCSHZXVnqapEdUaM0t3HBnOr4MrsPFuA3nSFiQ/TTcM3Pl0zSEZ8IkktEv/N0zMK+A5dQCyQzOLHEvkshL3sz0l3gWqvAVSQVqJIEgiwQKG6bN3hN9iZqEBg4a/LU/hiwpYOrPz3jMQS/NNj76DCjZDCIYA8sa8Ja89wyPX7C0swAgG/ysQ3Hruz5VnzlPnq3l1yalOEqXKTRpmcYP5Vouc+t2fHTItnSpPSD1/gdbDO+KzFOxOAdaw+PvosUS4uE/zsNK+AOV2awOWowVcd28xYWyu4hen6AUExbik7BOBJXJ9r2QGiHStKQIYG4xISiQgSAKShQNZgqFNFB6ln1CIr5xA0qFEXd+m7FQFlz5PAi8dLXezjO8KgsCvIxBfeaVWyOIPbVq4OR2+ZHdw+keBJrwgE7PAdgd9od+sjrmdA2+Qw6vOOiBzzpUCxsUL84ULkL5qCZoDzbt/W/NYarUH59RiLm/lIz1OGreN0mKSW5sOyKO2OH83i5F3CX86HeCArKuvwF4s8a9hQwCMr/vNEAzun3gFaXm6NX4Z5Ar2TpXcwmzJ1VUdPbzF+DOhKrfLjp7rpgWDTNDTvtfQkuH54jXOma7Y8R7sNOKNHHLM0VTjZLjvtYqEs2PJH8VS+WX7eo81xqH+czBLlRmGGZy26UMCz07ThLdk7Io7rE1FzhemgZLSWAWlVR3CwKq8lkWRTG+wyyDv5LiXxo3uiZgQ4Hyo5Gq6niePYIfBjqKZr8CECcsprq5W9GlSw2ctJQHInzb/+epWfY2de7tAKxoxIDWnIJ/GJRywhM7dJcFcVzCDA39iJ+zTe7rBqXHOlvxALRqKg0Cv27uMYSBWyiuNHE8wFySj0F2DRaCZojaeG4Xc15ETHhULDT2j5/YsA/O+zkYXXfgI8f+V8+s89Po8kqoOX04LX6soJCZX2jYjTiraIMm8QfYOeLuxjuq3AtbHvbz2TEY7Bda5ScTut9xhoRKa0Fb8XAWLvegWlnZGeOQ/RmWyQjDdAcDVxl/5BcrOZru5mKvjgiBS5FcUXaCvzfTU2dWJSxmmTWxSTq2FV3TYPRYp4crdtKZA8U/OWFBo9/X9hxydQH8726UTcbxRVEr4YaueG6kJiTWam/zVQB7BEeDAwS3R3+uH6PHHj/Z6Jvuo7hCLpz9efylH+fgLStvU3giP1xAIH0I0YmieyQiB/ungYn3X/oC/nyLvIhO+kUnKEn1Ypar/cnnMMDErRzRoNBa5jPp9G84x4FQDCvNIPQKQ6/1Qfe7geaQ90lU8P4/Tjc5X4jEtGY88gxFAMY0wPOp4BwLY3VxxL/OAbCpojhPzEerwbXEMx6fQy7MtI5f1rK7fCheL7/k0WaoJEEnIp+iq1mIoHRROGqYmNSIkaENnyQEMOgDihzAPSk6rJsCzPcIrfyWxKotN0osX6Ye7geOdSDb8LkqRifKGEQ3zjlrLGxVzzbAcwJFO0EnhTjKP4MynTyyNONuirDnUTw7PtkUuX4ecp6vVTjMKyMwJyY9g4kA6px8Xk/KtL+my1fA97X6CXiLrrarrb8KdduHuMnpeCtG9/jw6ALc3tKSUNc3l+DBKNbR03leUixLAfgTXP3LyKuAQLJYibEJM5V06UiYXdjaMJxx0/Z9MBzsdLAaeEf33LpaQeVtFFYrRUyuP6bg3jeud6TCCMmuzAFMH3ytTy3EQtRhAt9cMVyXGz8hXuc7R4PZkvP4nLxDQsOscLy4laE4vN9fNLPkN2jbsydNP+2rno3GrkTGvg0jo/DET8IKrWrZUMpiE5mGIgtGzCT82kG3LWak9dFvmInfQfvyftH9Zl2XDNynCn6tWLQT/L3OoN7WDwux6NGoxGgey5cUmOAjZlgAHiEhmS40OeSCKH5Yf3sD6+FlZQuf2B9XfCS9ORD0qZ4vpfmtEE1ko+7XnITaGSO3p2Er42XNO2zwq8mfp/gMq/hRkSDoyREKERM9PDA2Ef2NELn/9BoRB0n3vQ3uff8Mtl/EzTI5QSaNNVXWY3VBVBm4ykWzTLsoZhNb57UqRS5arwQTQ7rf2ULzMQ7f/LZexoPurmx3lpxquk1tiYlGov5xkDSqq8u4rP5J8MIHeq/P3ctpoMOppuc87rggOXRiL81Egi60rHIGrr1Fjtvb/pzXIncdb1DLJ8KG7LUXvZyxGz7RjzvsK2W/Cvlb1XBvFRd0IDrXIqt27RWY60maSnUaM/gTH3a9KCGCL5Fr2q/GmoIyIlN/XwlaDkBx0Psf9//hUwQn2iVV5xSFDd/0NeMYD3k0eO27l9gemYnjanBP4fBPc3sjxYI/KCrHrD7bVXCkqhjEgozMGo3PceNHDWR+eOUFzZXNh9kp+rne/4n5xlcbPL/lIN3y4saH4quMIgzXNuBlw2rXSTqfW9zMIeIIFrVwXtYvL8YHhQVuPNexxoK6h+Wmsyp6a9aeq2oxz1sFV9lQL8qbzyukcgbJR7ONdLAjVGl+zIUgprDuHVgpEbuLuwr9hthtLwm8le7lqU3pVzZ2roe2ntOerm6gOyk8B0KAqhUlHx5KQ5N1sxHqbP9NrJnaZCV9kSgYFdmL5ajWinxs0rN+lw/9WoMLv4pL3pcCAnbMy3+KLzR84Ud5C/Vasehmtv4IE/GVkOY1rVraRuvGgFxkRkfw27TUP1nGPE6k+Uq2tK4bw9mzolI4pQj6ciR1q3q1ZwhmiNXsV8JYT9HcttnPKLH0NASbWU9F4p69QDvCRn3ceUvjPL9BSSBIMUWlmAc9/moTO1JthPkDu4oJUfYIRKS7O4ekna1AV6PP47NPYGdCy/ePTrw02Ao95wZGlUL9ejHx2+cBVbLcJ/G7pfXhaG2g6PmTtl9SRfDbHlZgtiJDo5s387loZuhooTlU1HfQrlQkSWuGc/LKrDgQm9vQ5WZ2Gvb6t4k59oFyLSrmlD3qCzcSZbme91kKLgMjUs2E55jn0zUu6eW9BI2kmekJeYOX6NCnNpNrFZ3njNQg3TpKGFXC2froIR3AZUzHaCf6wEDcn1jvlqh69jzKPeE/rD2/TU31zlszLDwTl620yuvKfdAM2AgbBQfise/qK0PfIgTeMO6mt4ylBvqb4vZBwJAUtK3s2GKvv/YL8eVIlcW6mTmfOQ6UANW+PmezQquiJH2ikQyXWRRkA9gpOIwfcqSSJwKn3GmWmNyqtuzmrU2K0oO3l+3+PAAmFY/R8qik0OffF6m/wD/JgfeBX5yVLiF/TxbbkS/ec32xdSJmLMUmazfZ4dgF/yvlfsgE4fu/KH0ykNs3plBsZS7xZmYDVdjXjK+qlCIcb/TxmD2+LIqI+gpe5oo+EAUoEV2Qnh4zrWqC+/4855JKrDr82CEJuEy7LuM7AvID4AcMgto1deCgA3pYx81ra1IcoOguLYxyDPXSEOMCZ9shkoC13WDkr/ySAfJiGdHXco0PSGB4CM4vBstJg3EdWb9ZdHfaCYwH7pXbFCC6SnsCzXV+CQbhmZoVpPa0gbZJ2XBtw+HsfXIjnflYN12NOXLk+huj621EjyU64CF2klVY8Eo0OjcxEmFvCkxLYraNyTVlmsgQTcjqXB8PYCOHl0X3eSSoZdlTfYfi0fqXY83KmIMZJxzKykrrSxtkmbSVowElnqJajcUWnoV7hQ3xeiMj5IMt0HsN9uhk8wLY184J/bwRmL14WSps/VlxVuE15hO+W6X8JDyT0SHKWqb76X7ahgZeN8meYhskAfaai+ckaEqN2x/pFdKliFKgX2xyEGqtsi1pSemOgU0Ypta4ftQ+l/lpTEmUi4t7k7E7H/ay+ILTpmMtHwOmUqzWpCGrSGX4vwxn+DXfpNfbNiZwPtRW360dNLmu/4j9JT0haLhMcTOrxv0bYafNCco4NOo6LiJFr9HOrxX6PwV1LgjMQ8d2O5ACHMDf+ThJHs8L/a93L8NMmHLHA3scAl2C9VO08TwpfEX0vYqljgQ1JIJzxlrxoUMaPLO8hNk5l1SerMCSz6Bq6AXJiCrUO0FUTsvwTbuh6UaJprvOkly5Lz+EOQ82AIV6ILuFPxwH+BAeqr+7VUrl00t3rzuG5KK0OW1DdnA2NBL+s3MSZ3K0tdnIw9bpDVCUm9xmzZzNOjNG7MNY7U7mbNf3HL6W3rnXhAwqKrFkMLF71hvQijDgFN6ixWV1oqPBzt5WG2AQppTK76bhoceHHhvi+btRG1kXu/wBO8z+aumBis/r6wVDvQftN1f4qKF9b3Ld8xP9bDOO6LABBAvJ4MIdCsFEQTQflkR8PTh3vfSZkMsdnaOuzHaRwQ3nbV4CTBBO6rpVvSCnbLUS4SToHVOi1kHted1KxAEQ8zrwIpdQRmTYL5EPyTegJQtiTLOUstykEpvamNLO2T+bY1tmxj8pdiJ4oNx26jRt520YvWB9QeG0v71duL+aE0KJsKO/N9OxzgB2H9kNJGCN4qH24z7FftHdyqVHcmoUb0JQJN0nI9yJG/U6r1DlHeG8B0897DbQHkN3z5ALWDTnd7GFyH9T72ruqdhlj3mNe2/FOtIYYXXTNodFCLDPO2iuOj7CeQocvJWCbM1C/mAPdoDLHILzkF121gBbIaePeERfv7gzXWHcUFuAYAZ+1VQ3IdRmh2Zkq/4I+HYj1xpwTmNiP9MnGUgwmHCXsr0Q8/tbpdD7bL7ew6Htb+N2RiqMaifTv8ysI1nptmwp7ZcTU6zab/p4qBk0N2CokGowIBbkuZ+bCl7UMXcufRSPhZgzKD0uMB1MABf2UXqcVGBGTVRbrXfjWwJ6kirpnKC+SS0ounAJFXVLsyqA4Db9nTDKsKi5NxFvLsIo76AOW1gM+Yl2qPDijfd1UyezvonXmqtuVbRQmOwprROmRjcM7t3ZUHuhWi1vcdpAsvhBemIAvmp/1Q2lJx/icPNj2hVzSisSSsbUVL7yKuzS0jzyoQhZTkjeIHQly7ePjGgmgdV1rnweRcz2PHE0GS+nQj9qMozircx13VwUjS/0dDuAGLx0B8HUNelRKSRZLnj1+upXnMD8ePK14NbG7VwAzbvZxpT0EZqdzdkaQztGUPHdyob7L64FhHqMbUOCsAdHCBrFmjK10xZKtoAnSTRyl0Xm1y5apVoI0V0t85zV7Ic0uVguBopKGoHfbrL/YCve1+g1jGfI2QEaHQ0x5Wv2+4Lr6S1ssqnjRyXuPUJLeXS7LwUzX2r7w0DSEGtWpRCvI/Q42edUObU5P7bAX8tCS3UsPOJPehrXAUnZSR+UfigPoXZT2tpLn+0/3Teiv8WodcDU4VKCvq6c9x8LQ12vV+I7VqwLPhw6KURINkZY6bKjyHdrYirT/MP5cvqy47HTAkQr8xs3PR3YEhKy9I0HnLlDRxr50Sv79H+Epku4PYpufGR7POnVpeH3RvZIszrPIWV3PiSXmAKX3tM2xynJ6nOv/7FzcDw5Nw98hJVq1CJbdNNVc34EkBjxDaoFEYmZarf+IgWfB47r8HCyrg2wIZzf2SDdxKspu5N+0DwwIQDDw4o3/jxhylYKVkKtTeqYXX4n4a8unlNiVbw5g+6RHgYEF2Df3Vxd9mleRqvtODt37C/kW82QrAJ2+oi+g51LA6/kOK5cZc0AMjg8bjsVutyFORZKuuKDylW19fc8nZIaVmQyaFO2s/FVlPAobBaaAsxWeY+4/LBcwT36QOziv9AawW5UmdEFPuwzrJCR10+hANyVyWVtWm3bVU/z/wy+P7KEOjaBYWs/zrxpUZdqHBDS3n+x3PxRyig1sT/iFtflXYMqq301zjTFS3+fpQaUG7+xLEnhJuWIs+GCvd8cJgY5Zt32VEBgRbwM244qAXgHXkKc85O5mm8Ib2VhG6SWQJ71yuU7LqmJ9tW/AUA5dHtb+byq3JbXszX6fIwu/t6+etIeksLIxcBYDWRjYUx8gQIPZCKLy9npvucR+cnbtpyBKuN3QNyTeBBScOmlGjVnoAhdAMu195Y1DVGt9dhA7XDDWD8ETpL+R5ztBj64JyhV+nckRNCuWDbBIjwgzVn7p1dG3tPoQ6aLIt51E84rLgymeTx69KmgStPeZhO5qftOoCkHru0+/6gsyF/YSQvMJMClbmTu9rXRwrTx/c0Zap4ZDNOVOO+1t0i/KeRImuAm0+UIAm8Af8rLvgAT4gI+ercyWccrQ4j/08BWjtMyp2e9AILkX3x/q+/K0YPw11hueln2DYsXdbykmEVE9bZOIUW5I4AF2G4H67ArX1LWFDt8Q6E6yHCgMLfc/zy2j+pcq+sI4gRWiYPA1w6IJyo6t/fF+ySSK6lMeXv/BiUAG4XJ0AoRo83fiThP+2cBaDPaT9UDMv4AOxYAn7fPG70E5dEnTUnBfEC9x7BlWKh0vAe+BQKX4PsUIDdeepqWuB2QsJ6AgI+eZD8mdmJT+1ZFBsqiB1pEvx3fNMcmUE2cIBPBRxsp+ZMJ7/CxMaOJmpW2lgx/LxgWFMGRk5c63DRfp4pvZ/wvLjFyeXcf0zXjyzOfTguNzOsg2kl5WCBB887dR60nUSMYlB8v8MxClQxQ+dT0syLD5TARXFPhbJnEnFIoOWnqIcSyhS0T07bXzn5m5yMk6BVR2sXf0TKTT2Du8ffNr8NoXc0ghLnTK8YJSDfdty1H0pogoknAOz9KsDTCsut78Ybbh1oX29fZHhLpdQYhlUthTkyqcrdKAEwucQQc6NKoCT7sj3DL9VbBVR60vTadIuofQ3hc/ZUTXPkLSPpilVQD+of2THuGu5hfxzVweF8RfPigiYndVz8GYg0NXQZuRYqHLvFmxbrgb8p/MtefenU3q9j9uxFH0BCreZ5dIQD0zsvITCi2eDGQrPfYFkt9rIzt/DHVbdmcHXxxdz741GcHFcHGoF+QoJXVTXRemoKbnTstnMjEL1Y3e2Q7cfwRx5F9gfrRDn4/K8qlexLq3yZwOvakfc1Dxx3Q+JjM5sjdT4RZSBKENYA0Xf7eD+c+Tx+xB3kLszbxP34xv7aV6xm0vwkjuMvmxac1Nj8fcDJSI4mdX92b5ZVrViYAUdOd++p9I3H7YuMswhBG4zceUEalVDV3TEWsjRidXrUtbq1wnYWBQVAXMFs0F/bzcQ1+Nt7X0lrFG6aem9nEl3afnLGEZF7M6AFGZubPoOQKChHDj5YPK8ak8j0twZ62q33MAQ8kEOpqAGmkV0RP0ihNAe9dDTvNTpcy4a6dkmc44onkeQUaHEUtVIVTe59vYKz5ltRPJxCzQFqX7iQknAGL1e7SbVxH6Klm3WzYT3lheg23AVwSMWTWWnnmJNhyUHxhjCxi3zZcpU6SDdaaiZC1OCtHSlaYOP81vBR1m5uYH6temzTWGXDxFNo7rM8Gs2aPBM0k90CxGCYpB1jap/DFlb4sP8zNpcFJGA1OGrzJcM6myzckduzW0h+731O8O8orXukFIpuA8SgunOHWt8iexhnQkeho6F2lb7mJ49yfNe3wInDuvsTuo/XFjGO7CPO4eiI3q3Gjsd4txQ5aV8VAU3t2SbetX6xE4cT2ORyOB0eSJTjgsiZOg1L1fYmURwF0cWtd5PfZPBw4zcYEy/EJqs2srCOvh+XyV0o3cEYmPC/wy9TeDYqVQYiPJHdfoWq1HnIjy9EV0cV2T7HyaLcNo2WfRz0+2WA6Y3YEZpQbXh7RCtGKFQEu2ClO6PiAOlC1gamhlvU5o+JJLFlBRm+Exg2eWWufgSep6CcO916PiHruT5+MqvDe94RNLNP326s5jWVp98H0g8WEPZOFGsMRoLePCzeKokg9r5RRRDCUIWZ8Bg0g7R+0/3rpMwJ76TyUNW02n7sslrKkrK67HRPZZflAVd9oAJ7KmBrH7ow6PzMlwAkk46ekWAafUT3Jo4sEG8HfFNrc8CjXymKLorrTmKxqGBz3ZeZvNMBuSvbsQoCPDP1+IQBKXF0Fqn4WQXUbjGoJzwcFttu90Tou+B5kz4pezaAvnRCPCsEuPlsXaV1Y4gELF84qmC/UDAtXXlU+ZmwldzxF4QHfAC03EVuFTjLI21DWFGfVORbigGKzigooddE6V/+5zrGoy+4yLqKlyRj1OQjVpwhohaDx9fZv1wmkAK/5x6umE2yPfTkxstn4XenlnvOJfM4ThXbf2u3UlYW5CgfL9Jog1xqDOIfOVFukHeEy3A2GMly+mLUt31BwE4hnn2NWqWXflcoh3tr8CXafOFRr5swLx/UXpMO8yY99gr+HSfu0Fplg2sJGm3/mj5qe+68NbTnSOmigiqLMdTP9lM95RNJIiYGqPgEefPFdOTF94vx9hBzoLCwsZYC6/Q7Za8eigRuKseDYrQI+Meb6/L+L0TYbNHJCbks6p12dHL48lnIB4iYVm2HKsQcn1J4V0mtTYyykI2sCdKRB5yW8yNAr+CeXiRkq44zb5yGS217qxpnDknTtbTWEdRhmNBkkZ4VwpJkiR4TfmtcFAKNeSBpyGXCqlpRGYUWZ7uy2a03n91lQx1Wj85lBAGzUrBX62QvW+e/JGhvnHpAcl+f1ewRAoTmOvf33S7Ufsy7/XroQGWWE3+ZI/uQRXu/N9d8w6WpFnZAq/t0Fv4jMOwbDT1KRw9z/JedAeJqlMxXCHO5G+zpCqwqiPeJBjnb6VnMqARpYIfSNlewWIx/y9TsMdjGki6J7p6F96IeIG1N8x0QILyfYjbWvRdnr8VJe0wjGQCqvpHPL8DUpltNu+kqC89syGPm2DiPpXQ5M+9NQLrhYetj3xljk+BBdjgCyieetAXO37Xe0+3kQoaTwB3Hmeh1PV2WQhOetKX6As3RZwbpHuvW2vi+ayrqDMyhGy3Avs0va2taf+JshTNkOeTUOEY5XUOH+C/YOHLH2MvrwnXqd9UHQp5QIUvMTZlfrI1JxRBL4A//GffUsxyjFWDUJXNfhzPI9/GODsnBQRfmuXytDz6z5z0YIMvR0eu7QsFKAfBl9JzXL6cDbItzl7PNwieL2ZoRxBaCIE7RgmcvFHLxuRPXckkCrs1T16oj6x8hvuanzBDvAglF8U1RPLvwZV+fV8xsMww746C2YpBGKIMTxITLw2fIODf8EDLqzi9AEFMsUQNI8GPWFH7vlymthC5Wz3fjvwGuQUNV/alRVqBmIQ9QhOHFud+4P56G5DYfcG1k7IPELDgH/EkZXN5KDzlxlH+wrRhjd/VE4r6W+HuV8UyLSk7rBjCTaaPRf9ptA4loe9yBKeF3vy4V6Wx9KvyNjB/mvbYfh+d6n753fOFl55KmFV7hthmFdkh6CA7oMROBIA11/HKHMGahkBnMUmAxBrrtNebdgWdq0Ra86Dte+cVdnLvQZIVC+t9IFpGrSBoDp5Afz6zz1w94IY+nHFQA/jx5o94fy8cKJQ/GGkwLzgvx6QXiBfLd5Mg3flP+nq0PRwWgmrTByNbT8MkMlHS6ZPnChit6v44wmaiE1t8wDXKWSC2KPR8wohJFfXjQv+Bt2P3VektBuOAbmjjOQ5uLEw3lULMnabTC62XKg112nPvw2nEw2P0HU94MGFHiahFrGb2KFZ3p01F1CME7efyJFhrvtBA2XIV2mUQ5fdVNLrka1K0pX53aTna9HrOMe7AZ8TAVxLo+t1woxj+lY0JUf7ylLyVqpVPDHbOATOEJYotfmRnMIVHgkmrcmz4oloknq5A4AXELmE+5qpl3bGjDZ0VaNNspwcdmTli9IuLU/nRcqqAKwtBoY4cye+HEywcfd1FRzFH5EhJOaRmm8QWV8ohBHe9SVvOsD6/8S6Lu03ufTeDk7vTBdlh5JeIZTH0TLFf7qYJuqaVo0wgPEEPzQStn+wfjbU3+bpxizxzNuRXQ0WDC2o/TPNuORC4SJC1MKcqc90dx/VhpK1RRPvzyKQt8r38/ofLYjOf4WHicCvCVZAXLJ1k3CaAL69CcHCp04jM+gMs+6BuXmUyxXYLP9OwLMjYi75NMuaKI0HYDAC6dMjVFLmqYmsIWscOA8tVldCe3qX0SVkAjXfuk5EhRFGSsF3zQgyzrbAAWOsuq4ZuLez8DJJKbu7NlvY531X5QQmQul/mWtHLDyo+La4zNkCtDZySiru+PAXSx0FaHfGWt8Uh/thnaratUMXAd6eo9F7CW6QwpzjCoF7VrfL8Oy1mqEv3QHH6VgDlgQfukn7OAUBRkCws0ux0sNngF6TC2GJkgXAdRCfdgpyMIdK54BRzQqW0p+zfOCtCohfDIBB50IrhofO02lV4k4L5UO3b8Hp07KRm38MABBtbdytarUICnNNaDmpyaTUnNG4Y7W4F5mUev/vmgOrb7rpADLGDsAeCWWioPb198i1QNHgqDb3Z/b+rByNQXA2OfzpHUsURkiJgxmBxbd5lgU2tCZcMNqZRjAxr4C+A4WbzkD5uR1QtDu4tvsmQ/+rbfDVgHDE20cfbxlgJcZnFTPokAkszyjvsYxvQTjbcYXJluXShNoPrjs9wcLI1I2GrP/4XnJnSfLNh9UsvnCOot99LgVc9Du6dAd1B1jhn7/S9Ep8AHyYXzDuny/9W/29k44gO/kYXvXd/TVgbfN0VVrhaeufuz94ctBNHd2gFlx+qiPm42X2Nk2S/Hc8savnUL53myAr+yUxyWtVk6ywS0/2MZX1/R5Oi25tO4xuv1f9Yb3kH40moFHji8/SYhKu5fFTJUHe3qKNetqjVCf2TX7gN87ZmF1V5Lzsiz5Kfg0bCvKh6RFTsrdnvCnY3aJqnGOmW0QksAErG1VNxqD5CzwF4DX8+yKsKoCu3+Jo3zX9BNRbH8Ox9QisPj9CwlPfYjAxWslSSJU01UWuOTNwacfyeFdbHO2RFVzlVJBToUtfziD4gdNxCSv53SSw7THACMrJYJSv70CQ/nxdStHn+Bjj1BQfU+swtczlHCe8R7A73xMSZwOk9iWKVAZzAdNrjjUiVsrxakyHLhVSt8vFEvF6fnF0HKxq0yC/pq+i78y+tcoepjkQaDFRgqWoLUV+xEzxWsVm+LYxfJFGFfY3/5dF10wXkanYer/5ifNwmTktdz7c8NWyuZu8rSAAAAA=" alt="" width="200" height="208">
+  </div>
+</header>
+<div class="ribbon5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="story" aria-labelledby="storyTitle">
+  <details open>
+    <summary>
+      <span class="story-k">만든 이야기</span>
+      <span class="story-t" id="storyTitle">왜 만들었을까요?</span>
+      <span class="story-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="story-body">
+      <blockquote class="story-q">“말로 ‘겹치니까 한 번 빼!’라고 설명하면 아이에겐 외우는 주문처럼 들리더라고요. 두 원을 직접 겹치고 합쳐서 눈으로 이해하도록 만들었어요.”</blockquote>
+      <div class="story-pills">
+        <button type="button" class="story-pill p1" data-goto="t1">① 5명 체험</button>
+        <button type="button" class="story-pill p2" data-goto="t2">② 120명 원리</button>
+        <button type="button" class="story-pill p3" data-goto="t3">③ 맛보기 퀴즈</button>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="tabbar" aria-label="활동 선택">
+  <div class="tabs" role="tablist" aria-label="벤다이어그램 활동">
+    <button type="button" class="tab-btn" role="tab" id="tabbtn-t1" aria-controls="panel-t1" aria-selected="true" data-tab="t1">① 5명 놀이</button>
+    <button type="button" class="tab-btn" role="tab" id="tabbtn-t2" aria-controls="panel-t2" aria-selected="false" data-tab="t2" tabindex="-1">② 120명 문제</button>
+    <button type="button" class="tab-btn" role="tab" id="tabbtn-t3" aria-controls="panel-t3" aria-selected="false" data-tab="t3" tabindex="-1">③ 맛보기 <span class="nw">퀴즈·실험실</span></button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ============================ TAB 1 ============================ -->
+<section class="tabpanel" id="panel-t1" role="tabpanel" aria-labelledby="tabbtn-t1">
+  <div class="v1-top">
+    <div class="seg" role="group" aria-label="학생 수 보기">
+      <button type="button" class="seg-btn" data-mode="five" aria-pressed="false">5명 보기<small>(모두 좋아함)</small></button>
+      <button type="button" class="seg-btn active" data-mode="six" aria-pressed="true">6명 보기<small>(안 좋아함 1명)</small></button>
+    </div>
+  </div>
+
+  <div class="v1-layout">
+    <div class="stack v1-main">
+      <div class="stage">
+        <svg id="v1" class="venn-svg" viewBox="0 0 400 284" role="group" aria-label="산과 바다를 좋아하는 학생 벤다이어그램. 학생 번호를 누르면 자리가 바뀝니다.">
+          <defs>
+            <clipPath id="v1-clipL"><circle id="v1-clipCircle" cx="102" cy="118" r="96"/></clipPath>
+          </defs>
+          <rect x="3" y="3" width="394" height="278" rx="22" fill="#FFFFFF" stroke="#0B2C6B" stroke-width="3.5"/>
+          <text id="v1-totalTxt" x="15" y="22" class="sv-total">전체 6명</text>
+          <circle id="v1-cL" cx="102" cy="118" r="96" fill="#0069B4" fill-opacity="0.13" stroke="#0069B4" stroke-width="3.2"/>
+          <circle id="v1-cR" cx="298" cy="118" r="96" fill="#63B33A" fill-opacity="0.18" stroke="#3B7A1E" stroke-width="3.2"/>
+          <g clip-path="url(#v1-clipL)">
+            <circle id="v1-lensFill" cx="298" cy="118" r="96" fill="#11998E" fill-opacity="0"/>
+          </g>
+          <text id="v1-lblL" x="102" y="48" text-anchor="middle" class="sv-clbl" fill="#0B3D74">산 3명</text>
+          <text id="v1-lblR" x="298" y="48" text-anchor="middle" class="sv-clbl" fill="#3B7A1E">바다 3명</text>
+          <text id="v1-outTxt" x="16" y="254" class="sv-out">바깥 1명</text>
+          <g id="v1-tokens"></g>
+        </svg>
+      </div>
+      <div class="legend" aria-label="색 안내">
+        <span class="lg"><i class="dot ocean"></i>산만</span>
+        <span class="lg"><i class="dot mint"></i>둘 다 (산+바다)</span>
+        <span class="lg"><i class="dot lime"></i>바다만</span>
+        <span class="lg"><i class="dot slate"></i>둘 다 안 좋아함</span>
+      </div>
+      <p class="hint-line">번호를 누르면 <b>산만 → 바다만 → 둘 다 → 바깥</b>으로 옮겨져요.</p>
+    </div>
+
+    <div class="stack v1-side">
+      <div id="v1-callout" class="callout warn" role="status" aria-live="polite">
+        <span class="cico" aria-hidden="true">!</span><span id="v1-callout-txt">3번이 두 번 세어졌어요!</span>
+      </div>
+
+      <div class="eq-box" id="v1-eqbox">
+        <div class="eq-face eq-sep">
+          <div class="eq-line">
+            <span class="t-ocean">산 <b id="e1-L">3</b>명</span>
+            <span class="op">+</span>
+            <span class="t-lime">바다 <b id="e1-R">3</b>명</span>
+            <span class="op">=</span>
+            <span class="t-coral"><b id="e1-Sum">6</b><span id="e1-SumUnit">번 셈</span></span>
+          </div>
+          <span id="e1-note" class="eq-note warn">(중복! 3번이 두 번 세어졌어요)</span>
+        </div>
+        <div class="eq-face eq-merged">
+          <div class="eq-line">
+            <span class="t-ocean"><b id="e2-L">3</b></span>
+            <span class="op">+</span>
+            <span class="t-lime"><b id="e2-R">3</b></span>
+            <span class="op">−</span>
+            <span class="t-mint"><b id="e2-B">1</b></span>
+            <span class="op">=</span>
+            <span class="t-navy"><b id="e2-U">5</b>명</span>
+          </div>
+          <div class="eq-line small2">
+            <span>전체 <b id="e2-T">6</b>명 − 합 <b id="e2-U2">5</b>명 = 바깥 <b id="e2-N">1</b>명</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-block">
+        <div class="sl-head"><span>겹침 정도</span><span class="sl-val" id="v1-slval">0%</span></div>
+        <input class="sl-range" id="v1-slider" type="range" min="0" max="100" step="1" value="0" aria-label="두 원을 겹치는 정도">
+        <div class="sl-ends"><span>0% 떨어짐</span><span>100% 합치기</span></div>
+      </div>
+
+      <div class="btn-row two">
+        <button type="button" class="btn primary" id="v1-play">▶ 움직여 보기</button>
+        <button type="button" class="btn ghost" id="v1-reset">↺ 처음으로</button>
+      </div>
+
+      <div class="note-box">
+        <b>왜 겹친 만큼 한 번만 뺄까요?</b>
+        <p>겹치는 학생은 산에도, 바다에도 있어요. 산과 바다를 그냥 더하면 겹친 학생을 두 번 세게 돼요. 그래서 겹친 학생 수만큼 딱 한 번 빼 주면 정확해져요!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 2 ============================ -->
+<section class="tabpanel" id="panel-t2" role="tabpanel" aria-labelledby="tabbtn-t2" hidden>
+  <div class="card-problem note-box" style="background:var(--soft-navy); border-color:#A9C0E0; color:var(--navy)">
+    <b>문제</b>
+    <p style="font-size:clamp(17px,4.5vw,19.5px); font-weight:700; line-height:1.62">전체 학생 <b style="display:inline; color:var(--navy)">120명</b> 중 독서를 좋아하는 학생 <b style="display:inline; color:var(--ocean)">68명</b>, 운동을 좋아하는 학생 <b style="display:inline; color:var(--lime-deep)">54명</b>, 둘 다 좋아하는 학생 <b style="display:inline; color:var(--mint-deep)">18명</b>일 때, 둘 다 좋아하지 않는 학생은 몇 명일까요?</p>
+  </div>
+
+  <div class="t2-layout">
+    <div class="stack t2-main">
+      <div class="step-head">
+        <span class="step-chip" id="t2-chip">1단계</span>
+        <h2 class="step-title" id="t2-title">전체와 두 원</h2>
+        <p class="step-desc" id="t2-desc">전체는 120명. 독서를 좋아하는 학생 68명, 운동을 좋아하는 학생 54명, 둘 다 좋아하는 학생 18명을 그림에 그대로 옮겨요.</p>
+      </div>
+
+      <div class="step-dots" id="t2-dots" role="group" aria-label="풀이 단계 바로 가기">
+        <button type="button" class="sdot active" data-step="1" aria-label="1단계" aria-current="step">1</button>
+        <button type="button" class="sdot" data-step="2" aria-label="2단계">2</button>
+        <button type="button" class="sdot" data-step="3" aria-label="3단계">3</button>
+        <button type="button" class="sdot" data-step="4" aria-label="4단계">4</button>
+        <button type="button" class="sdot" data-step="5" aria-label="5단계">5</button>
+      </div>
+
+      <div class="stage" id="v2wrap" data-step="1">
+        <svg id="v2" class="venn-svg" viewBox="0 0 400 284" role="img" aria-label="120명 벤다이어그램 풀이 그림">
+          <defs>
+            <clipPath id="v2-clipL"><circle id="v2-clipCircle" cx="104" cy="124" r="94"/></clipPath>
+          </defs>
+          <rect x="3" y="3" width="394" height="278" rx="22" fill="#FFFFFF" stroke="#0B2C6B" stroke-width="3.5"/>
+          <rect class="t2-tint" x="5.5" y="5.5" width="389" height="273" rx="20" fill="#CFEDE6" opacity="0"/>
+          <text id="v2-total" x="15" y="22" class="sv-total">전체 120명</text>
+          <circle id="v2-cL" cx="104" cy="124" r="94" fill="#0069B4" fill-opacity="0.13" stroke="#0069B4" stroke-width="3.2"/>
+          <circle id="v2-cR" cx="296" cy="124" r="94" fill="#63B33A" fill-opacity="0.20" stroke="#3B7A1E" stroke-width="3.2"/>
+          <g clip-path="url(#v2-clipL)">
+            <circle id="v2-lensFill" cx="296" cy="124" r="94" fill="#11998E" fill-opacity="0"/>
+          </g>
+
+          <g id="v2-ghosts" opacity="0">
+            <g class="t2-ghost" id="v2-ghostL" transform="translate(104,168)">
+              <g class="ghost-in">
+                <rect x="-25" y="-15" width="56" height="36" rx="11" fill="#FFD9BE" opacity=".75"/>
+                <rect x="-28" y="-18" width="56" height="36" rx="11" fill="#FFF8F1" stroke="#D9480F" stroke-width="2.6" stroke-dasharray="6 4"/>
+                <text x="0" y="7" class="ghost-num">18명</text>
+              </g>
+            </g>
+            <g class="t2-ghost" id="v2-ghostR" transform="translate(296,168)">
+              <g class="ghost-in">
+                <rect x="-25" y="-15" width="56" height="36" rx="11" fill="#FFD9BE" opacity=".75"/>
+                <rect x="-28" y="-18" width="56" height="36" rx="11" fill="#FFF8F1" stroke="#D9480F" stroke-width="2.6" stroke-dasharray="6 4"/>
+                <text x="0" y="7" class="ghost-num">18명</text>
+              </g>
+            </g>
+          </g>
+
+          <g class="t2-totals">
+            <g id="v2-totalL" transform="translate(104,124)">
+              <g class="t2-plate-move">
+                <g class="plate">
+                  <rect class="plate-bg" x="-43" y="-26" width="86" height="52" rx="14" stroke="#0069B4" stroke-width="2.2"/>
+                  <text class="plate-cap cap-ocean" x="0" y="-7" text-anchor="middle">독서</text>
+                  <text class="plate-num" x="0" y="17" text-anchor="middle">68명</text>
+                </g>
+              </g>
+            </g>
+            <g id="v2-totalR" transform="translate(296,124)">
+              <g class="t2-plate-move">
+                <g class="plate">
+                  <rect class="plate-bg" x="-43" y="-26" width="86" height="52" rx="14" stroke="#3B7A1E" stroke-width="2.2"/>
+                  <text class="plate-cap cap-lime" x="0" y="-7" text-anchor="middle">운동</text>
+                  <text class="plate-num" x="0" y="17" text-anchor="middle">54명</text>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <g class="t2-regions" id="v2-regions">
+            <g class="t2-reg plate-l" transform="translate(108,124)">
+              <g class="plate-in">
+                <rect class="plate-bg" x="-41" y="-23" width="82" height="46" rx="13" stroke="#0069B4" stroke-width="2.2"/>
+                <text class="plate-cap cap-ocean" x="0" y="-4" text-anchor="middle">독서만</text>
+                <text class="plate-num" x="0" y="17" text-anchor="middle">50명</text>
+              </g>
+            </g>
+            <g class="t2-reg plate-lens" transform="translate(200,124)">
+              <g class="plate-in">
+                <rect class="plate-bg" x="-41" y="-23" width="82" height="46" rx="13" stroke="#11998E" stroke-width="2.6"/>
+                <text class="plate-cap cap-mint" x="0" y="-4" text-anchor="middle">둘 다</text>
+                <text class="plate-num" x="0" y="17" text-anchor="middle" fill="#0A6E64">18명</text>
+              </g>
+            </g>
+            <g class="t2-reg plate-r" transform="translate(292,124)">
+              <g class="plate-in">
+                <rect class="plate-bg" x="-41" y="-23" width="82" height="46" rx="13" stroke="#3B7A1E" stroke-width="2.2"/>
+                <text class="plate-cap cap-lime" x="0" y="-4" text-anchor="middle">운동만</text>
+                <text class="plate-num" x="0" y="17" text-anchor="middle">36명</text>
+              </g>
+            </g>
+          </g>
+
+          <g class="t2-outplate" id="v2-outplate" transform="translate(200,250)">
+            <g class="t2-out-in">
+              <rect class="plate-bg" x="-88" y="-23" width="176" height="46" rx="14" stroke="#0B2C6B" stroke-width="2.2"/>
+              <text class="plate-cap cap-slate" x="0" y="-3" text-anchor="middle">둘 다 안 좋아함 (바깥)</text>
+              <text class="plate-num" x="0" y="17" text-anchor="middle">16명</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="slider-block t2-slider">
+          <div class="sl-head"><span>겹침 정도</span><span class="sl-val" id="t2-slval">0%</span></div>
+          <input class="sl-range" id="t2-slider" type="range" min="0" max="100" step="1" value="0" aria-label="두 원을 겹치는 정도">
+          <div class="sl-ends"><span>0% 떨어짐</span><span>100% 합치기</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack t2-side">
+      <div class="btn-row four">
+        <button type="button" class="btn ghost" id="t2-prev" disabled>◀ 이전</button>
+        <button type="button" class="btn ghost" id="t2-next">다음 ▶</button>
+        <button type="button" class="btn primary" id="t2-auto">▶ 자동 재생</button>
+        <button type="button" class="btn ghost" id="t2-reset">↺ 처음으로</button>
+      </div>
+
+      <div id="t2-callout" class="callout info" role="status" aria-live="polite">
+        <span class="cico" aria-hidden="true">i</span><span id="t2-callout-txt">독서 68명, 운동 54명, 그리고 둘 다 좋아하는 18명까지 그림에 그려요.</span>
+      </div>
+
+      <div class="eq-box" id="t2-eqbox">
+        <div class="eq-panel on" data-panel="1">
+          <div class="eq-bigline"><span class="t-navy">전체 120명</span></div>
+          <div class="eq-chips">
+            <span class="pill ocean">독서 68명</span>
+            <span class="pill lime">운동 54명</span>
+            <span class="pill mint">둘 다 18명</span>
+          </div>
+        </div>
+        <div class="eq-panel" data-panel="2">
+          <div class="eq-bigline huge"><span class="t-ocean">68</span> + <span class="t-lime">54</span> = <span class="t-coral">122명?!</span></div>
+          <div class="eq-sub warn">전체 120명보다 2명이나 더 많아요!<br>18명이 두 번 세어졌어요.</div>
+        </div>
+        <div class="eq-panel" data-panel="3">
+          <div class="eq-chips">
+            <span class="pill ocean big">독서만 50명</span>
+            <span class="pill mint big">둘 다 18명</span>
+            <span class="pill lime big">운동만 36명</span>
+          </div>
+          <div class="eq-sub"><b>68 − 18 = 50명</b> &nbsp;·&nbsp; <b>54 − 18 = 36명</b></div>
+        </div>
+        <div class="eq-panel" data-panel="4">
+          <div class="method-switch" role="group" aria-label="두 가지 계산 방법">
+            <button type="button" class="method-btn active" data-m="A">방법 A · 중복 빼기</button>
+            <button type="button" class="method-btn" data-m="B">방법 B · 칸별 더하기</button>
+          </div>
+          <div class="mline mA on">68 + 54 − 18 = <b>104명</b></div>
+          <div class="mline mB">50 + 18 + 36 = <b>104명</b></div>
+          <div class="eq-sub">방법 버튼을 눌러 두 식을 번갈아 비교해 보세요.</div>
+        </div>
+        <div class="eq-panel" data-panel="5">
+          <div class="eq-bigline huge">120 − 104 = <span class="answer">16명</span></div>
+          <div class="check-strip">검산: 50 + 18 + 36 + 16 = 120명 ✅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-banner">
+    <span class="rb-badge" aria-hidden="true">✓</span>
+    <p>가운데(둘 다)부터 적고, 양쪽은 빼서 적기!</p>
+  </div>
+</section>
+
+<!-- ============================ TAB 3 ============================ -->
+<section class="tabpanel" id="panel-t3" role="tabpanel" aria-labelledby="tabbtn-t3" hidden>
+  <div class="t3-head">
+    <h2 class="sec-title">맛보기 퀴즈 <span>2문제</span></h2>
+    <div class="t3-progress" id="t3-progress" aria-live="polite">2문제 중 <b>0</b>문제 완성!</div>
+  </div>
+  <p class="sec-desc">그림의 네 칸을 채우고 <b>확인하기</b>를 눌러요. 가운데(둘 다)부터 적고, 양쪽은 빼서 적어요!</p>
+  <p class="t3-note">맛보기용이라 적은 내용은 저장되지 않아요. 마음껏 눌러 보세요!</p>
+  <div class="quiz-grid" id="quizGrid"></div>
+
+  <section class="lab" aria-labelledby="labTitle">
+    <h2 class="sec-title" id="labTitle">자유 숫자 실험실</h2>
+    <p class="sec-desc">숫자를 마음대로 움직여서 벤다이어그램이 어떻게 변하는지 살펴보세요.</p>
+    <div class="lab-grid">
+      <div class="stage">
+        <svg id="labSvg" class="venn-svg" viewBox="0 0 400 284" role="img" aria-label="자유 숫자 벤다이어그램">
+          <defs><clipPath id="lab-clipL"><circle cx="153" cy="124" r="94"/></clipPath></defs>
+          <rect x="3" y="3" width="394" height="278" rx="22" fill="#FFFFFF" stroke="#0B2C6B" stroke-width="3.5"/>
+          <text id="lab-totalTxt" x="15" y="22" class="sv-total">전체 100명</text>
+          <circle cx="153" cy="124" r="94" fill="#0069B4" fill-opacity="0.13" stroke="#0069B4" stroke-width="3.2"/>
+          <circle cx="247" cy="124" r="94" fill="#63B33A" fill-opacity="0.18" stroke="#3B7A1E" stroke-width="3.2"/>
+          <g clip-path="url(#lab-clipL)"><circle cx="247" cy="124" r="94" fill="#11998E" fill-opacity="0.32"/></g>
+          <text id="lab-lblL" x="137" y="56" text-anchor="middle" class="sv-clbl" fill="#0B3D74">A 60명</text>
+          <text id="lab-lblR" x="263" y="56" text-anchor="middle" class="sv-clbl" fill="#3B7A1E">B 50명</text>
+          <g transform="translate(108,124)"><g class="plate-in">
+            <rect class="plate-bg" x="-41" y="-23" width="82" height="46" rx="13" stroke="#0069B4" stroke-width="2.2"/>
+            <text class="plate-cap cap-ocean" x="0" y="-4" text-anchor="middle">A만</text>
+            <text id="lab-pl" class="plate-num" x="0" y="17" text-anchor="middle">40명</text>
+          </g></g>
+          <g transform="translate(200,124)"><g class="plate-in">
+            <rect class="plate-bg" x="-41" y="-23" width="82" height="46" rx="13" stroke="#11998E" stroke-width="2.6"/>
+            <text class="plate-cap cap-mint" x="0" y="-4" text-anchor="middle">둘 다</text>
+            <text id="lab-pm" class="plate-num" x="0" y="17" text-anchor="middle" fill="#0A6E64">20명</text>
+          </g></g>
+          <g transform="translate(292,124)"><g class="plate-in">
+            <rect class="plate-bg" x="-41" y="-23" width="82" height="46" rx="13" stroke="#3B7A1E" stroke-width="2.2"/>
+            <text class="plate-cap cap-lime" x="0" y="-4" text-anchor="middle">B만</text>
+            <text id="lab-pr" class="plate-num" x="0" y="17" text-anchor="middle">30명</text>
+          </g></g>
+          <g transform="translate(200,250)"><g class="plate-in">
+            <rect class="plate-bg" x="-88" y="-23" width="176" height="46" rx="14" stroke="#0B2C6B" stroke-width="2.2"/>
+            <text class="plate-cap cap-slate" x="0" y="-3" text-anchor="middle">둘 다 안 좋아함 (바깥)</text>
+            <text id="lab-po" class="plate-num" x="0" y="17" text-anchor="middle">10명</text>
+          </g></g>
+        </svg>
+      </div>
+
+      <div class="lab-controls">
+        <div class="lab-row">
+          <div class="lab-row-head"><label for="lab-total">전체 학생 수</label><output class="lab-val" id="lab-total-v">100명</output></div>
+          <input class="sl-range" id="lab-total" type="range" min="20" max="1000" step="1" value="100" style="--fill1:#0B2C6B; --fill2:#0069B4">
+        </div>
+        <div class="lab-row">
+          <div class="lab-row-head"><label for="lab-a">A를 좋아하는 학생</label><output class="lab-val" id="lab-a-v">60명</output></div>
+          <input class="sl-range" id="lab-a" type="range" min="5" max="100" step="1" value="60" style="--fill1:#0E4C86; --fill2:#008AC7">
+        </div>
+        <div class="lab-row">
+          <div class="lab-row-head"><label for="lab-b">B를 좋아하는 학생</label><output class="lab-val" id="lab-b-v">50명</output></div>
+          <input class="sl-range" id="lab-b" type="range" min="5" max="100" step="1" value="50" style="--fill1:#3B7A1E; --fill2:#63B33A">
+        </div>
+        <div class="lab-row">
+          <div class="lab-row-head"><label for="lab-both">둘 다 좋아하는 학생</label><output class="lab-val" id="lab-both-v">20명</output></div>
+          <input class="sl-range" id="lab-both" type="range" min="0" max="50" step="1" value="20" style="--fill1:#0A6E64; --fill2:#11998E">
+          <p class="lab-note" id="lab-bothNote">겹침은 0명 ~ 50명까지 가능해요</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-stats">
+      <div class="stat a"><span class="stat-cap">A만</span><span class="stat-num" id="lab-st-aonly">40명</span></div>
+      <div class="stat b"><span class="stat-cap">B만</span><span class="stat-num" id="lab-st-bonly">30명</span></div>
+      <div class="stat m"><span class="stat-cap">A 또는 B (합)</span><span class="stat-num" id="lab-st-union">90명</span></div>
+      <div class="stat n"><span class="stat-cap">둘 다 안 좋아함 (바깥)</span><span class="stat-num" id="lab-st-none">10명</span></div>
+    </div>
+    <div class="lab-formula">
+      <div class="fline">A + B − 둘 다 = 합 &nbsp;→&nbsp; <b id="lab-f1">60 + 50 − 20 = 90명</b></div>
+      <div class="fline">전체 − 합 = 바깥 &nbsp;→&nbsp; <b id="lab-f2">100 − 90 = 10명</b></div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<section class="cta" aria-labelledby="ctaTitle">
+  <div class="cta-inner">
+    <div class="cta-txt">
+      <span class="cta-kicker">무료 활동지 더 보기</span>
+      <h2 class="cta-title" id="ctaTitle">이런 활동지, <b>With 마이찡</b> 블로그에서 무료로 나눠요</h2>
+      <p class="cta-sub">인쇄해서 바로 쓰는 활동지와 새 소식을 블로그에서 만나 보세요.</p>
+    </div>
+    <a class="cta-btn" href="https://blog.naver.com/barbie-jjing">블로그 구경하기 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand"><span class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i></span><span>With 마이찡</span></div>
+  <a class="footer-link" href="https://blog.naver.com/barbie-jjing">blog.naver.com/barbie-jjing</a>
+  <div class="footer-copy">무단 배포 및 상업적 이용 금지</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- helpers ---------------- */
+var NS = 'http://www.w3.org/2000/svg';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function lerp(a, b, t){ return a + (b - a) * t; }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function smooth(e0, e1, x){ var t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+function easeInOut(p){ return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+var reduceMotion = false;
+try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+function fillRange(el){
+  var min = +el.min, max = +el.max, v = +el.value;
+  var p = max > min ? ((v - min) / (max - min) * 100) : 0;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+function svgEl(tag, attrs){
+  var el = document.createElementNS(NS, tag);
+  if (attrs){ for (var k in attrs) el.setAttribute(k, attrs[k]); }
+  return el;
+}
+
+/* ---------------- tabs ---------------- */
+var tabBtns = $$('.tab-btn');
+var tabPanels = { t1: $('#panel-t1'), t2: $('#panel-t2'), t3: $('#panel-t3') };
+function setTab(name, focus){
+  if (!tabPanels[name]) name = 't1';
+  tabBtns.forEach(function(b){
+    var on = b.getAttribute('data-tab') === name;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  for (var k in tabPanels) tabPanels[k].hidden = (k !== name);
+}
+function scrollToMain(){
+  var m = $('.main'), bar = $('.tabbar');
+  if (!m || !bar) return;
+  var barBottom = bar.getBoundingClientRect().bottom;
+  var r = m.getBoundingClientRect();
+  if (r.top < barBottom - 2){
+    window.scrollTo({ top: Math.max(0, window.pageYOffset + r.top - barBottom - 2), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+}
+tabBtns.forEach(function(b, i){
+  b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); scrollToMain(); });
+  b.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabBtns.length) % tabBtns.length;
+      setTab(tabBtns[n].getAttribute('data-tab'), true);
+      scrollToMain();
+      tabBtns[n].focus();
+    }
+  });
+});
+
+$$('.story-pill').forEach(function(b){
+  b.addEventListener('click', function(){
+    setTab(b.getAttribute('data-goto'));
+    scrollToMain();
+    var panel = tabPanels[b.getAttribute('data-goto')];
+    if (panel){ var first = panel.querySelector('button, input, a'); if (first) first.focus({ preventScroll: true }); }
+  });
+});
+
+/* =========================================================
+   TAB 1 — 5명 놀이
+   ========================================================= */
+var V1 = {
+  mode: 'six',
+  s: 0,
+  groups: { 1: 'left', 2: 'left', 3: 'both', 4: 'right', 5: 'right', 6: 'none' },
+  animId: 0, rafId: 0, moved: 0, refs: null
+};
+var V1_LABEL = { left: '산만 좋아함', right: '바다만 좋아함', both: '둘 다 좋아함', none: '둘 다 안 좋아함' };
+
+function v1ActiveIds(){ return V1.mode === 'six' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5]; }
+function v1Counts(){
+  var ids = v1ActiveIds();
+  var c = { left: 0, right: 0, both: 0, none: 0 };
+  ids.forEach(function(id){ c[V1.groups[id]]++; });
+  return c;
+}
+function v1BothIds(){
+  return v1ActiveIds().filter(function(id){ return V1.groups[id] === 'both'; });
+}
+function slotList(n){
+  // 2 columns, vertical grid. returns [[dx, dy], ...] for n tokens
+  var rows = Math.ceil(n / 2);
+  var out = [];
+  for (var i = 0; i < n; i++){
+    var row = Math.floor(i / 2), col = i % 2;
+    var inRow = Math.min(2, n - row * 2);
+    var dx = inRow === 1 ? 0 : (col === 0 ? -21 : 21);
+    var dy = (row - (rows - 1) / 2) * 46;
+    out.push([dx, dy]);
+  }
+  return out;
+}
+function makeTok(id, g, twin, withBadge, pop){
+  var el = svgEl('g', { 'class': 'tok tok-' + g + (pop ? ' tok-pop' : ''), 'data-id': String(id), 'data-twin': twin || '' });
+  var title = svgEl('title');
+  title.textContent = id + '번 학생 · ' + V1_LABEL[g] + ' (누르면 옮겨져요)';
+  el.appendChild(title);
+  var inner = svgEl('g', { 'class': 'tok-in' });
+  inner.appendChild(svgEl('rect', { 'class': 'tok-hit', x: -23, y: -24, width: 46, height: 48 }));
+  inner.appendChild(svgEl('circle', { 'class': 'tok-body', r: 13 }));
+  var num = svgEl('text', { 'class': 'tok-num', y: 5.5 });
+  num.textContent = String(id);
+  inner.appendChild(num);
+  if (withBadge){
+    var badge = svgEl('text', { 'class': 'tok-badge', y: 30 });
+    badge.textContent = '산+바다';
+    inner.appendChild(badge);
+  }
+  el.appendChild(inner);
+  return el;
+}
+function buildV1(){
+  var ids = v1ActiveIds();
+  var c = v1Counts();
+  var layer = $('#v1-tokens');
+  layer.innerHTML = '';
+  var refs = { left: [], right: [], bothA: [], bothB: [], none: [], halos: [] };
+  var idxIn = { left: 0, right: 0, both: 0, none: 0 };
+  var bothSlots = slotList(c.both);
+
+  var haloLayer = svgEl('g', { id: 'v1-halos' });
+  layer.appendChild(haloLayer);
+
+  ids.forEach(function(id){
+    var g = V1.groups[id];
+    var k = idxIn[g]++;
+    if (g === 'both'){
+      var sl = bothSlots[k];
+      var a = makeTok(id, 'both', 'A', c.both === 1, V1.moved === id);
+      var b = makeTok(id, 'both', 'B', c.both === 1, false);
+      layer.appendChild(a); layer.appendChild(b);
+      refs.bothA.push({ el: a, dx: sl[0], dy: sl[1] });
+      refs.bothB.push({ el: b, dx: sl[0], dy: sl[1] });
+      var halo = svgEl('g', { 'class': 'halo', opacity: 0 });
+      halo.appendChild(svgEl('circle', { r: 17, fill: '#11998E', 'fill-opacity': '0.22' }));
+      halo.appendChild(svgEl('circle', { 'class': 'halo-ring', r: 17, fill: 'none', stroke: '#11998E', 'stroke-width': '2.4' }));
+      haloLayer.appendChild(halo);
+      refs.halos.push(halo);
+    } else {
+      var slots = slotList(c[g]);
+      var off = slots[k];
+      var el = makeTok(id, g, '', false, V1.moved === id);
+      layer.appendChild(el);
+      refs[g].push({ el: el, dx: off[0], dy: off[1] });
+    }
+  });
+  V1.refs = refs;
+  V1.moved = 0;
+}
+function layoutV1(){
+  var s = clamp(V1.s, 0, 1);
+  var cxL = lerp(102, 152, s), cxR = lerp(298, 248, s), cy = 118;
+  $('#v1-cL').setAttribute('cx', cxL.toFixed(2));
+  $('#v1-cR').setAttribute('cx', cxR.toFixed(2));
+  $('#v1-clipCircle').setAttribute('cx', cxL.toFixed(2));
+  $('#v1-lensFill').setAttribute('cx', cxR.toFixed(2));
+  $('#v1-lensFill').setAttribute('fill-opacity', (0.30 * smooth(0.02, 0.5, s)).toFixed(3));
+
+  var c = v1Counts();
+  $('#v1-totalTxt').textContent = '전체 ' + v1ActiveIds().length + '명';
+  var lblL = $('#v1-lblL'), lblR = $('#v1-lblR');
+  lblL.setAttribute('x', lerp(102, 140, s).toFixed(1));
+  lblR.setAttribute('x', lerp(298, 260, s).toFixed(1));
+  lblL.textContent = '산 ' + (c.left + c.both) + '명';
+  lblR.textContent = '바다 ' + (c.right + c.both) + '명';
+  $('#v1-outTxt').textContent = '바깥 ' + c.none + '명';
+
+  var refs = V1.refs;
+  refs.left.forEach(function(r){
+    r.el.setAttribute('transform', 'translate(' + (cxL - 46 + r.dx).toFixed(1) + ',' + (cy + r.dy).toFixed(1) + ')');
+  });
+  refs.right.forEach(function(r){
+    r.el.setAttribute('transform', 'translate(' + (cxR + 46 + r.dx).toFixed(1) + ',' + (cy + r.dy).toFixed(1) + ')');
+  });
+  var axA = lerp(cxL + 46, 200, s), axB = lerp(cxR - 46, 200, s);
+  refs.bothA.forEach(function(r, i){
+    r.el.setAttribute('transform', 'translate(' + (axA + r.dx).toFixed(1) + ',' + (cy + r.dy).toFixed(1) + ')');
+    var h = refs.halos[i];
+    if (h){
+      h.setAttribute('transform', 'translate(' + (axA + r.dx).toFixed(1) + ',' + (cy + r.dy).toFixed(1) + ')');
+      h.setAttribute('opacity', smooth(0.72, 0.97, s).toFixed(3));
+    }
+  });
+  refs.bothB.forEach(function(r){
+    r.el.setAttribute('transform', 'translate(' + (axB + r.dx).toFixed(1) + ',' + (cy + r.dy).toFixed(1) + ')');
+  });
+  var none = refs.none, n = none.length;
+  none.forEach(function(r, i){
+    r.el.setAttribute('transform', 'translate(' + (200 + (i - (n - 1) / 2) * 44).toFixed(1) + ',248)');
+  });
+
+  var showBadge = c.both === 1 && (s < 0.2 || s > 0.86);
+  $('#v1').classList.toggle('v1-badge', showBadge);
+  $('#v1').classList.toggle('v1-bothfull', s > 0.9);
+}
+function updateV1UI(){
+  var ids = v1ActiveIds();
+  var c = v1Counts();
+  var total = ids.length;
+  var B = c.both, L = c.left + B, R = c.right + B, U = c.left + c.right + B, N = c.none;
+  var merged = V1.s >= 0.5;
+  var idTxt = v1BothIds().join('·');
+
+  var co = $('#v1-callout'), ctxt = $('#v1-callout-txt'), cico = co.querySelector('.cico');
+  if (merged){
+    if (B > 0){
+      co.className = 'callout good'; cico.textContent = '✓';
+      ctxt.textContent = B === 1 ? '겹친 1번만 빼면 정확해요!' : '겹친 ' + B + '명만 한 번씩 빼면 정확해요!';
+    } else {
+      co.className = 'callout good'; cico.textContent = '✓';
+      ctxt.textContent = '겹치는 학생이 없어요. 더한 값이 그대로 답이에요!';
+    }
+  } else {
+    if (B > 0){
+      co.className = 'callout warn'; cico.textContent = '!';
+      ctxt.textContent = idTxt + '번이 두 번 세어졌어요!';
+    } else {
+      co.className = 'callout info'; cico.textContent = 'i';
+      ctxt.textContent = '겹치는 학생이 없어서 두 번 세어진 학생이 없어요.';
+    }
+  }
+
+  $('#v1-eqbox').classList.toggle('is-merged', merged);
+  $('#e1-L').textContent = L;
+  $('#e1-R').textContent = R;
+  $('#e1-Sum').textContent = B > 0 ? (c.left + c.right + 2 * B) : U;
+  $('#e1-SumUnit').textContent = B > 0 ? '번 셈' : '명';
+  var note = $('#e1-note');
+  if (B > 0){
+    note.className = 'eq-note warn';
+    note.textContent = '(중복! ' + idTxt + '번이 두 번 세어졌어요)';
+  } else {
+    note.className = 'eq-note info';
+    note.textContent = '(겹치는 학생이 없어요)';
+  }
+  $('#e2-L').textContent = L;
+  $('#e2-R').textContent = R;
+  $('#e2-B').textContent = B;
+  $('#e2-U').textContent = U;
+  $('#e2-T').textContent = total;
+  $('#e2-U2').textContent = U;
+  $('#e2-N').textContent = N;
+
+  var pct = Math.round(V1.s * 100);
+  var sl = $('#v1-slider');
+  if (+sl.value !== pct) sl.value = pct;
+  fillRange(sl);
+  $('#v1-slval').textContent = pct + '%';
+}
+function v1AnimateTo(target, dur){
+  V1.animId++;
+  cancelAnimationFrame(V1.rafId);
+  var id = V1.animId;
+  if (reduceMotion){ V1.s = target; layoutV1(); updateV1UI(); return; }
+  var from = V1.s, start = null;
+  function frame(now){
+    if (id !== V1.animId) return;
+    if (start === null) start = now;
+    var p = clamp((now - start) / dur, 0, 1);
+    V1.s = lerp(from, target, easeInOut(p));
+    layoutV1(); updateV1UI();
+    if (p < 1) V1.rafId = requestAnimationFrame(frame);
+  }
+  V1.rafId = requestAnimationFrame(frame);
+}
+(function initV1(){
+  var svg = $('#v1');
+  svg.addEventListener('click', function(e){
+    // pick the nearest student token to the finger point (robust even when hit zones overlap)
+    var ctm = svg.getScreenCTM();
+    if (!ctm || !V1.refs) return;
+    var pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    var p = pt.matrixTransform(ctm.inverse());
+    var best = null, bd = 1e9;
+    var refs = V1.refs;
+    function tryList(list){
+      list.forEach(function(r){
+        var m = r.el.transform.baseVal.consolidate();
+        if (!m) return;
+        var d = Math.hypot(p.x - m.matrix.e, p.y - m.matrix.f);
+        if (d < bd){ bd = d; best = +r.el.getAttribute('data-id'); }
+      });
+    }
+    tryList(refs.left); tryList(refs.right); tryList(refs.bothA); tryList(refs.none);
+    if (best === null || bd > 30) return;
+    var order = ['left', 'right', 'both', 'none'];
+    var cur = order.indexOf(V1.groups[best]);
+    V1.groups[best] = order[(cur + 1) % order.length];
+    V1.moved = best;
+    buildV1(); layoutV1(); updateV1UI();
+  });
+  $$('.seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-mode');
+      if (V1.mode === m) return;
+      V1.mode = m;
+      $$('.seg-btn').forEach(function(x){
+        var on = x.getAttribute('data-mode') === m;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      V1.moved = 0;
+      buildV1(); layoutV1(); updateV1UI();
+    });
+  });
+  $('#v1-slider').addEventListener('input', function(e){
+    V1.animId++;
+    cancelAnimationFrame(V1.rafId);
+    V1.s = (+e.target.value) / 100;
+    layoutV1(); updateV1UI();
+  });
+  $('#v1-play').addEventListener('click', function(){
+    V1.animId++;
+    cancelAnimationFrame(V1.rafId);
+    if (V1.s > 0.02){ V1.s = 0; layoutV1(); updateV1UI(); }
+    v1AnimateTo(1, 2200);
+  });
+  $('#v1-reset').addEventListener('click', function(){
+    v1AnimateTo(0, 520);
+  });
+  buildV1(); layoutV1(); updateV1UI();
+})();
+
+/* =========================================================
+   TAB 2 — 120명 문제
+   ========================================================= */
+var T2 = { step: 1, t: 0, method: 'A', auto: false, runId: 0, animId: 0, rafId: 0, timer: null };
+var STEP_INFO = {
+  1: { title: '전체와 두 원',
+       desc: '전체는 120명. 독서를 좋아하는 학생 68명, 운동을 좋아하는 학생 54명, 둘 다 좋아하는 학생 18명을 그림에 그대로 옮겨요.',
+       callout: ['info', '독서 68명, 운동 54명, 그리고 둘 다 좋아하는 18명까지 그림에 그려요.'] },
+  2: { title: '그냥 더하면 생기는 일',
+       desc: '68 + 54 = 122명?! 전체 120명보다 2명이나 더 많아요! 18명이 독서에도, 운동에도 있어서 두 번 세어졌어요.',
+       callout: ['warn', '68 + 54 = 122명?! 전체 120명보다 2명 더 많아요! 18명이 두 번 세어졌어요.'] },
+  3: { title: '가운데 겹치기 (핵심!)',
+       desc: '두 원을 겹치면 가운데 18명이 딱 한 칸에 모여요. 독서만 68 − 18 = 50명, 운동만 54 − 18 = 36명!',
+       callout: ['good', '가운데 18명을 먼저 놓고, 양쪽은 빼서 적어요!'] },
+  4: { title: '독서 또는 운동을 좋아하는 학생',
+       desc: '빼서 계산해도, 칸별로 더해도 같은 104명이 나와요. 두 방법을 번갈아 눌러 보세요.',
+       callout: ['good', '두 방법 모두 104명! 같은 수를 다르게 쓴 것뿐이에요.'] },
+  5: { title: '둘 다 좋아하지 않는 학생',
+       desc: '전체 120명에서 독서 또는 운동을 좋아하는 104명을 빼면, 둘 다 좋아하지 않는 학생은 16명!',
+       callout: ['good', '120 − 104 = 16명! 검산까지 딱 맞아요.'] }
+};
+function layoutV2(){
+  var t = clamp(T2.t, 0, 1);
+  var cxL = lerp(104, 153, t), cxR = lerp(296, 247, t), cy = 124;
+  $('#v2-cL').setAttribute('cx', cxL.toFixed(2));
+  $('#v2-cR').setAttribute('cx', cxR.toFixed(2));
+  $('#v2-clipCircle').setAttribute('cx', cxL.toFixed(2));
+  $('#v2-lensFill').setAttribute('cx', cxR.toFixed(2));
+  $('#v2-lensFill').setAttribute('fill-opacity', (0.34 * t).toFixed(3));
+  $('#v2-totalL').setAttribute('transform', 'translate(' + cxL.toFixed(1) + ',' + cy + ')');
+  $('#v2-totalR').setAttribute('transform', 'translate(' + cxR.toFixed(1) + ',' + cy + ')');
+  var gxL = lerp(cxL, 200, t), gxR = lerp(cxR, 200, t);
+  $('#v2-ghostL').setAttribute('transform', 'translate(' + gxL.toFixed(1) + ',' + (cy + 44) + ')');
+  $('#v2-ghostR').setAttribute('transform', 'translate(' + gxR.toFixed(1) + ',' + (cy + 44) + ')');
+  var ghostOp = T2.step >= 2 ? (1 - smooth(0.84, 0.995, t)) : 0;
+  $('#v2-ghosts').setAttribute('opacity', ghostOp.toFixed(3));
+
+  var split = T2.step >= 3 && t >= 0.995;
+  var wrap = $('#v2wrap');
+  wrap.classList.toggle('is-split', split);
+  wrap.classList.toggle('is-outside', T2.step === 5);
+  wrap.classList.toggle('is-two', T2.step >= 2);
+  wrap.setAttribute('data-step', String(T2.step));
+
+  var pct = Math.round(t * 100);
+  var sl = $('#t2-slider');
+  if (+sl.value !== pct) sl.value = pct;
+  fillRange(sl);
+  $('#t2-slval').textContent = pct + '%';
+}
+function setMethod(m){
+  T2.method = m;
+  var wrap = $('#v2wrap');
+  wrap.classList.remove('m-A', 'm-B');
+  void wrap.getBoundingClientRect();
+  if (T2.step === 4) wrap.classList.add(m === 'A' ? 'm-A' : 'm-B');
+  $$('.method-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-m') === m); });
+  $$('.mline').forEach(function(l){ l.classList.toggle('on', l.classList.contains('m' + m)); });
+}
+function renderT2Step(){
+  var info = STEP_INFO[T2.step];
+  $('#t2-chip').textContent = T2.step + '단계';
+  $('#t2-title').textContent = info.title;
+  $('#t2-desc').textContent = info.desc;
+  $$('#t2-dots .sdot').forEach(function(b){
+    var n = +b.getAttribute('data-step');
+    b.classList.toggle('active', n === T2.step);
+    b.classList.toggle('done', n < T2.step);
+    if (n === T2.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  $$('#t2-eqbox .eq-panel').forEach(function(p){
+    p.classList.toggle('on', +p.getAttribute('data-panel') === T2.step);
+  });
+  var co = $('#t2-callout');
+  co.className = 'callout ' + info.callout[0];
+  co.querySelector('.cico').textContent = info.callout[0] === 'warn' ? '!' : (info.callout[0] === 'good' ? '✓' : 'i');
+  $('#t2-callout-txt').textContent = info.callout[1];
+  $('#t2-prev').disabled = T2.step === 1;
+  $('#t2-next').disabled = T2.step === 5;
+  if (T2.step === 4) setMethod(T2.method === 'B' && T2.auto ? 'B' : 'A');
+  else { $('#v2wrap').classList.remove('m-A', 'm-B'); }
+}
+function t2AnimateTo(target, dur){
+  T2.animId++;
+  cancelAnimationFrame(T2.rafId);
+  var id = T2.animId;
+  if (reduceMotion || dur <= 0){ T2.t = target; layoutV2(); return; }
+  var from = T2.t, start = null;
+  function frame(now){
+    if (id !== T2.animId) return;
+    if (start === null) start = now;
+    var p = clamp((now - start) / dur, 0, 1);
+    T2.t = lerp(from, target, easeInOut(p));
+    layoutV2();
+    if (p < 1) T2.rafId = requestAnimationFrame(frame);
+  }
+  T2.rafId = requestAnimationFrame(frame);
+}
+function gotoStep(n, instant, keepMethod){
+  n = clamp(n, 1, 5);
+  T2.step = n;
+  if (!keepMethod) T2.method = 'A';
+  renderT2Step();
+  var target = n <= 2 ? 0 : 1;
+  if (instant){ T2.animId++; cancelAnimationFrame(T2.rafId); T2.t = target; layoutV2(); }
+  else t2AnimateTo(target, n === 3 ? 1300 : 480);
+}
+function revealStepHead(){
+  var el = document.querySelector('.step-head');
+  if (!el) return;
+  var r = el.getBoundingClientRect();
+  var bar = document.querySelector('.tabbar').getBoundingClientRect();
+  var barBottom = Math.max(0, bar.bottom);
+  if (r.top < barBottom + 4 || r.bottom > window.innerHeight - 30){
+    var y = window.pageYOffset + r.top - barBottom - 10;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+}
+function stopAuto(){
+  T2.runId++;
+  if (T2.timer){ clearTimeout(T2.timer); T2.timer = null; }
+  if (T2.auto){ T2.auto = false; updateAutoBtn(); }
+}
+function updateAutoBtn(){
+  $('#t2-auto').textContent = T2.auto ? '⏸ 멈추기' : '▶ 자동 재생';
+}
+function playT2(){
+  stopAuto();
+  var run = T2.runId;
+  T2.auto = true; updateAutoBtn();
+  gotoStep(1, true);
+  var seq = [
+    [1500, function(){ gotoStep(2, false, true); }],
+    [2500, function(){ gotoStep(3, false, true); }],
+    [4400, function(){ gotoStep(4, false, true); }],
+    [1800, function(){ setMethod('B'); }],
+    [1900, function(){ gotoStep(5, false, true); }],
+    [900, function(){ T2.auto = false; updateAutoBtn(); }]
+  ];
+  var i = 0;
+  function next(){
+    if (run !== T2.runId) return;
+    if (i >= seq.length) return;
+    var item = seq[i++];
+    T2.timer = setTimeout(function(){
+      if (run !== T2.runId) return;
+      item[1]();
+      next();
+    }, item[0]);
+  }
+  next();
+}
+(function initT2(){
+  $('#t2-prev').addEventListener('click', function(){ stopAuto(); gotoStep(T2.step - 1); revealStepHead(); });
+  $('#t2-next').addEventListener('click', function(){ stopAuto(); gotoStep(T2.step + 1); revealStepHead(); });
+  $('#t2-reset').addEventListener('click', function(){ stopAuto(); gotoStep(1); revealStepHead(); });
+  $('#t2-auto').addEventListener('click', function(){
+    if (T2.auto) stopAuto(); else playT2();
+  });
+  $$('#t2-dots .sdot').forEach(function(b){
+    b.addEventListener('click', function(){ stopAuto(); gotoStep(+b.getAttribute('data-step')); revealStepHead(); });
+  });
+  $('#t2-slider').addEventListener('input', function(e){
+    stopAuto();
+    T2.animId++;
+    cancelAnimationFrame(T2.rafId);
+    T2.t = (+e.target.value) / 100;
+    layoutV2();
+  });
+  $$('.method-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setMethod(b.getAttribute('data-m')); });
+  });
+  renderT2Step();
+  layoutV2();
+})();
+
+/* =========================================================
+   TAB 3 — 퀴즈
+   ========================================================= */
+var QUIZ = [
+  { id: 1, level: '쉬움', total: 20, L: '강아지', R: '고양이', lP: '를', rP: '를', lTotal: 12, rTotal: 9,  both: 4,  lOnly: 8,  rOnly: 5,  none: 3, union: 17 },
+  { id: 2, level: '도전', total: 80, L: '피자',   R: '치킨',   lP: '를', rP: '을', lTotal: 45, rTotal: 42, both: 15, lOnly: 30, rOnly: 27, none: 8, union: 72 }
+];
+(function verifyQuizData(){
+  QUIZ.forEach(function(q){
+    if (q.lOnly !== q.lTotal - q.both || q.rOnly !== q.rTotal - q.both) throw new Error('quiz data: only');
+    if (q.union !== q.lTotal + q.rTotal - q.both) throw new Error('quiz data: union');
+    if (q.none !== q.total - q.union) throw new Error('quiz data: none');
+    if (q.lOnly + q.both + q.rOnly + q.none !== q.total) throw new Error('quiz data: sum');
+  });
+})();
+
+function quizSvg(q){
+  var id = q.id;
+  return '' +
+  '<svg class="venn-svg q-svg" viewBox="0 0 400 250" role="img" aria-label="문제 ' + id + ' 벤다이어그램 풀이 칸">' +
+    '<defs><clipPath id="q' + id + '-clipL"><circle cx="158" cy="102" r="84"/></clipPath></defs>' +
+    '<rect x="3" y="3" width="394" height="244" rx="20" fill="#FFFFFF" stroke="#0B2C6B" stroke-width="3.2"/>' +
+    '<text x="14" y="22" class="sv-total">전체 ' + q.total + '명</text>' +
+    '<circle cx="158" cy="102" r="84" fill="#0069B4" fill-opacity="0.13" stroke="#0069B4" stroke-width="2.8"/>' +
+    '<circle cx="242" cy="102" r="84" fill="#63B33A" fill-opacity="0.18" stroke="#3B7A1E" stroke-width="2.8"/>' +
+    '<g clip-path="url(#q' + id + '-clipL)"><circle cx="242" cy="102" r="84" fill="#11998E" fill-opacity="0.30"/></g>' +
+    '<g class="qplate p-ocean" data-f="left" transform="translate(116,102)"><g class="plate-in">' +
+      '<rect class="plate-bg" x="-38" y="-20" width="76" height="40" rx="12"/>' +
+      '<text class="plate-cap cap-ocean" x="0" y="-3" text-anchor="middle">' + q.L + '만</text>' +
+      '<text class="plate-num q-sv-val is-empty" data-f="left" x="0" y="16" text-anchor="middle">?</text>' +
+    '</g></g>' +
+    '<g class="qplate p-mint" data-f="both" transform="translate(200,102)"><g class="plate-in">' +
+      '<rect class="plate-bg" x="-38" y="-20" width="76" height="40" rx="12"/>' +
+      '<text class="plate-cap cap-mint" x="0" y="-3" text-anchor="middle">둘 다</text>' +
+      '<text class="plate-num q-sv-val is-empty" data-f="both" x="0" y="16" text-anchor="middle" fill="#0A6E64">?</text>' +
+    '</g></g>' +
+    '<g class="qplate p-lime" data-f="right" transform="translate(284,102)"><g class="plate-in">' +
+      '<rect class="plate-bg" x="-38" y="-20" width="76" height="40" rx="12"/>' +
+      '<text class="plate-cap cap-lime" x="0" y="-3" text-anchor="middle">' + q.R + '만</text>' +
+      '<text class="plate-num q-sv-val is-empty" data-f="right" x="0" y="16" text-anchor="middle">?</text>' +
+    '</g></g>' +
+    '<g class="qplate p-navy" data-f="none" transform="translate(200,220)"><g class="plate-in">' +
+      '<rect class="plate-bg" x="-78" y="-20" width="156" height="40" rx="12"/>' +
+      '<text class="plate-cap cap-slate" x="0" y="-3" text-anchor="middle">둘 다 안 좋아함 (바깥)</text>' +
+      '<text class="plate-num q-sv-val is-empty" data-f="none" x="0" y="16" text-anchor="middle">?</text>' +
+    '</g></g>' +
+  '</svg>';
+}
+function quizCardHtml(q){
+  var id = q.id;
+  return '' +
+  '<article class="quiz-card" data-qid="' + id + '">' +
+    '<div class="quiz-head">' +
+      '<span class="quiz-no">문제 ' + id + '</span>' +
+      '<span class="quiz-level lv-' + id + '">' + q.level + '</span>' +
+      '<span class="quiz-done" hidden></span>' +
+    '</div>' +
+    '<p class="quiz-text">전체 <b class="n navy">' + q.total + '명</b> 중 ' + q.L + q.lP + ' 좋아하는 학생 <b class="n ocean">' + q.lTotal + '명,</b> ' + q.R + q.rP + ' 좋아하는 학생 <b class="n lime">' + q.rTotal + '명,</b> 둘 다 좋아하는 학생 <b class="n mint">' + q.both + '명</b>일 때, <span class="quiz-ask">둘 다 좋아하지 않는 학생은 몇 명일까요?</span></p>' +
+    '<div class="q-venn">' + quizSvg(q) + '</div>' +
+    '<div class="q-fields">' +
+      '<div class="q-row" data-f="left">' +
+        '<span class="q-name"><i class="dot ocean"></i>' + q.L + '만</span>' +
+        '<span class="q-calc"><span class="q-scaf">' + q.lTotal + ' − ' + q.both + ' =</span>' +
+        '<input class="q-in" data-f="left" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="' + q.L + '만 좋아하는 학생 수" placeholder="?">' +
+        '<span class="q-unit">명</span><span class="q-mark" aria-hidden="true"></span></span>' +
+      '</div>' +
+      '<div class="q-row" data-f="both">' +
+        '<span class="q-name"><i class="dot mint"></i>둘 다 <small>(가운데)</small></span>' +
+        '<span class="q-calc"><span class="q-scaf">=</span>' +
+        '<input class="q-in" data-f="both" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="둘 다 좋아하는 학생 수" placeholder="?">' +
+        '<span class="q-unit">명</span><span class="q-mark" aria-hidden="true"></span></span>' +
+      '</div>' +
+      '<div class="q-row" data-f="right">' +
+        '<span class="q-name"><i class="dot lime"></i>' + q.R + '만</span>' +
+        '<span class="q-calc"><span class="q-scaf">' + q.rTotal + ' − ' + q.both + ' =</span>' +
+        '<input class="q-in" data-f="right" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="' + q.R + '만 좋아하는 학생 수" placeholder="?">' +
+        '<span class="q-unit">명</span><span class="q-mark" aria-hidden="true"></span></span>' +
+      '</div>' +
+      '<div class="q-row" data-f="none">' +
+        '<span class="q-name"><i class="dot slate"></i>둘 다 안 좋아함 <small>(바깥)</small></span>' +
+        '<span class="q-calc"><span class="q-scaf">' + q.total + ' − ( <span class="q-live" data-lf="left">?</span> + <span class="q-live" data-lf="both">?</span> + <span class="q-live" data-lf="right">?</span> ) =</span>' +
+        '<input class="q-in" data-f="none" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="둘 다 좋아하지 않는 학생 수" placeholder="?">' +
+        '<span class="q-unit">명</span><span class="q-mark" aria-hidden="true"></span></span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="q-feedback" role="status" aria-live="polite"></div>' +
+    '<div class="q-actions">' +
+      '<button type="button" class="btn primary q-check">확인하기</button>' +
+      '<button type="button" class="btn ghost q-clear">다시 쓰기</button>' +
+    '</div>' +
+  '</article>';
+}
+function syncQuizCard(card){
+  var vals = {};
+  ['left', 'both', 'right', 'none'].forEach(function(f){
+    var inp = card.querySelector('.q-in[data-f="' + f + '"]');
+    var raw = inp.value.trim();
+    vals[f] = raw === '' ? null : raw;
+    var sv = card.querySelector('.q-sv-val[data-f="' + f + '"]');
+    sv.textContent = raw === '' ? '?' : raw;
+    sv.classList.toggle('is-empty', raw === '');
+    var live = card.querySelector('.q-live[data-lf="' + f + '"]');
+    if (live) live.textContent = raw === '' ? '?' : raw;
+  });
+}
+function clearQuizMarks(card){
+  $$('.q-row', card).forEach(function(r){ r.classList.remove('ok', 'bad', 'empty'); });
+  $$('.q-mark', card).forEach(function(m){ m.textContent = ''; });
+  $$('.qplate', card).forEach(function(p){ p.removeAttribute('data-state'); });
+  card.classList.remove('done');
+}
+function buildHints(q, val){
+  var hints = [];
+  if (val.left !== null && val.left !== q.lOnly){
+    if (val.left === q.lTotal) hints.push('잠깐! 왼쪽 칸에 전체 숫자 ' + q.lTotal + '명을 그대로 넣었어요. 가운데 ' + q.both + '명을 빼 볼까요?');
+    else if (val.left === q.lTotal + q.both) hints.push(q.L + ' ' + q.lTotal + '명에 가운데 ' + q.both + '명을 더했어요. 더하지 말고 빼야 해요!');
+    else hints.push(q.L + '만 = ' + q.L + ' ' + q.lTotal + '명 − 둘 다 ' + q.both + '명');
+  }
+  if (val.both !== null && val.both !== q.both){
+    hints.push('가운데(둘 다)는 문제에 나온 ' + q.both + '명을 그대로 적어요.');
+  }
+  if (val.right !== null && val.right !== q.rOnly){
+    if (val.right === q.rTotal) hints.push('잠깐! 오른쪽 칸에 전체 숫자 ' + q.rTotal + '명을 그대로 넣었어요. 가운데 ' + q.both + '명을 빼 볼까요?');
+    else hints.push(q.R + '만 = ' + q.R + ' ' + q.rTotal + '명 − 둘 다 ' + q.both + '명');
+  }
+  if (val.none !== null && val.none !== q.none){
+    if (val.none === q.union) hints.push('합친 학생 ' + q.union + '명을 그대로 넣었어요. 전체 ' + q.total + '명에서 ' + q.union + '명을 빼 볼까요?');
+    else hints.push('바깥 = 전체 ' + q.total + '명 − (' + q.L + '만 + 둘 다 + ' + q.R + '만)');
+  }
+  if (hints.length === 0) hints.push('빈칸을 모두 채워 보세요.');
+  return hints.slice(0, 3).map(function(h){ return '<span class="hint">• ' + h + '</span>'; }).join('');
+}
+function updateProgress(){
+  var n = 0;
+  $$('.quiz-card').forEach(function(c){ if (c.classList.contains('done')) n++; });
+  $('#t3-progress').innerHTML = QUIZ.length + '문제 중 <b>' + n + '</b>문제 완성!';
+}
+function confetti(card){
+  if (reduceMotion) return;
+  var layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  var colors = ['#0B2C6B', '#0069B4', '#008AC7', '#11998E', '#63B33A', '#D9480F'];
+  for (var i = 0; i < 26; i++){
+    var s = document.createElement('i');
+    s.className = 'confetti';
+    var a = (Math.PI * 2 * i) / 26 + Math.random() * 0.4;
+    var d = 70 + Math.random() * 130;
+    s.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px');
+    s.style.setProperty('--dy', Math.round(Math.sin(a) * d * 0.8 - 20) + 'px');
+    s.style.setProperty('--rot', Math.round((Math.random() * 2 - 1) * 300) + 'deg');
+    s.style.background = colors[i % colors.length];
+    s.style.left = '50%';
+    s.style.top = '34%';
+    s.style.animationDelay = (Math.random() * 0.08) + 's';
+    layer.appendChild(s);
+  }
+  card.appendChild(layer);
+  setTimeout(function(){ if (layer.parentNode) layer.parentNode.removeChild(layer); }, 1300);
+}
+function checkQuiz(card){
+  var qid = +card.getAttribute('data-qid');
+  var q = QUIZ.filter(function(x){ return x.id === qid; })[0];
+  var exp = { left: q.lOnly, both: q.both, right: q.rOnly, none: q.none };
+  var val = {};
+  var allOk = true;
+  ['left', 'both', 'right', 'none'].forEach(function(f){
+    var inp = card.querySelector('.q-in[data-f="' + f + '"]');
+    var raw = inp.value.trim();
+    val[f] = raw === '' ? null : parseInt(raw, 10);
+    var row = card.querySelector('.q-row[data-f="' + f + '"]');
+    var mark = row.querySelector('.q-mark');
+    var plate = card.querySelector('.qplate[data-f="' + f + '"]');
+    row.classList.remove('ok', 'bad', 'empty');
+    if (val[f] === null || isNaN(val[f])){
+      row.classList.add('empty');
+      mark.textContent = '';
+      plate.removeAttribute('data-state');
+      allOk = false;
+    } else if (val[f] === exp[f]){
+      row.classList.add('ok');
+      mark.textContent = '✓';
+      plate.setAttribute('data-state', 'ok');
+    } else {
+      row.classList.add('bad');
+      mark.textContent = '✕';
+      plate.setAttribute('data-state', 'bad');
+      allOk = false;
+    }
+  });
+  var fb = card.querySelector('.q-feedback');
+  var doneBadge = card.querySelector('.quiz-done');
+  if (allOk){
+    card.classList.add('done');
+    doneBadge.hidden = false;
+    doneBadge.textContent = '✓ 완성!';
+    fb.className = 'q-feedback ok';
+    fb.innerHTML = '정확해요! <b>' + q.lOnly + ' + ' + q.both + ' + ' + q.rOnly + ' + ' + q.none + ' = ' + q.total + '명</b> ✅' +
+      '<span class="fb-sub">겹친 ' + q.both + '명을 한 번만 세면 딱 맞아요.</span>';
+    updateProgress();
+    confetti(card);
+  } else {
+    fb.className = 'q-feedback warn';
+    fb.innerHTML = buildHints(q, val);
+  }
+}
+function clearQuiz(card){
+  $$('.q-in', card).forEach(function(i){ i.value = ''; });
+  clearQuizMarks(card);
+  var fb = card.querySelector('.q-feedback');
+  fb.className = 'q-feedback';
+  fb.innerHTML = '';
+  syncQuizCard(card);
+}
+(function initQuiz(){
+  var grid = $('#quizGrid');
+  grid.innerHTML = QUIZ.map(quizCardHtml).join('');
+  grid.addEventListener('input', function(e){
+    var inp = e.target.closest ? e.target.closest('.q-in') : null;
+    if (!inp) return;
+    var clean = inp.value.replace(/[^0-9]/g, '').slice(0, 4);
+    if (clean !== inp.value) inp.value = clean;
+    var card = inp.closest('.quiz-card');
+    clearQuizMarks(card);
+    var fb = card.querySelector('.q-feedback');
+    fb.className = 'q-feedback';
+    fb.innerHTML = '';
+    syncQuizCard(card);
+  });
+  grid.addEventListener('click', function(e){
+    var chk = e.target.closest ? e.target.closest('.q-check') : null;
+    if (chk){ checkQuiz(chk.closest('.quiz-card')); return; }
+    var clr = e.target.closest ? e.target.closest('.q-clear') : null;
+    if (clr){ clearQuiz(clr.closest('.quiz-card')); }
+  });
+  updateProgress();
+})();
+
+/* =========================================================
+   TAB 3 — 자유 숫자 실험실
+   ========================================================= */
+var LAB = { total: 100, A: 60, B: 50, both: 20 };
+function normalizeLab(){
+  LAB.total = clamp(Math.round(LAB.total), 20, 1000);
+  LAB.A = clamp(Math.round(LAB.A), 5, LAB.total);
+  LAB.B = clamp(Math.round(LAB.B), 5, LAB.total);
+  var low = Math.max(0, LAB.A + LAB.B - LAB.total);
+  var hi = Math.min(LAB.A, LAB.B);
+  LAB.both = clamp(Math.round(LAB.both), low, hi);
+}
+function syncLab(){
+  var tI = $('#lab-total'), aI = $('#lab-a'), bI = $('#lab-b'), kI = $('#lab-both');
+  var low = Math.max(0, LAB.A + LAB.B - LAB.total);
+  var hi = Math.min(LAB.A, LAB.B);
+  tI.min = 20; tI.max = 1000; tI.value = LAB.total;
+  aI.min = 5; aI.max = LAB.total; aI.value = LAB.A;
+  bI.min = 5; bI.max = LAB.total; bI.value = LAB.B;
+  kI.min = low; kI.max = hi; kI.value = LAB.both;
+  fillRange(tI); fillRange(aI); fillRange(bI); fillRange(kI);
+  $('#lab-total-v').textContent = LAB.total + '명';
+  $('#lab-a-v').textContent = LAB.A + '명';
+  $('#lab-b-v').textContent = LAB.B + '명';
+  $('#lab-both-v').textContent = LAB.both + '명';
+  var note = $('#lab-bothNote');
+  if (low > 0) note.textContent = '겹침은 ' + low + '명 ~ ' + hi + '명 (전체 ' + LAB.total + '명 안에 들어가야 해요)';
+  else note.textContent = '겹침은 0명 ~ ' + hi + '명까지 가능해요';
+}
+function renderLab(){
+  var total = LAB.total, A = LAB.A, B = LAB.B, both = LAB.both;
+  var aOnly = A - both, bOnly = B - both, union = A + B - both, outside = total - union;
+  $('#lab-totalTxt').textContent = '전체 ' + total + '명';
+  $('#lab-lblL').textContent = 'A ' + A + '명';
+  $('#lab-lblR').textContent = 'B ' + B + '명';
+  $('#lab-pl').textContent = aOnly + '명';
+  $('#lab-pm').textContent = both + '명';
+  $('#lab-pr').textContent = bOnly + '명';
+  $('#lab-po').textContent = outside + '명';
+  $('#lab-st-aonly').textContent = aOnly + '명';
+  $('#lab-st-bonly').textContent = bOnly + '명';
+  $('#lab-st-union').textContent = union + '명';
+  $('#lab-st-none').textContent = outside + '명';
+  $('#lab-f1').textContent = A + ' + ' + B + ' − ' + both + ' = ' + union + '명';
+  $('#lab-f2').textContent = total + ' − ' + union + ' = ' + outside + '명';
+}
+(function initLab(){
+  var map = { 'lab-total': 'total', 'lab-a': 'A', 'lab-b': 'B', 'lab-both': 'both' };
+  Object.keys(map).forEach(function(id){
+    var el = $('#' + id);
+    el.addEventListener('input', function(){
+      LAB[map[id]] = +el.value;
+      normalizeLab();
+      syncLab();
+      renderLab();
+    });
+  });
+  normalizeLab(); syncLab(); renderLab();
+})();
+
+})();
+</script>
+</body>
+</html>
