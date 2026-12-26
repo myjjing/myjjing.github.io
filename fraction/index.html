@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>With 마이찡 · 분수 쪼개기 · 통분 모션</title>
+<style>
+/* ==========================================================================
+   디자인 노트 — 이 앱만의 스타일
+   이 페이지가 될 수 있었던 세 가지:
+     1) 크림색 공책에 색종이를 오려 붙인 분수 막대 — 손그림 테두리
+     2) 피자 상자 위 반투명 분수 조각판 — 유리처럼 겹쳐 보이는 조각
+     3) 자석 분수 교구 보드 — 순백 스튜디오 위에 로열 네이비 그라데이션
+        머리띠와 스펙트럼 5색 리본, 그 아래 '1 전체' 자석 막대와
+        같은 길이의 A·B 분수 막대, 그리고 칼선(점선)이 스르륵 그어지는
+        투명 조각판
+   고른 것: 3번. '같은 1을 여러 조각으로 쪼갠다'는 생각을 막대 길이는 그대로
+   둔 채 칼선만 늘려 보여 줄 때 가장 또렷하고 정확하기 때문이다.
+   바탕: 순백 #FFFFFF. 무대 카드만 옅은 쿨 서피스 #F3F7FC + 아주 옅은 점 격자.
+   색: 스펙트럼 5색 고정 — #0B2C6B · #0069B4 · #008AC7 · #11998E · #4C9A2A.
+       A 막대 = 오션 블루(#0069B4), B 막대 = 라임 그린(#4C9A2A), 경고 = 코랄.
+   금지: 아기자기한 장식, 흐린 회색 글씨, 외부 주소(CDN·글꼴·이미지).
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --white:#FFFFFF; --surface:#F3F7FC; --panel:#F8FBFF;
+  --navy:#0B2C6B; --navy-deep:#081E4A; --ink:#081E4A; --ink2:#2B4263;
+  --ocean:#0069B4; --sky:#008AC7; --mint:#11998E; --lime:#4C9A2A;
+  --ocean-ink:#004F8A; --sky-ink:#005C85; --mint-ink:#0A6A62; --lime-ink:#2F6416;
+  --coral:#C2410C; --coral-ink:#8F2F08;
+  --soft-navy:#E6EEF9; --soft-ocean:#E2F0FB; --soft-sky:#E0F3FC; --soft-mint:#E0F5F3; --soft-lime:#E9F5E3; --soft-coral:#FFF3E8;
+  --line:#C9DAEC; --line-soft:#E1EBF6; --line-strong:#9DB7D8;
+  --shadow: 0 10px 26px rgba(11,44,107,.09), 0 2px 6px rgba(11,44,107,.05);
+  --font-read:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-disp:'Jua', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+body{
+  margin:0; background:var(--white); color:var(--ink);
+  font-family:var(--font-read); font-weight:500;
+  font-size:clamp(17px, 4.55vw, 19px); line-height:1.6;
+  letter-spacing:-0.01em; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button,input,summary{font:inherit; color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid #0D8ABC; outline-offset:2px}
+img,svg{max-width:100%}
+.tabpanel[hidden]{display:none}
+[hidden]{display:none !important}
+
+/* ---------- fractions (세로 분수) ---------- */
+.frac{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.04; font-family:var(--font-disp); font-weight:400; vertical-align:middle; letter-spacing:0}
+.frac .fn{display:block; padding:0 .2em; border-bottom:2.4px solid currentColor}
+.frac .fd{display:block; padding:0 .2em}
+.fa{color:var(--ocean-ink)}
+.fb{color:var(--lime-ink)}
+
+/* ---------- top ribbon + hero ---------- */
+.top-ribbon{height:8px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
+.hero{position:relative; overflow:hidden; color:#fff; background:linear-gradient(105deg,#0A2A66 0%,#0A3577 50%,#0C5C97 81%,#0D8ABC 100%)}
+.hero-facets{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.hero-in{position:relative; max-width:1080px; margin:0 auto; padding:16px 16px 18px; display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap}
+.hero-mark{flex:0 0 auto; width:70px; height:70px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 4px 14px rgba(4,18,52,.35), 0 0 0 3px rgba(255,255,255,.32); overflow:hidden}
+.hero-mark img{width:60px; height:auto; display:block}
+.hero-txt{flex:1 1 210px; min-width:0}
+.hero-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:7px}
+.tag-private{display:inline-block; background:#B9F2E8; color:#083B36; font-weight:800; font-size:clamp(14px,3.7vw,15.5px); padding:1px 11px; border-radius:999px; line-height:1.5}
+.tag-series{display:inline-block; background:rgba(255,255,255,.14); border:1.5px solid rgba(255,255,255,.55); color:#fff; font-weight:800; font-size:clamp(14px,3.7vw,15.5px); padding:1px 11px; border-radius:999px; line-height:1.4}
+.hero h1{font-family:var(--font-disp); font-weight:400; font-size:clamp(32px, 8.6vw, 46px); line-height:1.12; color:#fff; letter-spacing:-0.005em; text-shadow:0 2px 0 rgba(4,18,52,.22)}
+.hero-sub{font-size:clamp(15.5px,4.2vw,18.5px); font-weight:700; color:#E6F3FC; margin-top:4px}
+.brand-chip{display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:15.5px; color:var(--navy); white-space:nowrap; padding:6px 12px; border-radius:999px; background:#fff; box-shadow:0 3px 10px rgba(4,18,52,.25)}
+.dots{display:inline-flex; gap:4px}
+.dots i{display:block; width:9px; height:9px; border-radius:50%}
+.d1{background:#0B2C6B}.d2{background:#0069B4}.d3{background:#008AC7}.d4{background:#11998E}.d5{background:#4C9A2A}
+.h1br{display:none}
+@media (max-width:600px){ .h1br{display:inline} }
+
+/* ---------- tabs ---------- */
+.tabbar{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:2px solid var(--line-soft); padding:8px 10px}
+.tabs{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; background:#E7EFF8; padding:5px; border-radius:20px}
+.tab-btn{min-height:54px; border:2px solid transparent; background:transparent; border-radius:15px; font-weight:800; font-size:clamp(14.5px,3.85vw,17px); color:var(--navy); cursor:pointer; padding:3px 2px; line-height:1.2; text-wrap:balance; touch-action:manipulation; transition:background .2s, color .2s, box-shadow .2s}
+.tab-btn[aria-selected="true"]{background:var(--navy); color:#fff; box-shadow:0 4px 12px rgba(11,44,107,.28)}
+.tab-btn:active{transform:scale(.985)}
+
+/* ---------- layout ---------- */
+.main{max-width:1080px; margin:0 auto; padding:14px 12px 6px}
+.stack{display:flex; flex-direction:column; gap:12px; min-width:0}
+.t1-layout,.t2-layout,.lab-layout{display:grid; gap:12px; grid-template-columns:minmax(0,1fr); min-width:0}
+@media (min-width:960px){
+  .t1-layout{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:22px; align-items:start}
+  .t2-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px 22px; align-items:start}
+  .lab-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:22px; align-items:start}
+  .hero-in{padding:22px 24px 24px}
+  .main{padding:16px 24px 8px}
+}
+
+/* ---------- stage / board ---------- */
+.stage{
+  background-color:var(--surface);
+  background-image:radial-gradient(#D3E1F3 1.1px, transparent 1.2px);
+  background-size:18px 18px;
+  border:2px solid var(--line); border-radius:24px; padding:3px;
+  box-shadow:var(--shadow); min-width:0;
+}
+.board{display:block; width:100%; height:auto; max-width:760px; margin:0 auto; user-select:none; -webkit-user-select:none; touch-action:manipulation}
+.board text{font-family:var(--font-read); user-select:none; -webkit-user-select:none}
+.board text.df{font-family:var(--font-disp)}
+
+/* ---------- segmented controls ---------- */
+.seg{display:grid; gap:6px; background:#E7EFF8; padding:5px; border-radius:18px}
+.seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg-btn{min-height:54px; border:2px solid transparent; border-radius:14px; background:transparent; color:var(--navy); cursor:pointer; padding:5px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.2; font-weight:800; font-size:clamp(16px,4.3vw,18.5px); touch-action:manipulation; transition:background .15s, border-color .15s, box-shadow .15s}
+.seg-btn[aria-pressed="true"]{background:#fff; border-color:var(--navy); box-shadow:0 3px 10px rgba(11,44,107,.14)}
+.seg-btn:active{transform:scale(.985)}
+
+/* ---------- slider ---------- */
+.slider-card{background:#fff; border:2px solid var(--line); border-radius:18px; padding:8px 14px 10px}
+.slider-head{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:clamp(16px,4.2vw,18px); color:var(--ink)}
+.slider-head output{font-family:var(--font-disp); font-size:clamp(24px,6vw,28px); color:var(--ocean-ink); line-height:1}
+.rng{-webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; background:transparent; margin:0; cursor:pointer; touch-action:pan-y}
+.rng::-webkit-slider-runnable-track{height:14px; border-radius:999px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
+.rng::-moz-range-track{height:14px; border-radius:999px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:32px; height:32px; margin-top:-9px; border-radius:50%; background:#fff; border:4px solid var(--navy); box-shadow:0 2px 8px rgba(8,30,74,.32)}
+.rng::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:#fff; border:4px solid var(--navy); box-shadow:0 2px 8px rgba(8,30,74,.32)}
+.slider-ends{display:flex; justify-content:space-between; gap:10px; font-size:clamp(13.5px,3.6vw,15px); font-weight:700; color:var(--ink2); margin-top:-4px}
+.slider-ends span:last-child{text-align:right}
+.rng-sm{height:44px}
+.rng-sm::-webkit-slider-runnable-track{height:10px; background:#D9E5F3}
+.rng-sm::-moz-range-track{height:10px; background:#D9E5F3}
+.rng-sm::-webkit-slider-thumb{width:28px; height:28px; margin-top:-9px; border-width:3.5px; border-color:var(--ocean)}
+.rng-sm::-moz-range-thumb{width:20px; height:20px; border-width:3.5px; border-color:var(--ocean)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:56px; padding:0 12px; border-radius:16px; font-weight:800; font-size:clamp(16.5px,4.35vw,19px); cursor:pointer; border:2px solid transparent; touch-action:manipulation; transition:transform .08s, background .15s; white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn svg{width:1.05em; height:1.05em; flex:0 0 auto}
+.btn-primary{background:var(--navy); color:#fff; box-shadow:0 6px 14px rgba(11,44,107,.25)}
+.btn-primary:hover{background:#0E3A82}
+.btn-ghost{background:#fff; color:var(--navy); border-color:var(--navy)}
+.btn-ghost:hover{background:var(--soft-navy)}
+.btn-sm{min-height:48px; font-size:clamp(15px,3.9vw,16.5px); padding:0 14px; border-radius:14px}
+.btn:disabled{opacity:.38; cursor:default; box-shadow:none}
+.btn-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.btn-auto{width:100%; min-height:54px; background:var(--soft-ocean); color:var(--ocean-ink); border:2px solid #A9CFF0; border-radius:16px; font-weight:800; font-size:clamp(16.5px,4.3vw,18.5px); display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; touch-action:manipulation}
+.btn-auto.is-on{background:var(--navy); color:#fff; border-color:var(--navy)}
+.btn-auto svg{width:1.05em; height:1.05em}
+.step-nav{display:flex; flex-direction:column; gap:8px}
+
+/* ---------- calc cards / equations ---------- */
+.calc-card{background:#fff; border:2px solid var(--line); border-radius:20px; padding:10px 14px 12px; box-shadow:0 4px 12px rgba(11,44,107,.05)}
+.calc-cap{font-weight:800; font-size:clamp(14.5px,3.8vw,16px); color:var(--ink2); text-align:center; margin-top:4px}
+.eq{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2px 8px; font-family:var(--font-disp); font-weight:400; text-align:center; line-height:1.15; color:var(--navy); font-size:clamp(27px,7.2vw,38px); margin-top:6px; letter-spacing:0}
+.eq .op{color:var(--ink2)}
+.eq .res{display:inline-flex; align-items:center; padding:0 .18em; border-radius:12px; border:2.5px solid transparent; color:var(--navy); transition:background .2s, border-color .2s, color .2s}
+.eq .res.qm{background:var(--soft-navy); border-color:#BFD4EE; color:var(--ink2); padding:0 .32em}
+.eq .res.wrong{background:var(--soft-coral); border-color:#E8854A; color:var(--coral-ink)}
+.eq .xmark{color:#C2410C; font-size:.92em; margin-left:-4px}
+.eq .sep{width:12px; flex:0 0 auto}
+.eq.sub{font-size:clamp(22px,5.7vw,30px); margin-top:4px; color:var(--ink2)}
+.eq.eq-final{font-size:clamp(25px,6.6vw,36px)}
+.eq-final .res{background:var(--soft-mint); border-color:var(--mint); color:#06524B}
+.simp-tag{font-family:var(--font-read); font-size:14px; font-weight:800; color:#06524B; background:var(--soft-mint); border:1.5px solid var(--mint); border-radius:999px; padding:1px 9px; margin-left:6px; align-self:center; line-height:1.5}
+.calc-note{font-size:clamp(15px,3.95vw,16.5px); font-weight:700; color:var(--ink2); text-align:center; margin-top:6px; line-height:1.5}
+
+/* ---------- Tab1 comparison card ---------- */
+.cmp-eq{display:flex; align-items:center; justify-content:center; gap:10px; font-family:var(--font-disp); font-weight:400; font-size:clamp(36px,9.4vw,48px); line-height:1.1; color:var(--navy)}
+.cmp-op{color:#C2410C; margin:0 2px}
+.cmp-txt{font-size:clamp(16px,4.2vw,18px); font-weight:700; color:var(--ink2); text-align:center; margin-top:6px; line-height:1.5}
+.cmp-sub{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; font-family:var(--font-disp); font-size:clamp(18px,4.8vw,22px); color:var(--ink2); margin-top:6px; line-height:1.15}
+
+/* ---------- Tab1 pickers ---------- */
+.pick-lead{font-size:clamp(15px,3.9vw,16.5px); font-weight:700; color:var(--ink2); line-height:1.5; margin-top:-2px}
+.pick{background:#fff; border:2px solid var(--line); border-radius:20px; padding:10px 12px 12px; box-shadow:0 4px 12px rgba(11,44,107,.05)}
+.pick-a{border-top:5px solid #0069B4}
+.pick-b{border-top:5px solid #4C9A2A}
+.pick-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.pick-tag{flex:0 0 auto; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-family:var(--font-disp); font-size:23px; color:#fff; line-height:1}
+.pick-a .pick-tag{background:#0069B4}
+.pick-b .pick-tag{background:#4C9A2A}
+.pick-name{font-weight:800; font-size:clamp(16px,4.1vw,18px); color:var(--ink2); flex:1 1 auto; white-space:nowrap}
+.nstep{display:inline-flex; align-items:center; gap:6px; margin-left:auto}
+.stp{width:50px; height:50px; border-radius:14px; border:2px solid var(--navy); background:#fff; color:var(--navy); font-size:28px; font-weight:800; line-height:1; cursor:pointer; display:grid; place-items:center; touch-action:manipulation; padding:0}
+.stp:active{transform:scale(.96)}
+.stp:disabled{opacity:.32; border-color:var(--line-strong); color:var(--line-strong); cursor:default}
+.nval{min-width:3.6em; display:inline-flex; justify-content:center; align-items:center; font-family:var(--font-disp); font-size:clamp(25px,5.8vw,29px); color:var(--navy); line-height:1.05}
+.chips{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:8px}
+.chip{min-height:48px; border-radius:12px; border:2px solid var(--line); background:#fff; font-weight:800; font-size:clamp(15px,3.9vw,16.5px); color:var(--navy); cursor:pointer; padding:2px; touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 3px 8px rgba(11,44,107,.25)}
+.chip:active{transform:scale(.98)}
+
+/* ---------- Tab1 equivalence chain ---------- */
+.chain-card{background:#fff; border:2px solid var(--line); border-radius:20px; padding:10px 12px 12px}
+.chain-cap{font-weight:800; font-size:clamp(15px,3.9vw,16.5px); color:var(--ink2); margin-bottom:4px}
+.chain-line{display:flex; align-items:center; flex-wrap:wrap; gap:2px 6px; font-family:var(--font-disp); font-size:clamp(19px,4.9vw,23px); color:var(--navy); line-height:1.1; padding:2px 0}
+.chain-tag{flex:0 0 auto; width:26px; height:26px; border-radius:8px; color:#fff; font-size:17px; display:grid; place-items:center; line-height:1}
+.chain-tag.ta{background:#0069B4}
+.chain-tag.tb{background:#4C9A2A}
+.chain-eq{color:#9DB7D8}
+.chain-f{display:inline-flex; padding:1px 4px; border-radius:9px; border:2px solid transparent}
+.chain-f.cur{background:var(--soft-sky); border-color:var(--sky)}
+
+/* ---------- Tab2 presets / steps ---------- */
+.preset-bank{display:flex; flex-direction:column; gap:6px}
+.preset-row{display:grid; gap:6px}
+.preset-row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.preset-row.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.preset-btn{min-height:56px; display:inline-flex; align-items:center; justify-content:center; gap:4px; border-radius:14px; border:2px solid var(--line); background:#fff; cursor:pointer; font-family:var(--font-disp); font-size:clamp(19px,4.9vw,22px); color:var(--navy); padding:4px 2px; touch-action:manipulation; transition:background .15s, border-color .15s, box-shadow .15s}
+.preset-btn .frac{font-size:.84em}
+.preset-btn .pop{color:var(--ink2); font-size:.9em}
+.preset-btn[aria-pressed="true"]{background:var(--soft-navy); border-color:var(--navy); box-shadow:0 0 0 1.5px var(--navy)}
+.preset-btn:active{transform:scale(.985)}
+.step-card{background:#fff; border:2px solid var(--line); border-radius:20px; padding:12px 14px 14px; box-shadow:0 4px 12px rgba(11,44,107,.05)}
+.step-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.step-chip{font-weight:800; font-size:clamp(14px,3.8vw,15.5px); color:var(--navy); background:var(--soft-navy); border:1.5px solid #BFD4EE; border-radius:999px; padding:1px 12px}
+.step-card h3{font-family:var(--font-disp); font-weight:400; font-size:clamp(22px,5.6vw,27px); color:var(--navy); line-height:1.25; margin-top:6px}
+.step-desc{font-size:clamp(15.5px,4vw,17px); font-weight:700; color:var(--ink2); line-height:1.55; margin-top:4px}
+.step-desc .frac{font-size:.84em}
+.callout-wrong{background:var(--soft-coral); border:2px solid #E8854A; border-radius:16px; padding:10px 12px; margin-top:10px; color:#7A2A06; font-weight:700; font-size:clamp(15.5px,3.95vw,17px); line-height:1.55}
+.cw-head{font-weight:800; font-size:clamp(16.5px,4.2vw,18px); color:#8F2F08; margin-bottom:2px}
+.callout-wrong b{font-weight:800; color:#8F2F08}
+.conv-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.conv-chip{display:inline-flex; align-items:center; gap:4px; font-family:var(--font-disp); font-size:clamp(19px,4.8vw,22px); padding:2px 10px; border-radius:12px; border:2px solid var(--line); background:#fff; line-height:1.2}
+.conv-chip.ca{background:var(--soft-ocean); border-color:#A9CFF0}
+.conv-chip.cb{background:var(--soft-lime); border-color:#B5D99F}
+.conv-op{color:var(--ink2)}
+.t2-slwrap{margin-top:10px}
+.t2-slwrap .slider-card{border-color:#A9CFF0; background:#FBFDFF}
+
+/* ---------- punchline ---------- */
+.punch{display:flex; gap:10px; align-items:flex-start; background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:10px 12px; font-weight:800; font-size:clamp(16.5px,4.3vw,18.5px); line-height:1.45; color:var(--ink2); margin-top:10px; transition:background .25s, border-color .25s, color .25s}
+.punch .p-ico{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:#DCE7F5; color:#5A7198; display:grid; place-items:center; margin-top:1px}
+.punch .p-ico svg{width:20px; height:20px}
+.punch.is-live{background:var(--soft-mint); border-color:var(--mint); color:#073F3A}
+.punch.is-live .p-ico{background:var(--mint); color:#fff}
+@keyframes popIn{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+.punch.is-live{animation:popIn .5s ease}
+
+/* ---------- details size box ---------- */
+.size-box{border:2px solid var(--line); border-radius:18px; background:#fff; overflow:hidden}
+.size-box summary{cursor:pointer; list-style:none; min-height:52px; display:flex; align-items:center; gap:8px; padding:8px 14px; font-weight:800; font-size:clamp(15.5px,4.1vw,17px); color:var(--ocean-ink)}
+.size-box summary::-webkit-details-marker{display:none}
+.size-box summary::before{content:""; flex:0 0 auto; width:9px; height:9px; border-right:3px solid currentColor; border-bottom:3px solid currentColor; transform:rotate(-45deg); transition:transform .2s; margin-right:2px}
+.size-box[open] summary::before{transform:rotate(45deg)}
+.size-rows{display:flex; flex-direction:column; gap:2px; padding:0 14px 10px}
+.size-row{display:grid; grid-template-columns:4.4em minmax(0,1fr) 2.4em; align-items:center; gap:8px; font-weight:800; font-size:16px}
+.size-row label{color:var(--ink2); white-space:nowrap}
+.size-row output{text-align:right; font-family:var(--font-disp); font-size:24px; color:var(--ocean-ink)}
+.size-hint{font-size:14px; font-weight:700; color:var(--ink2); padding:0 2px 4px; line-height:1.45}
+
+/* ---------- quiz ---------- */
+.sec-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.sec-head h2{font-family:var(--font-disp); font-weight:400; font-size:clamp(25px,6.4vw,32px); color:var(--navy); line-height:1.2}
+.sec-desc{font-size:clamp(15.5px,4vw,17px); font-weight:700; color:var(--ink2); line-height:1.5}
+.prog-row{display:flex; align-items:center; gap:8px; margin-top:-2px}
+.prog-dots{display:inline-flex; gap:5px}
+.prog-dots i{display:block; width:12px; height:12px; border-radius:50%; background:#D9E5F3; border:1.5px solid #B9CDE6}
+.prog-dots i.on{background:var(--mint); border-color:var(--mint)}
+.prog-chip{font-weight:800; font-size:clamp(14.5px,3.8vw,16px); color:var(--navy); background:var(--soft-navy); border:1.5px solid #BFD4EE; border-radius:999px; padding:1px 12px}
+.quiz-list{display:flex; flex-direction:column; gap:12px; margin-top:10px}
+.quiz{background:#fff; border:2px solid var(--line); border-radius:22px; padding:12px 14px 14px; box-shadow:0 4px 12px rgba(11,44,107,.05)}
+.quiz.is-done{border-color:var(--mint); background:linear-gradient(180deg,#F2FBF8 0%, #FFFFFF 75%)}
+.quiz-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.qnum{flex:0 0 auto; width:40px; height:40px; border-radius:12px; background:var(--soft-navy); color:var(--navy); font-family:var(--font-disp); font-size:24px; display:grid; place-items:center; line-height:1}
+.quiz.is-done .qnum{background:var(--mint); color:#fff}
+.qmeta{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.qmeta h3{font-family:var(--font-disp); font-weight:400; font-size:clamp(20px,5.3vw,25px); color:var(--navy); line-height:1.25}
+.qlvl{font-size:13.5px; font-weight:800; padding:1px 10px; border-radius:999px; border:1.5px solid; white-space:nowrap}
+.qlvl-easy{background:var(--soft-lime); color:var(--lime-ink); border-color:#B5D99F}
+.qlvl-mid{background:var(--soft-ocean); color:var(--ocean-ink); border-color:#A9CFF0}
+.qlvl-hard{background:var(--soft-coral); color:var(--coral-ink); border-color:#F0BF9C}
+.qdone{flex:0 0 auto; display:none; align-items:center; gap:3px; background:var(--mint); color:#fff; font-weight:800; font-size:14.5px; padding:3px 11px; border-radius:999px; line-height:1.4}
+.qdone svg{width:15px; height:15px}
+.quiz.is-done .qdone{display:inline-flex}
+.quiz-body{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:6px}
+@media (min-width:720px){ .quiz-body{grid-template-columns:minmax(0,250px) minmax(0,1fr); align-items:center; gap:16px} }
+.q-svg{display:block; width:100%; max-width:270px; height:auto; margin:0 auto}
+.q-svg text{font-family:var(--font-read)}
+.q-svg text.df{font-family:var(--font-disp)}
+.quiz-ask{min-width:0}
+.q-text{font-weight:700; font-size:clamp(16.5px,4.3vw,18.5px); color:var(--ink); line-height:1.55}
+.q-text .frac{font-size:.8em}
+.q-text b{font-weight:800; color:var(--navy); background:var(--soft-sky); padding:0 5px; border-radius:7px}
+.q-eq{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; font-family:var(--font-disp); font-weight:400; font-size:clamp(30px,7.6vw,38px); color:var(--navy); line-height:1; margin-top:8px}
+.q-eq .op{color:var(--ink2)}
+.ansfrac{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; border:2.5px solid var(--line-strong); border-radius:14px; background:#fff; min-width:88px; padding:4px 8px 3px; margin-left:2px}
+.ansfrac:focus-within{border-color:#0D8ABC; box-shadow:0 0 0 3px rgba(13,138,188,.22)}
+.q-nin,.q-din{width:2.3em; border:0; outline:none; background:transparent; font-family:var(--font-disp); font-size:clamp(28px,7vw,34px); color:var(--navy); text-align:center; padding:0; line-height:1.15}
+.q-nin::placeholder,.q-din::placeholder{color:#8AA0BF}
+.ansbar{display:block; height:3px; width:2.8em; border-radius:2px; background:var(--navy); margin:1px 0}
+.ansden{font-family:var(--font-disp); font-size:clamp(28px,7vw,34px); line-height:1.15; color:var(--navy); padding:0 4px}
+.ans-row{display:flex; gap:8px; align-items:stretch; margin-top:10px}
+.quiz-ask .ans-row{justify-content:center}
+.quiz-ask .q-check{width:100%; max-width:320px}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.is-shake{animation:shakeX .34s ease; border-color:var(--coral) !important}
+.q-fb{margin-top:8px; font-size:clamp(15.5px,4vw,17px); font-weight:700; line-height:1.55; border-radius:14px}
+.q-fb:empty{display:none}
+.q-fb svg{width:1.15em; height:1.15em; vertical-align:-0.2em; margin-right:3px}
+.q-fb.hint{background:var(--soft-coral); border:2px solid #F0BF9C; color:#7A2A06; padding:8px 12px}
+.q-fb.ok{background:var(--soft-mint); border:2px solid var(--mint); color:#07524B; padding:8px 12px}
+.q-fb.plain{background:var(--soft-navy); border:2px solid #BFD4EE; color:var(--navy); padding:8px 12px}
+.q-hintwrap{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px}
+.quiz.is-done .q-eq,.quiz.is-done .ans-row{display:none}
+.q-retry{margin-top:8px}
+.all-done{display:flex; align-items:center; gap:10px; background:linear-gradient(100deg,#E0F5F3 0%,#E9F5E3 100%); border:2px solid var(--mint); border-radius:20px; padding:12px 14px; margin-top:12px}
+.all-done .ad-ico{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:var(--mint); color:#fff; display:grid; place-items:center}
+.all-done .ad-ico svg{width:24px; height:24px}
+.all-done p{font-family:var(--font-disp); font-size:clamp(21px,5.4vw,26px); color:#064A44; line-height:1.3}
+.all-done small{display:block; font-family:var(--font-read); font-weight:700; font-size:clamp(14.5px,3.7vw,16px); color:var(--ink2); margin-top:2px}
+
+/* ---------- lab ---------- */
+.lab{margin-top:6px; padding-top:16px; border-top:2px solid var(--line-soft); display:flex; flex-direction:column; gap:10px; min-width:0}
+.lab h2{font-family:var(--font-disp); font-weight:400; font-size:clamp(25px,6.4vw,32px); color:var(--navy); line-height:1.2}
+.lab-layout{margin-top:2px}
+
+/* ---------- footer ---------- */
+.foot{max-width:1080px; margin:0 auto; padding:22px 16px calc(28px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
+.foot-brand{display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:17px; color:var(--navy)}
+.foot-note{font-size:14px; font-weight:700; color:var(--ink2)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+}
+
+/* ==========================================================================
+   공개판 공통 — 다른 모션 바로가기 · 다른 무료 학습자료 5개 · 푸터
+   (venn/index.html의 more·footer 블록과 같은 디자인을 그대로 이어 씀)
+   ========================================================================== */
+:root{--mint-deep:#0A6E64}
+/* ---------- other motions (허브로) ---------- */
+.motelink{max-width:1080px; margin:24px auto 0; padding:0 16px}
+.motelink-a{display:flex; align-items:center; gap:11px; min-height:64px; padding:11px 14px 11px 16px; background:linear-gradient(180deg,#F7FAFE 0%,#EEF5FC 100%); border:2px solid var(--line); border-radius:20px; text-decoration:none; color:var(--navy); touch-action:manipulation; transition:transform .12s, background .15s}
+.motelink-a:active{transform:translateY(1px); background:var(--surface)}
+.motelink-txt{flex:1 1 auto; min-width:0; font-weight:800; font-size:clamp(16px,4.1vw,18px); line-height:1.4; color:var(--navy-deep); letter-spacing:-0.01em}
+.motelink-txt b{color:var(--ocean); font-weight:900}
+.motelink-arrow{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--soft-ocean); color:var(--ocean-ink); font-weight:900; font-size:17px; line-height:1}
+
+/* ---------- more free materials (다른 무료 학습자료 5개) ---------- */
+.more{max-width:1080px; margin:26px auto 0; padding:0 16px}
+.more-title{margin:0; font-weight:900; font-size:clamp(20.5px,5.3vw,27px); line-height:1.32; color:var(--navy-deep); letter-spacing:-0.02em}
+.more-sub{margin:6px 0 0; font-weight:700; font-size:clamp(15.5px,3.9vw,17px); color:var(--ink2); line-height:1.5}
+.more-sub b{color:var(--ocean); font-weight:900}
+.more-list{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px}
+.more-list li{--accent:#0B2C6B; --num:#0B2C6B; --soft:var(--soft-navy); --edge:#A9C0E0}
+.more-list li:nth-child(2){--accent:#0069B4; --num:#0B4C85; --soft:var(--soft-ocean); --edge:#9CC5E8}
+.more-list li:nth-child(3){--accent:#008AC7; --num:#075E85; --soft:var(--soft-sky); --edge:#8FD3EE}
+.more-list li:nth-child(4){--accent:#11998E; --num:#0A6B62; --soft:var(--soft-mint); --edge:#7FD6CD}
+.more-list li:nth-child(5){--accent:#4C9A2A; --num:#2F6518; --soft:var(--soft-lime); --edge:#A9D48C}
+.more-card{position:relative; display:flex; align-items:center; gap:11px; min-height:74px; padding:11px 12px 11px 18px; background:#fff; border:2px solid var(--line); border-radius:20px; text-decoration:none; color:var(--navy); overflow:hidden; touch-action:manipulation; transition:transform .12s, background .15s}
+.more-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--accent)}
+.more-card:active{transform:translateY(1px); background:var(--surface)}
+.more-no{flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-family:var(--font-disp); font-weight:900; font-size:18px; line-height:1; letter-spacing:0; background:var(--soft); color:var(--num); border:1.5px solid var(--edge)}
+.more-body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.more-name{font-weight:900; font-size:clamp(18px,4.7vw,21px); line-height:1.34; color:var(--navy-deep); letter-spacing:-0.02em}
+.more-free{font-weight:800; font-size:.82em; color:var(--mint-deep); white-space:nowrap}
+.more-desc{font-weight:700; font-size:clamp(15px,3.9vw,16.5px); line-height:1.4; color:#3A5478}
+.more-arrow{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--soft); color:var(--num); font-weight:900; font-size:17px; line-height:1}
+@media (min-width:820px){
+  .more-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
+  .more-list li:last-child:nth-child(odd){grid-column:1 / -1}
+}
+
+/* ---------- footer ---------- */
+.footer{max-width:1080px; margin:18px auto 0; padding:18px 16px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center; color:var(--navy); border-top:2px solid var(--line-soft)}
+.footer-brand{display:inline-flex; align-items:center; gap:9px; font-weight:900; font-size:19px; letter-spacing:-0.01em; color:var(--navy)}
+.footer .dots i{width:11px; height:11px}
+.footer-link{font-weight:800; font-size:15.5px; color:var(--ocean); text-decoration:none; border-bottom:1.5px solid #9CC5E8; line-height:1.5}
+.footer-copy{font-weight:700; font-size:13.5px; color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="top-ribbon" aria-hidden="true"></div>
+
+<header class="hero">
+  <svg class="hero-facets" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <polygon points="820,-10 1210,-10 1210,150 1010,260 860,200 940,90" fill="#FFFFFF" opacity=".07"/>
+    <polygon points="1020,-10 1210,-10 1210,90" fill="#FFFFFF" opacity=".09"/>
+    <polygon points="1090,120 1210,60 1210,210" fill="#7BE3D6" opacity=".14"/>
+    <polygon points="-20,170 210,260 -20,260" fill="#7BE3D6" opacity=".12"/>
+    <polygon points="430,260 560,150 700,260" fill="#FFFFFF" opacity=".05"/>
+    <polygon points="640,-10 760,-10 700,40" fill="#FFFFFF" opacity=".06"/>
+    <circle cx="1000" cy="60" r="3" fill="#ffffff" opacity=".5"/>
+    <circle cx="330" cy="44" r="2.4" fill="#7BE3D6" opacity=".6"/>
+  </svg>
+  <div class="hero-in">
+    <div class="hero-mark"><img src="data:image/webp;base64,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" width="154" height="160" alt=""></div>
+    <div class="hero-txt">
+      <div class="hero-tags"><span class="tag-private">무료 모션 교구</span><span class="tag-series">보이는 수학 · 모션 교구</span></div>
+      <h1>분수 쪼개기 ·<br class="h1br"> 통분 모션</h1>
+      <p class="hero-sub">같은 1을 쪼개도 양은 그대로! 통분이 왜 필요한지 눈으로 봐요.</p>
+    </div>
+    <span class="brand-chip" aria-label="With 마이찡"><span class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i></span>With 마이찡</span>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="활동 선택">
+  <div class="tabs" role="tablist" aria-label="분수 활동">
+    <button type="button" class="tab-btn" role="tab" id="tabbtn-t1" aria-controls="panel-t1" aria-selected="true" data-tab="t1">① 같은 1 쪼개기</button>
+    <button type="button" class="tab-btn" role="tab" id="tabbtn-t2" aria-controls="panel-t2" aria-selected="false" data-tab="t2" tabindex="-1">② 통분 · 다른 분모 계산</button>
+    <button type="button" class="tab-btn" role="tab" id="tabbtn-t3" aria-controls="panel-t3" aria-selected="false" data-tab="t3" tabindex="-1">③ 퀴즈 · 실험실</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ============================ ① 같은 1 쪼개기 ============================ -->
+<section class="tabpanel" id="panel-t1" role="tabpanel" aria-labelledby="tabbtn-t1">
+  <div class="stack">
+    <p class="sec-desc">같은 <b>1</b>을 몇 조각으로 쪼개는지에 따라 한 조각의 크기가 달라져요. 슬라이더로 더 잘게 쪼개도 색칠한 양은 그대로!</p>
+
+    <div class="seg seg-2" role="group" aria-label="보드 보기 방식" id="t1-view">
+      <button type="button" class="seg-btn" data-view="bar" aria-pressed="true">가로 막대 보기</button>
+      <button type="button" class="seg-btn" data-view="pie" aria-pressed="false">원형(피자) 보기</button>
+    </div>
+
+    <div class="t1-layout">
+      <div class="stack">
+        <div class="stage">
+          <svg id="t1-svg" class="board" viewBox="0 0 360 244" role="img" aria-label="같은 길이의 1 전체 막대 아래에 A, B 두 분수 막대가 있습니다."></svg>
+        </div>
+        <div class="calc-card">
+          <div class="cmp-eq" id="t1-cmpeq" aria-live="polite"></div>
+          <p class="cmp-txt" id="t1-cmptxt"></p>
+          <p class="cmp-sub" id="t1-cmpsub"></p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="slider-card">
+          <div class="slider-head"><label for="t1-k">쪼개기 배율</label><output id="t1-kout" for="t1-k">×1</output></div>
+          <input id="t1-k" class="rng" type="range" min="1" max="4" step="1" value="1" aria-label="막대를 더 잘게 쪼개는 배율">
+          <div class="slider-ends"><span>×1 그대로</span><span>×4 더 잘게 쪼개기</span></div>
+        </div>
+
+        <p class="pick-lead">각 막대를 <b>몇 조각</b>으로 나누고 <b>몇 조각</b>을 색칠할지 골라 보세요. 막대를 직접 눌러도 돼요.</p>
+
+        <div class="pick pick-a">
+          <div class="pick-top">
+            <span class="pick-tag" aria-hidden="true">A</span><span class="pick-name">파란 막대</span>
+            <div class="nstep" data-strip="A" role="group" aria-label="A 막대 색칠한 조각 수">
+              <button type="button" class="stp" data-strip="A" data-dir="-1" aria-label="A 색칠한 조각 줄이기">−</button>
+              <span class="nval" id="t1-nvalA"></span>
+              <button type="button" class="stp" data-strip="A" data-dir="1" aria-label="A 색칠한 조각 늘리기">+</button>
+            </div>
+          </div>
+          <div class="chips" id="t1-chipsA" role="group" aria-label="A 막대 조각 수 고르기"></div>
+        </div>
+
+        <div class="pick pick-b">
+          <div class="pick-top">
+            <span class="pick-tag" aria-hidden="true">B</span><span class="pick-name">초록 막대</span>
+            <div class="nstep" data-strip="B" role="group" aria-label="B 막대 색칠한 조각 수">
+              <button type="button" class="stp" data-strip="B" data-dir="-1" aria-label="B 색칠한 조각 줄이기">−</button>
+              <span class="nval" id="t1-nvalB"></span>
+              <button type="button" class="stp" data-strip="B" data-dir="1" aria-label="B 색칠한 조각 늘리기">+</button>
+            </div>
+          </div>
+          <div class="chips" id="t1-chipsB" role="group" aria-label="B 막대 조각 수 고르기"></div>
+        </div>
+
+        <div class="chain-card">
+          <div class="chain-cap">쪼개도 양은 그대로 — 크기가 같은 분수</div>
+          <div id="t1-chain"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ② 통분 · 다른 분모 계산 ============================ -->
+<section class="tabpanel" id="panel-t2" role="tabpanel" aria-labelledby="tabbtn-t2" hidden>
+  <div class="stack">
+    <p class="sec-desc">분모가 다르면 조각 크기가 달라요. 같은 크기로 쪼개고(통분) 분자만 계산하는 과정을 5단계로 따라가요.</p>
+
+    <div class="preset-bank" id="t2-presets" role="group" aria-label="계산 문제 고르기"></div>
+
+    <div class="t2-layout">
+      <div class="stack">
+        <div class="stage">
+          <svg id="t2-svg" class="board" viewBox="0 0 360 198" role="img" aria-label="분수 막대 두 개가 있습니다."></svg>
+        </div>
+        <div class="step-nav">
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="t2-prev">◀ 이전</button>
+            <button type="button" class="btn btn-primary" id="t2-next">다음 ▶</button>
+          </div>
+          <button type="button" class="btn-auto" id="t2-auto" aria-pressed="false">▶ 자동으로 보기</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="prog-dots" id="t2-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="step-chip" id="t2-stepchip">1 / 5 단계</span>
+          </div>
+          <h3 id="t2-title">1단계 · 문제 보기</h3>
+          <p class="step-desc" id="t2-desc"></p>
+
+          <div class="t2-slwrap" id="t2-slwrap" hidden>
+            <div class="slider-card">
+              <div class="slider-head"><label for="t2-p">통분 쪼개기 (칼선)</label><output id="t2-pout" for="t2-p">0%</output></div>
+              <input id="t2-p" class="rng" type="range" min="0" max="100" step="1" value="0" aria-label="두 막대를 공통 분모로 쪼개는 정도">
+              <div class="slider-ends"><span>0% 원래 조각</span><span>100% 공통 분모로 쪼개기</span></div>
+            </div>
+            <div class="conv-row" id="t2-conv"></div>
+          </div>
+
+          <div class="callout-wrong" id="t2-wrong" hidden></div>
+
+          <div class="punch is-live" id="t2-punch" hidden>
+            <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="p-text">먼저 조각 크기를 똑같이 맞추고(통분), 그다음 위 숫자(분자)만 계산해요!</span>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-cap" id="t2-eqcap"></div>
+          <div class="eq" id="t2-eq"></div>
+          <div class="eq sub" id="t2-eq2" hidden></div>
+          <p class="calc-note" id="t2-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ③ 퀴즈·실험실 ============================ -->
+<section class="tabpanel" id="panel-t3" role="tabpanel" aria-labelledby="tabbtn-t3" hidden>
+  <div class="stack">
+    <div class="sec-head">
+      <h2>도전! 분수 퀴즈</h2>
+      <span class="prog-chip" id="quiz-count" aria-live="polite">0 / 4</span>
+    </div>
+    <div class="prog-row">
+      <span class="prog-dots" id="quiz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p class="sec-desc">문제를 풀고 <b>확인하기</b>를 눌러 보세요. 맞히면 하나씩 해결 표시가 켜져요!</p>
+    </div>
+
+    <div class="quiz-list" id="quiz-list"></div>
+
+    <div class="all-done" id="quiz-all" hidden role="status">
+      <span class="ad-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.5l6.1-.7z" fill="currentColor"/></svg></span>
+      <p>4문제 모두 정답! 통분 박사가 되었어요!<small>② 통분 계산 탭에서 과정을 한 번 더 따라가 보세요.</small></p>
+    </div>
+
+    <!-- 자유 분수 계산 실험실 -->
+    <section class="lab" aria-labelledby="labTitle">
+      <h2 id="labTitle">자유 분수 계산 실험실</h2>
+      <p class="sec-desc">두 분수를 골라 더하거나 빼고, <b>통분 쪼개기</b> 슬라이더를 움직여 보세요. 합이 1보다 크면 막대가 두 줄로 나타나요!</p>
+
+      <div class="seg seg-2" role="group" aria-label="계산 종류 고르기" id="lab-op">
+        <button type="button" class="seg-btn" data-op="+" aria-pressed="true">＋ 더하기</button>
+        <button type="button" class="seg-btn" data-op="−" aria-pressed="false">− 빼기</button>
+      </div>
+
+      <div class="lab-layout">
+        <div class="stage">
+          <svg id="lab-svg" class="board" viewBox="0 0 360 240" role="img" aria-label="자유 분수 계산 보드"></svg>
+        </div>
+
+        <div class="stack">
+          <div class="slider-card">
+            <div class="slider-head"><label for="lab-p">통분 쪼개기</label><output id="lab-pout" for="lab-p">0%</output></div>
+            <input id="lab-p" class="rng" type="range" min="0" max="100" step="1" value="0" aria-label="두 분수를 공통 분모로 쪼개는 정도">
+            <div class="slider-ends"><span>0% 원래 조각</span><span>100% 공통 분모로 쪼개기</span></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="lab-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19.4 12z" fill="currentColor"/></svg>통분해 보기</button>
+            <button type="button" class="btn btn-ghost" id="lab-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.6 12a6.6 6.6 0 1 1-1.94-4.67" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M19 3.3v4.8h-4.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>원래대로</button>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-cap" id="lab-cap">통분 계산</div>
+            <div class="eq" id="lab-eq"></div>
+            <div class="eq sub" id="lab-eq2" hidden></div>
+            <p class="calc-note" id="lab-note"></p>
+          </div>
+
+          <details class="size-box" open>
+            <summary>분수 직접 고르기 (분모 2~10)</summary>
+            <div class="size-rows">
+              <div class="size-row"><label for="lab-da">A 분모</label><input id="lab-da" class="rng rng-sm" type="range" min="2" max="10" step="1" value="2" aria-label="A 분모"><output id="lab-da-o" for="lab-da">2</output></div>
+              <div class="size-row"><label for="lab-na">A 분자</label><input id="lab-na" class="rng rng-sm" type="range" min="1" max="1" step="1" value="1" aria-label="A 분자"><output id="lab-na-o" for="lab-na">1</output></div>
+              <div class="size-row"><label for="lab-db">B 분모</label><input id="lab-db" class="rng rng-sm" type="range" min="2" max="10" step="1" value="3" aria-label="B 분모"><output id="lab-db-o" for="lab-db">3</output></div>
+              <div class="size-row"><label for="lab-nb">B 분자</label><input id="lab-nb" class="rng rng-sm" type="range" min="1" max="2" step="1" value="1" aria-label="B 분자"><output id="lab-nb-o" for="lab-nb">1</output></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<section class="motelink" aria-label="다른 모션 교구">
+  <a class="motelink-a" href="https://myjjing.github.io/">
+    <span class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i></span>
+    <span class="motelink-txt"><b>보이는 수학 모션</b> 다른 교구도 보러 가기</span>
+    <span class="motelink-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="more" aria-labelledby="moreTitle">
+  <h2 class="more-title" id="moreTitle">📌 다른 무료 학습자료도 만나보세요</h2>
+  <p class="more-sub">분수 모션 말고도 <b>With 마이찡</b> 블로그에서 무료로 나눈 학습자료 5가지예요. 누르면 새 창에서 열려요.</p>
+  <ul class="more-list">
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224525431089" target="_blank" rel="noopener noreferrer">
+      <span class="more-no" aria-hidden="true">01</span>
+      <span class="more-body">
+        <span class="more-name">초등 두뇌놀이 15종 <span class="more-free">(PDF 무료 나눔)</span></span>
+        <span class="more-desc">숨은그림·틀린그림·미로찾기</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224523889282" target="_blank" rel="noopener noreferrer">
+      <span class="more-no" aria-hidden="true">02</span>
+      <span class="more-body">
+        <span class="more-name">초등 영어 스피치 카드 <span class="more-free">(PDF 무료 나눔)</span></span>
+        <span class="more-desc">하루 5분 영어 말하기</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224518950404" target="_blank" rel="noopener noreferrer">
+      <span class="more-no" aria-hidden="true">03</span>
+      <span class="more-body">
+        <span class="more-name">겨울방학·2027 연간 플래너 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">생활계획표·독서기록</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224516944674" target="_blank" rel="noopener noreferrer">
+      <span class="more-no" aria-hidden="true">04</span>
+      <span class="more-body">
+        <span class="more-name">2027 한자 8급·7급 연상카드 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">급수 일정 비교·필수 어휘</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224515612365" target="_blank" rel="noopener noreferrer">
+      <span class="more-no" aria-hidden="true">05</span>
+      <span class="more-body">
+        <span class="more-name">황소수학·1031 사고력 모의고사 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">입학·편입 비교·요점정리</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ul>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand"><span class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i></span><span>With 마이찡</span></div>
+  <a class="footer-link" href="https://myjjing.github.io/">보이는 수학 모션 전체 보기 →</a>
+  <a class="footer-link" href="https://blog.naver.com/barbie-jjing">blog.naver.com/barbie-jjing</a>
+  <div class="footer-copy">무단 배포 및 상업적 이용 금지</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){ return (r||document).querySelector(s); };
+var $$=function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var clamp=function(v,a,b){ return Math.max(a,Math.min(b,v)); };
+var easeIO3=function(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+var REDUCE=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var f1=function(v){ return Math.round(v*10)/10; };
+/* 공개판: 브라우저 저장소를 쓰지 않고, 화면을 여는 동안의 메모리 상태로만 기록해요 */
+var store=(function(){
+  var mem={};
+  return {
+    get:function(k){ return Object.prototype.hasOwnProperty.call(mem,k) ? mem[k] : null; },
+    set:function(k,v){ mem[k]=String(v); },
+    del:function(k){ delete mem[k]; }
+  };
+})();
+function makeAnim(){
+  var id=null;
+  return {
+    cancel:function(){ if(id!=null){ cancelAnimationFrame(id); id=null; } },
+    run:function(from,to,dur,onFrame,onEnd){
+      this.cancel();
+      if(REDUCE){ onFrame(to); if(onEnd) onEnd(); return; }
+      var t0=performance.now();
+      var step=function(now){
+        var t=clamp((now-t0)/dur,0,1);
+        onFrame(from+(to-from)*easeIO3(t));
+        if(t<1){ id=requestAnimationFrame(step); }
+        else { id=null; if(onEnd) onEnd(); }
+      };
+      id=requestAnimationFrame(step);
+    }
+  };
+}
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
+function lcm(a,b){ return a/gcd(a,b)*b; }
+function frac(n,d){ return '<span class="frac"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>'; }
+function decStr(n,d){ if(!d) return '?'; var v=n/d; var r=Math.round(v*1000)/1000; return String(r); }
+function josaNum(n){ var r=((n%10)+10)%10; return (r===2||r===4||r===5||r===9)?'가':'이'; }
+function josaEun(n){ var r=((n%10)+10)%10; return (r===2||r===4||r===5||r===9)?'는':'은'; }
+
+var ICON_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19.4 12z" fill="currentColor"/></svg>';
+var ICON_STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>';
+
+var COL_A={fill:'#0069B4', ink:'#004F8A', line:'#9CC9EE'};
+var COL_B={fill:'#4C9A2A', ink:'#2F6416', line:'#B5D99F'};
+
+/* ============================ tabs ============================ */
+var tabBtns=$$('.tab-btn'), panels=$$('.tabpanel');
+function selectTab(id){
+  tabBtns.forEach(function(b){ var on=b.dataset.tab===id; b.setAttribute('aria-selected', on?'true':'false'); b.tabIndex=on?0:-1; });
+  panels.forEach(function(p){ p.hidden = p.id!=='panel-'+id; });
+}
+tabBtns.forEach(function(b){
+  b.addEventListener('click', function(){ selectTab(b.dataset.tab); });
+  b.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      var i=tabBtns.indexOf(b);
+      var n=tabBtns[(i+(e.key==='ArrowRight'?1:tabBtns.length-1))%tabBtns.length];
+      n.focus(); selectTab(n.dataset.tab);
+    }
+  });
+});
+
+/* ============================ shared SVG strip ============================ */
+/* n/d 만큼 색칠한 막대를, d*f 조각으로 쪼개는 칼선과 함께 그린다. p: 0..1 칼선이 자라난 정도 */
+function splitStrip(clipId, X0, y, h, W, d, n, f, p, col){
+  var D=d*f, N=n*f;
+  var s='';
+  s+='<clipPath id="'+clipId+'"><rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10"/></clipPath>';
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10" fill="#FFFFFF"/>';
+  if(N>0) s+='<rect x="'+X0+'" y="'+y+'" width="'+f1(W*N/D)+'" height="'+h+'" fill="'+col.fill+'" clip-path="url(#'+clipId+')"/>';
+  for(var i=1;i<D;i++){
+    var coinc=(i%f)===0 || i===N;
+    var r=1;
+    if(!coinc){ var t=i/D; r=clamp((p-0.45*t)/0.55,0,1); if(r<0.02) continue; }
+    var x=X0+W*i/D, ym=y+h/2, half=(h/2-3.2)*r;
+    var stroke=i<N?'#FFFFFF':(i===N?col.ink:col.line);
+    var lw=Math.min(1, (W/D)/9);
+    var sw=coinc?(i===N?2.8:2.2):Math.max(0.75,2.1*lw);
+    var dash=coinc?'':' stroke-dasharray="5 4"';
+    var lcap=coinc?'round':'butt';
+    s+='<line x1="'+f1(x)+'" y1="'+f1(ym-half)+'" x2="'+f1(x)+'" y2="'+f1(ym+half)+'" stroke="'+stroke+'" stroke-width="'+sw+'"'+dash+' stroke-linecap="'+lcap+'"/>';
+  }
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10" fill="none" stroke="'+col.ink+'" stroke-width="2.8"/>';
+  return s;
+}
+
+/* ============================ ① 같은 1 쪼개기 ============================ */
+var T1={view:'bar', dA:2, nA:1, dB:3, nB:1, k:1, anim:null};
+var T1DEN=[2,3,4,5,6,8,10,12];
+var T1anim=makeAnim();
+var T1X0=14, T1W=332, T1H=46, T1YA=74, T1YB=152;
+
+function t1StripHTML(clipId,y,col,d,n){
+  var X0=T1X0, W=T1W, h=T1H;
+  var k=T1.k, kOld=T1.anim?T1.anim.from:k, p=T1.anim?T1.anim.p:1;
+  var D=d*k, N=n*k;
+  var s='';
+  s+='<clipPath id="'+clipId+'"><rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10"/></clipPath>';
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10" fill="#FFFFFF"/>';
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+f1(W*N/D)+'" height="'+h+'" fill="'+col.fill+'" clip-path="url(#'+clipId+')"/>';
+  for(var i=1;i<D;i++){
+    var coinc=((i*kOld)%k)===0 || i===N;
+    var r=1;
+    if(!coinc){ var t=i/D; r=clamp((p-0.45*t)/0.55,0,1); if(r<0.02) continue; }
+    var x=X0+W*i/D, ym=y+h/2, half=(h/2-3)*r;
+    var stroke=i<N?'#FFFFFF':(i===N?col.ink:col.line);
+    var lw=Math.min(1, (W/D)/9);
+    var sw=coinc?(i===N?2.8:2.2):Math.max(0.75,2.1*lw);
+    var dash=coinc?'':' stroke-dasharray="5 4"';
+    var lcap=coinc?'round':'butt';
+    s+='<line x1="'+f1(x)+'" y1="'+f1(ym-half)+'" x2="'+f1(x)+'" y2="'+f1(ym+half)+'" stroke="'+stroke+'" stroke-width="'+sw+'"'+dash+' stroke-linecap="'+lcap+'"/>';
+  }
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10" fill="none" stroke="'+col.ink+'" stroke-width="2.8"/>';
+  return s;
+}
+function t1BarLabel(tag,yBase,col,d,n){
+  var k=T1.k, D=d*k, N=n*k;
+  var r = k===1 ? (n+'/'+d) : (n+'/'+d+' = '+N+'/'+D);
+  var fs = r.length>9 ? 18.5 : 21.5;
+  return '<text x="14" y="'+yBase+'" class="df" font-size="23" fill="'+col.ink+'">'+tag+'</text>'
+       + '<text x="346" y="'+yBase+'" text-anchor="end" class="df" font-size="'+fs+'" fill="'+col.ink+'">'+r+'</text>';
+}
+function sectorPath(cx,cy,r,a0,a1){
+  var p0=[cx+r*Math.sin(a0*Math.PI/180), cy-r*Math.cos(a0*Math.PI/180)];
+  var p1=[cx+r*Math.sin(a1*Math.PI/180), cy-r*Math.cos(a1*Math.PI/180)];
+  var large=(a1-a0)>180?1:0;
+  return 'M'+cx+' '+cy+' L'+f1(p0[0])+' '+f1(p0[1])+' A'+r+' '+r+' 0 '+large+' 1 '+f1(p1[0])+' '+f1(p1[1])+' Z';
+}
+function t1PieSliceHTML(cx,cy,r,col,d,n){
+  var k=T1.k, kOld=T1.anim?T1.anim.from:k, p=T1.anim?T1.anim.p:1;
+  var D=d*k, N=n*k;
+  var s='';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#FFFFFF"/>';
+  if(N>=D){ s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r-1.4)+'" fill="'+col.fill+'"/>'; }
+  else if(N>0){ s+='<path d="'+sectorPath(cx,cy,r-1.4,0,360*N/D)+'" fill="'+col.fill+'"/>'; }
+  for(var i=1;i<D;i++){
+    var coinc=((i*kOld)%k)===0 || i===N;
+    var rv=1;
+    if(!coinc){ var t=i/D; rv=clamp((p-0.45*t)/0.55,0,1); if(rv<0.02) continue; }
+    var ang=i*360/D*Math.PI/180;
+    var rr=(r-1.5)*rv;
+    var stroke=i<N?'#FFFFFF':(i===N?col.ink:col.line);
+    var sw=coinc?(i===N?2.8:2.2):2.1;
+    var dash=coinc?'':' stroke-dasharray="5 4"';
+    var lcap=coinc?'round':'butt';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f1(cx+rr*Math.sin(ang))+'" y2="'+f1(cy-rr*Math.cos(ang))+'" stroke="'+stroke+'" stroke-width="'+sw+'"'+dash+' stroke-linecap="'+lcap+'"/>';
+  }
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col.ink+'" stroke-width="2.8"/>';
+  return s;
+}
+function t1PieTitleHTML(tag,cx,col,d,n){
+  var k=T1.k, D=d*k, N=n*k;
+  var r = k===1 ? (tag+' '+n+'/'+d) : (tag+' '+n+'/'+d+' = '+N+'/'+D);
+  var fs = r.length>9 ? 16.5 : 20.5;
+  return '<text x="'+cx+'" y="92" text-anchor="middle" class="df" font-size="'+fs+'" fill="'+col.ink+'">'+r+'</text>';
+}
+function t1ChainHTML(){
+  var rows='';
+  [['A',T1.dA,T1.nA,'ta'],['B',T1.dB,T1.nB,'tb']].forEach(function(r){
+    var h='<div class="chain-line"><span class="chain-tag '+r[3]+'" aria-hidden="true">'+r[0]+'</span>';
+    for(var k=1;k<=4;k++){
+      if(k>1) h+='<span class="chain-eq">=</span>';
+      h+='<span class="chain-f'+(k===T1.k?' cur':'')+'">'+frac(r[2]*k, r[1]*k)+'</span>';
+    }
+    h+='</div>';
+    rows+=h;
+  });
+  $('#t1-chain').innerHTML=rows;
+}
+function t1CmpHTML(){
+  var a=T1.nA, da=T1.dA, b=T1.nB, db=T1.dB;
+  var lhs=a*db, rhs=b*da;
+  var op = lhs>rhs ? '>' : (lhs<rhs ? '&lt;' : '=');
+  $('#t1-cmpeq').innerHTML='<span class="fa">'+frac(a,da)+'</span><span class="cmp-op">'+op+'</span><span class="fb">'+frac(b,db)+'</span>';
+  var L=lcm(da,db), kA=L/da, kB=L/db;
+  var txt='', sub='';
+  if(lhs===rhs){
+    txt='두 분수의 크기가 똑같아요! 같은 1을 '+L+'조각으로 맞추면 똑같은 양이 되는 걸 볼 수 있어요.';
+  } else {
+    var bigA = lhs>rhs;
+    var big = bigA ? 'A' : 'B';
+    if(da===db){
+      txt='분모가 같으면 조각 크기가 같아요. 분자가 '+(bigA?a:b)+'인 '+big+' 막대가 더 길어요!';
+    } else if((bigA && a===da) || (!bigA && b===db)){
+      txt=big+' 막대는 1 전체예요! 1보다 작은 '+(bigA?'B':'A')+' 막대보다 항상 커요.';
+    } else if(a===1 && b===1){
+      var sd = da<db ? da : db, ld = da<db ? db : da;
+      txt='같은 1을 '+sd+'조각 낸 한 조각이 '+ld+'조각 낸 한 조각보다 커요! 분모가 작을수록 한 조각이 커지니까요.';
+    } else {
+      txt='분모가 달라서 조각 크기가 달라요. 조각 수가 많아도 더 많이 색칠했으니 '+big+' 막대가 더 길어요!';
+    }
+  }
+  if(da===db){
+    sub = (a===b) ? '완전히 같은 분수예요!' : '분모가 같으니 분자만 비교: '+frac(a,da)+'<span>'+op+'</span>'+frac(b,db);
+  } else if(kA<=4 && kB<=4 && L<=60){
+    sub='통분하면 '+frac(a*kA,L)+'<span>'+op+'</span>'+frac(b*kB,L);
+  } else {
+    sub='한 조각의 크기: 1/'+da+' 와 1/'+db+' — 조각 수가 다르면 한 조각의 크기가 달라요.';
+  }
+  $('#t1-cmptxt').textContent=txt;
+  $('#t1-cmpsub').innerHTML=sub;
+}
+function t1Render(){
+  var svg=$('#t1-svg'), k=T1.k, html='', vb='';
+  if(T1.view==='bar'){
+    vb='0 0 360 244';
+    html+='<rect x="14" y="12" width="332" height="36" rx="10" fill="#E9F1FA" stroke="#9DBBDD" stroke-width="2"/>';
+    html+='<text x="180" y="30" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="#2B4263">1 전체</text>';
+    html+=t1BarLabel('A',64,COL_A,T1.dA,T1.nA);
+    html+=t1BarLabel('B',142,COL_B,T1.dB,T1.nB);
+    html+=t1StripHTML('t1clipA',T1YA,COL_A,T1.dA,T1.nA);
+    html+=t1StripHTML('t1clipB',T1YB,COL_B,T1.dB,T1.nB);
+    html+='<text x="180" y="226" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">막대를 눌러 색칠한 조각을 바꿔 보세요</text>';
+    svg.setAttribute('aria-label','같은 길이의 1 전체 막대 아래에 A 막대는 '+T1.nA+'/'+T1.dA+', B 막대는 '+T1.nB+'/'+T1.dB+'만큼 색칠되어 있습니다.');
+  } else {
+    vb='0 0 360 298';
+    html+='<circle cx="146" cy="48" r="30" fill="#E9F1FA" stroke="#8FB2DA" stroke-width="2.5"/>';
+    html+='<text x="146" y="48" text-anchor="middle" dominant-baseline="central" class="df" font-size="24" fill="#2B4263">1</text>';
+    html+='<text x="186" y="48" text-anchor="start" dominant-baseline="central" font-size="18.5" font-weight="800" fill="#2B4263">1 전체</text>';
+    html+=t1PieTitleHTML('A',94,COL_A,T1.dA,T1.nA);
+    html+=t1PieTitleHTML('B',266,COL_B,T1.dB,T1.nB);
+    html+=t1PieSliceHTML(94,180,72,COL_A,T1.dA,T1.nA);
+    html+=t1PieSliceHTML(266,180,72,COL_B,T1.dB,T1.nB);
+    html+='<text x="180" y="281" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">원을 눌러 색칠한 조각을 바꿔 보세요</text>';
+    svg.setAttribute('aria-label','같은 크기의 원 두 개 중 A 원은 '+T1.nA+'/'+T1.dA+', B 원은 '+T1.nB+'/'+T1.dB+'만큼 색칠되어 있습니다.');
+  }
+  svg.setAttribute('viewBox', vb);
+  svg.innerHTML=html;
+
+  $('#t1-k').value=k;
+  $('#t1-kout').textContent='×'+k;
+  $$('#t1-view .seg-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.view===T1.view?'true':'false'); });
+
+  [['A',T1.dA,T1.nA,'#t1-nvalA','#t1-chipsA'],['B',T1.dB,T1.nB,'#t1-nvalB','#t1-chipsB']].forEach(function(r){
+    var tag=r[0], d=r[1], n=r[2];
+    $(r[3]).innerHTML=frac(n*k, d*k);
+    $$(r[4]+' .chip').forEach(function(c){ c.setAttribute('aria-pressed', (+c.dataset.d===d)?'true':'false'); });
+    $$('.nstep[data-strip="'+tag+'"] .stp').forEach(function(b){ var dir=+b.dataset.dir; b.disabled = dir<0 ? (n<=1) : (n>=d); });
+  });
+  t1ChainHTML();
+  t1CmpHTML();
+}
+function t1BuildChips(){
+  ['A','B'].forEach(function(tag){
+    var h='';
+    T1DEN.forEach(function(d){ h+='<button type="button" class="chip" data-strip="'+tag+'" data-d="'+d+'" aria-pressed="false">'+d+'조각</button>'; });
+    $('#t1-chips'+tag).innerHTML=h;
+  });
+}
+function t1Tap(e, svg){
+  var rc=svg.getBoundingClientRect();
+  var vb=svg.viewBox.baseVal;
+  var x=(e.clientX-rc.left)/rc.width*vb.width;
+  var y=(e.clientY-rc.top)/rc.height*vb.height;
+  var k=T1.k, hit=null, i=-1, D=0;
+  if(T1.view==='bar'){
+    if(x<T1X0 || x>T1X0+T1W) return;
+    if(y>=T1YA-2 && y<=T1YA+T1H+2){ hit='A'; D=T1.dA*k; i=Math.floor((x-T1X0)/T1W*D); }
+    else if(y>=T1YB-2 && y<=T1YB+T1H+2){ hit='B'; D=T1.dB*k; i=Math.floor((x-T1X0)/T1W*D); }
+  } else {
+    var circs=[['A',94,180,72],['B',266,180,72]];
+    for(var q=0;q<circs.length;q++){
+      var cc=circs[q], dx=x-cc[1], dy=y-cc[2], dd=dx*dx+dy*dy;
+      if(dd<=(cc[3]+8)*(cc[3]+8) && dd>9){
+        hit=cc[0];
+        var deg=Math.atan2(dx,-dy)*180/Math.PI; if(deg<0) deg+=360;
+        D=(hit==='A'?T1.dA:T1.dB)*k;
+        i=Math.floor(deg/360*D);
+        break;
+      }
+    }
+  }
+  if(!hit) return;
+  i=clamp(i,0,D-1);
+  T1anim.cancel(); T1.anim=null;
+  var b=Math.floor(i/k);
+  if(hit==='A'){ if(b<T1.nA) T1.nA=Math.max(1,b); else T1.nA=Math.min(T1.dA,b+1); }
+  else { if(b<T1.nB) T1.nB=Math.max(1,b); else T1.nB=Math.min(T1.dB,b+1); }
+  t1Render();
+}
+$('#panel-t1').addEventListener('click', function(e){
+  var t=e.target;
+  var chipEl=t.closest?t.closest('.chip'):null;
+  if(chipEl){
+    var tag=chipEl.dataset.strip, d=+chipEl.dataset.d;
+    T1anim.cancel(); T1.anim=null;
+    if(tag==='A'){ T1.dA=d; T1.nA=Math.min(T1.nA,d); }
+    else { T1.dB=d; T1.nB=Math.min(T1.nB,d); }
+    t1Render(); return;
+  }
+  var stp=t.closest?t.closest('.stp'):null;
+  if(stp){
+    var tg=stp.dataset.strip, dir=+stp.dataset.dir;
+    T1anim.cancel(); T1.anim=null;
+    if(tg==='A') T1.nA=clamp(T1.nA+dir,1,T1.dA);
+    else T1.nB=clamp(T1.nB+dir,1,T1.dB);
+    t1Render(); return;
+  }
+  var vbtn=t.closest?t.closest('#t1-view .seg-btn'):null;
+  if(vbtn){ T1.view=vbtn.dataset.view; t1Render(); return; }
+  var sv=t.closest?t.closest('#t1-svg'):null;
+  if(sv){ t1Tap(e, sv); }
+});
+$('#t1-k').addEventListener('input', function(e){
+  var v=clamp(Math.round(+e.target.value),1,4);
+  if(v===T1.k) return;
+  T1anim.cancel();
+  T1.anim={from:T1.k, p:0};
+  T1.k=v;
+  T1anim.run(0,1,520,function(p){ if(T1.anim){ T1.anim.p=p; t1Render(); } }, function(){ T1.anim=null; t1Render(); });
+});
+
+/* ============================ ② 통분 · 다른 분모 계산 ============================ */
+var PRESETS=[
+  {a:1,da:2,b:1,db:3,op:'+'},
+  {a:1,da:2,b:1,db:4,op:'+'},
+  {a:2,da:3,b:1,db:4,op:'+'},
+  {a:3,da:4,b:1,db:3,op:'−'},
+  {a:5,da:6,b:1,db:2,op:'−'}
+];
+var T2STEP=['1단계 · 문제 보기','2단계 · 흔한 실수 경고!','3단계 · 같은 크기로 쪼개기 (통분)','4단계 · 분자끼리 계산하기','5단계 · 완성 · 약분 확인'];
+var T2={pi:0, step:1, p:0, an:1, wp:1};
+var T2anim=makeAnim();
+var T2AUTO={on:false, timer:null};
+var T2X0=20, T2W=320, T2YA=32, T2YB=108, T2YR=204, T2H=46;
+
+function pc(P){
+  var L=lcm(P.da,P.db), fa=L/P.da, fb=L/P.db, ra=P.a*fa, rb=P.b*fb;
+  var rn = P.op==='+' ? ra+rb : ra-rb;
+  var g = rn>0 ? gcd(rn,L) : 1;
+  var wN = P.op==='+' ? P.a+P.b : P.a-P.b;
+  var wD = P.op==='+' ? P.da+P.db : P.da-P.db;
+  return {L:L, fa:fa, fb:fb, ra:ra, rb:rb, rn:rn, g:g, sn:rn/g, sd:L/g, wN:wN, wD:wD};
+}
+function t2LabelBar(tag,yBase,right,ink,fsR){
+  return '<text x="'+T2X0+'" y="'+yBase+'" class="df" font-size="20" fill="'+ink+'">'+tag+'</text>'
+       + '<text x="'+(T2X0+T2W)+'" y="'+yBase+'" text-anchor="end" class="df" font-size="'+(fsR||21)+'" fill="'+ink+'">'+right+'</text>';
+}
+function t2Board1(P,c){
+  var s='';
+  var verb = P.op==='+' ? '더해요' : '빼요';
+  s+=t2LabelBar('A', T2YA-9, P.a+'/'+P.da, COL_A.ink, 22);
+  s+=splitStrip('t2cA',T2X0,T2YA,T2H,T2W,P.da,P.a,1,1,COL_A);
+  s+=t2LabelBar('B', T2YB-9, P.b+'/'+P.db, COL_B.ink, 22);
+  s+=splitStrip('t2cB',T2X0,T2YB,T2H,T2W,P.db,P.b,1,1,COL_B);
+  s+='<text x="180" y="180" text-anchor="middle" font-size="15" font-weight="800" fill="#B33A0C">조각 크기가 달라서 바로 못 '+verb+'!</text>';
+  s+='<text x="180" y="200" text-anchor="middle" font-size="15" font-weight="800" fill="#B33A0C">먼저 크기를 똑같이 맞춰야 해요.</text>';
+  return s;
+}
+function t2Board2(P,c){
+  var X0=T2X0, W=T2W, yA=T2YA, yB=T2YB, h=T2H;
+  var wp=clamp(T2.wp,0,1);
+  var wv = c.wD===0 ? 99 : c.wN/c.wD;
+  var bw=clamp(wv,0.03,1)*W*wp;
+  var s='';
+  s+=t2LabelBar('A', yA-9, P.a+'/'+P.da, COL_A.ink, 22);
+  s+=splitStrip('t2cA',X0,yA,h,W,P.da,P.a,1,1,COL_A);
+  var gx=X0+W*P.a/P.da;
+  s+='<line x1="'+f1(gx)+'" y1="'+(yA-6)+'" x2="'+f1(gx)+'" y2="'+(yB+h+8)+'" stroke="#0B2C6B" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.55"/>';
+  s+='<text x="'+X0+'" y="'+(yB-9)+'" class="df" font-size="18" fill="#B33A0C">잘못한 답</text>';
+  s+='<text x="'+(X0+W)+'" y="'+(yB-9)+'" text-anchor="end" class="df" font-size="22" fill="#B33A0C">'+c.wN+'/'+c.wD+'</text>';
+  s+='<rect x="'+X0+'" y="'+yB+'" width="'+W+'" height="'+h+'" rx="10" fill="#FFF8F4" stroke="#EAC0A6" stroke-width="2"/>';
+  s+='<clipPath id="t2wclip"><rect x="'+X0+'" y="'+yB+'" width="'+W+'" height="'+h+'" rx="10"/></clipPath>';
+  s+='<rect x="'+X0+'" y="'+yB+'" width="'+f1(bw)+'" height="'+h+'" fill="#F8C9B2" clip-path="url(#t2wclip)"/>';
+  if(bw>1) s+='<rect x="'+X0+'" y="'+yB+'" width="'+f1(Math.max(bw,1))+'" height="'+h+'" rx="10" fill="none" stroke="#C2410C" stroke-width="2.8"/>';
+  var avn=P.a/P.da;
+  var dw=decStr(c.wN,c.wD), avs=decStr(P.a,P.da);
+  var sym = wv<avn ? '&lt;' : (wv>avn ? '&gt;' : '=');
+  var verb = P.op==='+' ? '더했는데' : '뺐는데';
+  var dirW = wv<avn ? '작아졌어요' : (wv>avn ? '커졌어요' : '그대로예요');
+  var op2 = clamp((wp-0.3)/0.4,0,1);
+  s+='<g opacity="'+op2.toFixed(2)+'">';
+  s+='<text x="180" y="190" text-anchor="middle" class="df" font-size="19" fill="#2B4263">'+c.wN+'/'+c.wD+' = '+dw+'  '+sym+'  '+P.a+'/'+P.da+' = '+avs+'</text>';
+  s+='<text x="180" y="213" text-anchor="middle" font-size="15.5" font-weight="800" fill="#B33A0C">'+verb+' 오히려 '+dirW+'!</text>';
+  s+='</g>';
+  return s;
+}
+function t2Board3(P,c){
+  var X0=T2X0, W=T2W;
+  var full=T2.p>=0.995;
+  var rA = c.fa>1 ? (P.a+'/'+P.da+(full?' = ':' → ')+c.ra+'/'+c.L) : (P.a+'/'+P.da);
+  var rB = c.fb>1 ? (P.b+'/'+P.db+(full?' = ':' → ')+c.rb+'/'+c.L) : (P.b+'/'+P.db);
+  var s='';
+  s+=t2LabelBar('A', T2YA-9, rA, COL_A.ink, 20);
+  s+=splitStrip('t2cA',X0,T2YA,T2H,W,P.da,P.a,c.fa,T2.p,COL_A);
+  s+=t2LabelBar('B', T2YB-9, rB, COL_B.ink, 20);
+  s+=splitStrip('t2cB',X0,T2YB,T2H,W,P.db,P.b,c.fb,T2.p,COL_B);
+  if(full) s+='<text x="180" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#0A6A62">조각 크기가 똑같아졌어요!</text>';
+  else s+='<text x="180" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">슬라이더를 오른쪽 끝까지 밀어 보세요!</text>';
+  return s;
+}
+function t2Board4(P,c){
+  var X0=T2X0, W=T2W, yA=T2YA, yB=T2YB, yR=T2YR, h=T2H;
+  var L=c.L, ra=c.ra, rb=c.rb, rn=c.rn;
+  var m=clamp(T2.an,0,1);
+  var mM = P.op==='+' ? clamp(m/0.85,0,1) : clamp(m/0.5,0,1);
+  var sS = P.op==='−' ? clamp((m-0.55)/0.45,0,1) : 0;
+  var s='';
+  s+=t2LabelBar('A', yA-9, ra+'/'+L, COL_A.ink, 22);
+  s+=splitStrip('t2cA',X0,yA,h,W,P.da,P.a,c.fa,1,COL_A);
+  s+=t2LabelBar('B', yB-9, rb+'/'+L, COL_B.ink, 22);
+  s+=splitStrip('t2cB',X0,yB,h,W,P.db,P.b,c.fb,1,COL_B);
+  var resTxt = rn+'/'+L + (c.g>1 ? ' = '+(rn/c.g)+'/'+(L/c.g) : '');
+  s+=t2LabelBar('결과', yR-9, resTxt, '#0B2C6B', 21);
+  s+='<rect x="'+X0+'" y="'+yR+'" width="'+W+'" height="'+h+'" rx="10" fill="#FFFFFF"/>';
+  if(m<0.05){
+    s+='<text x="180" y="'+(yR+h/2)+'" text-anchor="middle" dominant-baseline="central" class="df" font-size="24" fill="#9DB7D8">?</text>';
+  }
+  var wA=W*ra/L, wB=W*rb/L;
+  if(P.op==='+'){
+    var mb=clamp((m-0.08)/0.92,0,1);
+    var y1=yA+(yR-yA)*mM, y2=yB+(yR-yB)*mb;
+    var x1=X0, x2=X0+wA*mb;
+    s+='<rect x="'+f1(x1)+'" y="'+f1(y1)+'" width="'+f1(wA)+'" height="'+h+'" rx="8" fill="'+COL_A.fill+'"/>';
+    s+='<rect x="'+f1(x2)+'" y="'+f1(y2)+'" width="'+f1(wB)+'" height="'+h+'" rx="8" fill="'+COL_B.fill+'"/>';
+  } else {
+    var y1b=yA+(yR-yA)*mM;
+    s+='<rect x="'+X0+'" y="'+f1(y1b)+'" width="'+f1(wA)+'" height="'+h+'" rx="8" fill="'+COL_A.fill+'"/>';
+  }
+  if(mM>=0.999){
+    var fillN = (P.op==='+') ? rn : (sS>0 ? rn : ra);
+    for(var i=1;i<L;i++){
+      var xi=X0+W*i/L, st='#C9DAEC', wd=2;
+      if(i===fillN){ st='#0B2C6B'; wd=2.8; }
+      else if(i<ra && P.op==='−'){ st='#FFFFFF'; }
+      else if(i<rn && P.op==='+'){ st='#FFFFFF'; }
+      s+='<line x1="'+f1(xi)+'" y1="'+(yR+3)+'" x2="'+f1(xi)+'" y2="'+(yR+h-3)+'" stroke="'+st+'" stroke-width="'+wd+'" stroke-linecap="round"/>';
+    }
+  }
+  if(P.op==='−' && sS>0){
+    for(var j=0;j<rb;j++){
+      var loc=clamp((sS*(rb+0.6)-j)/0.9,0,1);
+      if(loc<=0) continue;
+      var pi=ra-rb+j;
+      var px=X0+W*pi/L, pw=W/L;
+      var pad=Math.min(6, pw*0.22);
+      s+='<rect x="'+f1(px)+'" y="'+(yR+1)+'" width="'+f1(pw)+'" height="'+(h-2)+'" fill="#FFFFFF" opacity="'+(0.66*loc).toFixed(2)+'"/>';
+      s+='<line x1="'+f1(px+pad)+'" y1="'+(yR+pad)+'" x2="'+f1(px+pw-pad)+'" y2="'+(yR+h-pad)+'" stroke="#C2410C" stroke-width="3.4" stroke-linecap="round" opacity="'+loc.toFixed(2)+'"/>';
+      s+='<line x1="'+f1(px+pw-pad)+'" y1="'+(yR+pad)+'" x2="'+f1(px+pad)+'" y2="'+(yR+h-pad)+'" stroke="#C2410C" stroke-width="3.4" stroke-linecap="round" opacity="'+loc.toFixed(2)+'"/>';
+    }
+  }
+  s+='<rect x="'+X0+'" y="'+yR+'" width="'+W+'" height="'+h+'" rx="10" fill="none" stroke="#0B2C6B" stroke-width="2.8"/>';
+  return s;
+}
+function t2Desc(P,c){
+  var sym=P.op==='+'?'+':'−';
+  var st=T2.step;
+  if(st===1){
+    return 'A 막대는 1을 '+P.da+'조각 낸 것 중 '+P.a+'조각, B 막대는 '+P.db+'조각 낸 것 중 '+P.b+'조각이에요. 조각 크기가 달라서 그대로는 '+(P.op==='+'?'더할':'뺄')+' 수 없어요!';
+  }
+  if(st===2){
+    return '많이 하는 실수예요. 분자끼리, 분모끼리 그냥 계산하면 왜 안 되는지 아래에서 확인해요.';
+  }
+  if(st===3){
+    var a1 = c.fa>1 ? ('A 막대는 '+c.fa+'배 더 잘게 쪼개면 '+frac(c.ra,c.L)+josaNum(c.ra)+' 돼요. ') : ('A 막대는 이미 '+c.L+'조각이에요. ');
+    var b1 = c.fb>1 ? ('B 막대는 '+c.fb+'배 더 잘게 쪼개면 '+frac(c.rb,c.L)+josaNum(c.rb)+' 돼요. ') : ('B 막대는 이미 '+c.L+'조각이에요. ');
+    return a1+b1+'이제 두 막대의 조각 크기가 똑같아요!';
+  }
+  if(st===4){
+    return '조각 크기가 같아졌어요. 이제 분모 '+c.L+'은 그대로 두고, 분자(색칠한 조각 수)끼리만 계산해요!';
+  }
+  return '완성! 계산 과정을 한 줄로 정리했어요. 아래 문장을 꼭 기억해요.';
+}
+function t2Wrong(P,c){
+  var sym=P.op==='+'?'+':'−';
+  var wv = c.wD===0 ? 99 : c.wN/c.wD, avn=P.a/P.da;
+  var word = wv<avn ? '작아요' : (wv>avn ? '커요' : '같아요');
+  var wTxt='<b>'+c.wN+'/'+c.wD+'</b>'+josaEun(c.wN);
+  var aTxt='<b>'+P.a+'/'+P.da+'</b>'+josaEun(P.a);
+  var html='<div class="cw-head">왜 '+wTxt+' 틀렸을까요?</div>';
+  html+='<p>분모끼리 '+P.da+' '+sym+' '+P.db+' = '+c.wD+', 분자끼리 '+P.a+' '+sym+' '+P.b+' = '+c.wN+'로 계산했어요. 그런데 '+wTxt+' '+decStr(c.wN,c.wD)+', '+aTxt+' '+decStr(P.a,P.da)+'예요. ';
+  html+=(P.op==='+' ? '더했는데 오히려 작아졌죠?' : '뺐는데 오히려 커졌죠?')+' 크기가 다른 조각은 그대로 '+(P.op==='+'?'더할':'뺄')+' 수 없어요.</p>';
+  return html;
+}
+function t2Conv(P,c){
+  var full=T2.p>=0.995;
+  var h='';
+  h+='<span class="conv-chip ca">A '+frac(P.a,P.da)+(c.fa>1 ? ' <span class="conv-op">'+(full?'=':'→')+'</span> '+frac(c.ra,c.L) : '')+'</span>';
+  h+='<span class="conv-chip cb">B '+frac(P.b,P.db)+(c.fb>1 ? ' <span class="conv-op">'+(full?'=':'→')+'</span> '+frac(c.rb,c.L) : '')+'</span>';
+  return h;
+}
+function t2Eq(P,c){
+  var F=frac, sym=P.op==='+'?'+':'−', st=T2.step, eq='', eq2='', cap='', note='';
+  if(st===1){
+    cap='문제';
+    eq='<span class="fa">'+F(P.a,P.da)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(P.b,P.db)+'</span><span class="op">=</span><span class="res qm">?</span>';
+    note='분모가 다르면 조각 크기가 달라요. 먼저 같은 크기로 맞춰야 해요!';
+  } else if(st===2){
+    cap='흔한 실수';
+    eq='<span class="fa">'+F(P.a,P.da)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(P.b,P.db)+'</span><span class="op">=</span><span class="res wrong">'+F(c.wN,c.wD)+'</span><span class="xmark" aria-hidden="true">✗</span>';
+    note='분모끼리, 분자끼리 계산하면 안 돼요!';
+  } else if(st===3){
+    cap='통분했어요 · 공통 분모 '+c.L;
+    eq=(c.fa>1 ? '<span class="fa">'+F(P.a,P.da)+'</span><span class="op">=</span><span class="fa">'+F(c.ra,c.L)+'</span>'
+                : '<span class="fa">'+F(P.a,P.da)+'</span>')
+      +'<span class="sep"></span>'
+      +(c.fb>1 ? '<span class="fb">'+F(P.b,P.db)+'</span><span class="op">=</span><span class="fb">'+F(c.rb,c.L)+'</span>'
+                : '<span class="fb">'+F(P.b,P.db)+'</span>');
+    note='두 막대를 모두 '+c.L+'조각으로 맞추니 조각 크기가 똑같아졌어요!';
+  } else if(st===4){
+    cap='분자끼리 계산';
+    eq='<span class="fa">'+F(c.ra,c.L)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(c.rb,c.L)+'</span><span class="op">=</span><span class="res">'+F(c.rn,c.L)+'</span>';
+    note='분모 '+c.L+'은 그대로! 분자만 '+c.ra+' '+sym+' '+c.rb+' = '+c.rn+'이에요.';
+  } else {
+    cap='완성!';
+    eq='<span class="fa">'+F(P.a,P.da)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(P.b,P.db)+'</span><span class="op">=</span><span class="fa">'+F(c.ra,c.L)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(c.rb,c.L)+'</span><span class="op">=</span><span class="res">'+F(c.rn,c.L)+'</span>';
+    if(c.g>1){
+      eq2='<span class="res">'+F(c.rn,c.L)+'</span><span class="op">=</span>'+F(c.sn,c.sd)+'<span class="simp-tag">약분</span>';
+      note='분자와 분모를 '+c.g+'로 나누면 '+c.sn+'/'+c.sd+'로 더 간단해져요!';
+    } else {
+      note='더 이상 약분되지 않는 가장 간단한 분수예요.';
+    }
+  }
+  $('#t2-eqcap').textContent=cap;
+  var eqEl=$('#t2-eq');
+  eqEl.innerHTML=eq;
+  eqEl.classList.toggle('eq-final', st===5);
+  $('#t2-eq2').innerHTML=eq2;
+  $('#t2-eq2').hidden=!eq2;
+  $('#t2-note').textContent=note;
+}
+function t2UpdateAutoBtn(){
+  var b=$('#t2-auto');
+  b.innerHTML=(T2AUTO.on?ICON_STOP:ICON_PLAY)+(T2AUTO.on?'자동 재생 멈추기':'자동으로 보기');
+  b.setAttribute('aria-pressed', T2AUTO.on?'true':'false');
+  b.classList.toggle('is-on', T2AUTO.on);
+}
+function t2Render(){
+  var P=PRESETS[T2.pi], c=pc(P), st=T2.step;
+  $$('#t2-presets .preset-btn').forEach(function(b){ b.setAttribute('aria-pressed', (+b.dataset.p===T2.pi)?'true':'false'); });
+  $$('#t2-dots i').forEach(function(z,i){ z.classList.toggle('on', i<st); });
+
+  var svg=$('#t2-svg'), H=184, b='';
+  if(st===1){ b=t2Board1(P,c); H=208; }
+  else if(st===2){ b=t2Board2(P,c); H=222; }
+  else if(st===3){ b=t2Board3(P,c); H=194; }
+  else { b=t2Board4(P,c); H=272; }
+  svg.setAttribute('viewBox','0 0 360 '+H);
+  svg.innerHTML=b;
+  svg.setAttribute('aria-label','A 막대 '+P.a+'/'+P.da+', B 막대 '+P.b+'/'+P.db+' — '+st+'단계 진행 중');
+
+  $('#t2-stepchip').textContent=st+' / 5 단계';
+  $('#t2-title').textContent=T2STEP[st-1];
+  $('#t2-desc').innerHTML=t2Desc(P,c);
+  $('#t2-slwrap').hidden = st!==3;
+  $('#t2-conv').hidden = st!==3;
+  $('#t2-wrong').hidden = st!==2;
+  $('#t2-punch').hidden = st!==5;
+  if(st===3){
+    $('#t2-p').value=Math.round(T2.p*100);
+    $('#t2-pout').textContent=Math.round(T2.p*100)+'%';
+    $('#t2-conv').innerHTML=t2Conv(P,c);
+  }
+  if(st===2){ $('#t2-wrong').innerHTML=t2Wrong(P,c); }
+  t2Eq(P,c);
+  $('#t2-prev').disabled = st<=1;
+  $('#t2-next').disabled = st>=5;
+  $('#t2-auto').innerHTML=(T2AUTO.on?ICON_STOP:ICON_PLAY)+(T2AUTO.on?'자동 재생 멈추기':'자동으로 보기');
+  $('#t2-auto').setAttribute('aria-pressed', T2AUTO.on?'true':'false');
+  $('#t2-auto').classList.toggle('is-on', T2AUTO.on);
+}
+function t2After(auto, ms, cb){
+  if(!auto){ if(cb) cb(); return; }
+  T2AUTO.timer=setTimeout(function(){ T2AUTO.timer=null; if(cb) cb(); }, ms);
+}
+function t2EnterStep(n, auto, cb){
+  T2anim.cancel();
+  if(T2AUTO.timer){ clearTimeout(T2AUTO.timer); T2AUTO.timer=null; }
+  T2.step=clamp(n,1,5);
+  var st=T2.step;
+  if(st===1){ T2.p=0; T2.an=0; T2.wp=1; t2Render(); t2After(auto,1700,cb); }
+  else if(st===2){
+    T2.wp=0; T2.an=1; t2Render();
+    T2anim.run(0,1,700,function(v){ T2.wp=v; t2Render(); }, function(){ t2After(auto,2500,cb); });
+  } else if(st===3){
+    T2.p=0; T2.an=1; T2.wp=1; t2Render();
+    if(auto){ T2anim.run(0,1,1500,function(v){ T2.p=v; t2Render(); }, function(){ t2After(auto,1500,cb); }); }
+    else if(cb) cb();
+  } else if(st===4){
+    T2.p=1; T2.an=0; T2.wp=1; t2Render();
+    T2anim.run(0,1,1600,function(v){ T2.an=v; t2Render(); }, function(){ t2After(auto,2700,cb); });
+  } else { T2.p=1; T2.an=1; T2.wp=1; t2Render(); t2After(auto,2500,cb); }
+}
+function t2AutoNext(from){
+  if(!T2AUTO.on) return;
+  if(from>=5){ T2AUTO.on=false; t2UpdateAutoBtn(); return; }
+  t2EnterStep(from+1, true, function(){ t2AutoNext(from+1); });
+}
+function t2StopAuto(){
+  if(T2AUTO.timer){ clearTimeout(T2AUTO.timer); T2AUTO.timer=null; }
+  if(T2AUTO.on){ T2AUTO.on=false; t2UpdateAutoBtn(); }
+}
+function t2ToggleAuto(){
+  if(T2AUTO.on){ t2StopAuto(); T2anim.cancel(); return; }
+  T2AUTO.on=true;
+  var start = T2.step>=5 ? 1 : T2.step;
+  t2EnterStep(start, true, function(){ t2AutoNext(start); });
+}
+function t2BuildPresets(){
+  var html='';
+  for(var r=0;r<2;r++){
+    var from = r===0 ? 0 : 3, to = r===0 ? 3 : 5;
+    html+='<div class="preset-row '+(r===0?'r3':'r2')+'">';
+    for(var i=from;i<to;i++){
+      var P=PRESETS[i];
+      html+='<button type="button" class="preset-btn" data-p="'+i+'" aria-pressed="false"><span class="fa">'+frac(P.a,P.da)+'</span><span class="pop" aria-hidden="true">'+P.op+'</span><span class="fb">'+frac(P.b,P.db)+'</span></button>';
+    }
+    html+='</div>';
+  }
+  $('#t2-presets').innerHTML=html;
+}
+$('#t2-presets').addEventListener('click', function(e){
+  var b=e.target.closest?e.target.closest('.preset-btn'):null; if(!b) return;
+  t2StopAuto(); T2anim.cancel();
+  T2.pi=+b.dataset.p;
+  t2EnterStep(1,false);
+});
+$('#t2-prev').addEventListener('click', function(){ t2StopAuto(); if(T2.step>1) t2EnterStep(T2.step-1,false); });
+$('#t2-next').addEventListener('click', function(){ t2StopAuto(); if(T2.step<5) t2EnterStep(T2.step+1,false); });
+$('#t2-auto').addEventListener('click', t2ToggleAuto);
+$('#t2-p').addEventListener('input', function(e){
+  t2StopAuto(); T2anim.cancel();
+  T2.p=clamp((+e.target.value)/100,0,1);
+  t2Render();
+});
+
+/* ============================ ③ 퀴즈 ============================ */
+var QDONE={1:false,2:false,3:false,4:false};
+var QUIZ_DATA=[
+  { n:1, key:'frac_q1', type:'num', lvl:'쉬움', lvlCls:'qlvl-easy', title:'분모를 맞춰 더하기',
+    a:1, da:2, b:1, db:4, op:'+', fixedD:4, ansN:3,
+    prompt:'먼저 '+frac(1,2)+'을 4조각으로 쪼개요. '+frac(1,2)+' = ?/4예요. 그다음 '+frac(1,4)+'을 더해요.',
+    ok:'정답! 1/2 = 2/4예요. 2/4 + 1/4 = 3/4. 분모 4는 그대로, 분자만 2 + 1 = 3이에요.',
+    judge:function(nm,dn){
+      if(nm===3) return {ok:true, msg:this.ok};
+      if(nm===2) return {ok:false, msg:'1/2 = 2/4까지 잘 바꿨어요! 그런데 거기에 1/4을 더해야 해요. 2/4 + 1/4 = ?'};
+      if(nm===1) return {ok:false, msg:'1/2을 그대로 1조각으로 생각했어요. 1/2을 4조각으로 쪼개면 2/4예요!'};
+      if(nm===5) return {ok:false, msg:'분모끼리 더하지 않아요! 분모 4는 그대로 두고 분자만 2 + 1 = ?'};
+      if(nm===4) return {ok:false, msg:'1/2 = 2/4예요. 2/4 + 1/4를 하면 1보다 작아야 해요. 분자만 2 + 1 = ?'};
+      return {ok:false, msg:'먼저 1/2을 분모가 4인 분수로 바꿔 보세요. 1/2 = ?/4 → 그다음 2/4 + 1/4!'};
+    } },
+  { n:2, key:'frac_q2', type:'num', lvl:'보통', lvlCls:'qlvl-mid', title:'쪼개서 더하기',
+    a:1, da:3, b:1, db:6, op:'+', fixedD:6, ansN:3,
+    prompt:'먼저 '+frac(1,3)+'을 6조각으로 쪼개요. '+frac(1,3)+' = ?/6이에요. 그다음 '+frac(1,6)+'을 더해요.',
+    ok:'정답! 1/3 = 2/6예요. 2/6 + 1/6 = 3/6이고, 3/6은 약분하면 1/2이에요!',
+    judge:function(nm,dn){
+      if(nm===3) return {ok:true, msg:this.ok};
+      if(nm===2) return {ok:false, msg:'1/3 = 2/6까지 잘 바꿨어요! 그런데 거기에 1/6을 더해야 해요. 2/6 + 1/6 = ?'};
+      if(nm===1) return {ok:false, msg:'1/3을 그대로 1조각으로 세었어요. 1/3을 6조각으로 쪼개면 2/6예요.'};
+      if(nm===4) return {ok:false, msg:'1/3 = 2/6예요. 2/6 + 1/6 → 분자만 2 + 1 = ?'};
+      if(nm===6) return {ok:false, msg:'분모 6은 그대로예요! 1/3을 6조각으로 쪼개면 2/6, 거기에 1/6을 더해요: 2/6 + 1/6 = ?'};
+      return {ok:false, msg:'먼저 1/3을 분모가 6인 분수로 바꿔 보세요. 1/3 = ?/6 → 그다음 2/6 + 1/6!'};
+    } },
+  { n:3, key:'frac_q3', type:'frac', lvl:'도전', lvlCls:'qlvl-hard', title:'통분해서 더하기',
+    a:1, da:2, b:1, db:3, op:'+', fixedD:0, ansN:5, ansD:6,
+    prompt:'두 분모 <b>2</b>와 <b>3</b>을 같은 조각 크기로 맞춰요. 공통 분모를 찾아 통분한 뒤 계산해 보세요.',
+    ok:'정답! 1/2 = 3/6, 1/3 = 2/6예요. 3/6 + 2/6 = 5/6! 분모 6은 그대로, 분자만 3 + 2 = 5예요.',
+    judge:function(nm,dn){
+      if(dn>0 && nm*6===dn*5){
+        if(nm===5 && dn===6) return {ok:true, msg:this.ok};
+        return {ok:true, msg:'정답! '+nm+'/'+dn+josaEun(nm)+' 5/6과 크기가 같아요. 보통 가장 간단한 5/6로 써요. 3/6 + 2/6 = 5/6!'};
+      }
+      if(nm===2 && dn===5) return {ok:false, msg:'분모끼리(2+3=5), 분자끼리(1+1=2) 계산했어요! 크기가 다른 조각은 그냥 더할 수 없어요. 먼저 통분! 1/2 = 3/6, 1/3 = 2/6으로 고쳐 보세요.'};
+      if(nm===1 && dn===5) return {ok:false, msg:'분모를 2+3=5로 계산했어요. 분모는 더하는 게 아니에요! 같은 크기로 쪼개서 분모를 같게 만들어요.'};
+      if(nm===3 && dn===6) return {ok:false, msg:'1/2 = 3/6으로 고친 것까지 좋아요! 그런데 1/3도 통분하면 2/6예요. 3/6 + 2/6 = ?'};
+      if(nm===2 && dn===6) return {ok:false, msg:'2/6 = 1/3이에요. 1/2은 3/6으로 고쳐요! 1/2 = 3/6, 1/3 = 2/6 → 3/6 + 2/6 = ?'};
+      if(nm===5 && dn!==6) return {ok:false, msg:'분자 5는 맞아요! 분모는 조각 수라서 그대로 6이에요.'};
+      if(dn>0 && dn!==6) return {ok:false, msg:'공통 분모는 6이에요. 2와 3이 함께 들어가는 가장 작은 수가 6이에요. 6조각으로 맞춰 보세요!'};
+      return {ok:false, msg:'2와 3을 같은 조각 수로 만들려면 몇 조각이 좋을까요? 2와 3의 공배수인 6조각! 1/2 = 3/6, 1/3 = 2/6예요.'};
+    } },
+  { n:4, key:'frac_q4', type:'num', lvl:'보통', lvlCls:'qlvl-mid', title:'통분해서 빼기',
+    a:3, da:4, b:1, db:2, op:'−', fixedD:4, ansN:1,
+    prompt:frac(1,2)+'을 4조각으로 바꿔요. '+frac(1,2)+' = ?/4예요. '+frac(3,4)+'에서 빼요.',
+    ok:'정답! 1/2 = 2/4예요. 3/4 − 2/4 = 1/4. 분모 4는 그대로, 분자만 3 − 2 = 1이에요.',
+    judge:function(nm,dn){
+      if(nm===1) return {ok:true, msg:this.ok};
+      if(nm===2) return {ok:false, msg:'1/2 = 2/4까지 잘 바꿨어요! 그런데 2/4를 빼야 해요. 3/4 − 2/4 = ?'};
+      if(nm===5) return {ok:false, msg:'빼기는 더하기가 아니에요! 분자끼리 3 − 2를 해요.'};
+      if(nm===3) return {ok:false, msg:'1/2을 빼지 않았어요. 1/2 = 2/4로 고쳐서 3/4 − 2/4를 해 보세요.'};
+      if(nm===4) return {ok:false, msg:'1/2 = 2/4예요. 3/4 − 2/4 → 분자만 3 − 2 = ?'};
+      return {ok:false, msg:'먼저 1/2을 분모가 4인 분수로 바꿔 보세요. 1/2 = ?/4 → 그다음 3/4 − 2/4!'};
+    } }
+];
+function quizSvg(q){
+  var opSym=q.op==='+'?'+':'−';
+  var s='';
+  s+=splitStrip('q'+q.n+'A', 14, 32, 32, 222, q.da, q.a, 1, 1, COL_A);
+  s+='<text x="14" y="24" class="df" font-size="19" fill="'+COL_A.ink+'">A '+q.a+'/'+q.da+'</text>';
+  s+='<text x="204" y="24" text-anchor="end" font-size="13.5" font-weight="700" fill="#475569">'+q.da+'조각 중 '+q.a+'조각</text>';
+  s+=splitStrip('q'+q.n+'B', 14, 102, 32, 222, q.db, q.b, 1, 1, COL_B);
+  s+='<text x="14" y="94" class="df" font-size="19" fill="'+COL_B.ink+'">B '+q.b+'/'+q.db+'</text>';
+  s+='<text x="204" y="94" text-anchor="end" font-size="13.5" font-weight="700" fill="#475569">'+q.db+'조각 중 '+q.b+'조각</text>';
+  s+='<circle cx="226" cy="83" r="12" fill="#E6EEF9" stroke="#BFD4EE" stroke-width="1.5"/>';
+  s+='<text x="226" y="83" text-anchor="middle" dominant-baseline="central" class="df" font-size="20" fill="#0B2C6B">'+opSym+'</text>';
+  return s;
+}
+function quizCardHTML(q){
+  var sym=q.op==='+'?'+':'−';
+  var F=frac;
+  var eq='<span class="qf">'+F(q.a,q.da)+'</span><span class="op">'+sym+'</span><span class="qf">'+F(q.b,q.db)+'</span><span class="op">=</span>';
+  if(q.type==='num'){
+    eq+='<span class="ansfrac"><input class="q-nin" id="q'+q.n+'-n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="?" aria-label="'+q.n+'번 정답 분자"><span class="ansbar"></span><span class="ansden">'+q.fixedD+'</span></span>';
+  } else {
+    eq+='<span class="ansfrac"><input class="q-nin" id="q'+q.n+'-n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="?" aria-label="'+q.n+'번 정답 분자"><span class="ansbar"></span><input class="q-din" id="q'+q.n+'-d" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="?" aria-label="'+q.n+'번 정답 분모"></span>';
+  }
+  var h='';
+  h+='<article class="quiz" id="quiz-q'+q.n+'">';
+  h+='<div class="quiz-head"><span class="qnum" aria-hidden="true">'+q.n+'</span><div class="qmeta"><h3>'+q.title+'</h3><span class="qlvl '+q.lvlCls+'">'+q.lvl+'</span></div><span class="qdone">'+ICON_OK+'해결!</span></div>';
+  h+='<div class="quiz-body">';
+  h+='<svg class="q-svg" viewBox="0 0 250 150" role="img" aria-label="A 막대는 '+q.da+'조각 중 '+q.a+'조각, B 막대는 '+q.db+'조각 중 '+q.b+'조각이 색칠되어 있습니다.">'+quizSvg(q)+'</svg>';
+  h+='<div class="quiz-ask">';
+  h+='<p class="q-text">'+q.prompt+'</p>';
+  h+='<div class="q-eq">'+eq+'</div>';
+  h+='<div class="ans-row"><button type="button" class="btn btn-primary q-check" id="q'+q.n+'-check">확인하기</button></div>';
+  h+='<div class="q-retry" id="q'+q.n+'-retry" hidden><button type="button" class="btn btn-ghost btn-sm">다시 풀기</button></div>';
+  h+='<p class="q-fb" id="q'+q.n+'-fb" role="status"></p>';
+  h+='</div></div></article>';
+  return h;
+}
+function qFeedback(n, cls, text, withOk){
+  var fb=$('#q'+n+'-fb');
+  fb.className='q-fb '+cls;
+  fb.innerHTML=(withOk?ICON_OK:'')+text;
+}
+function qProgress(){
+  var n=0, i;
+  for(i=1;i<=4;i++){ if(QDONE[i]) n++; }
+  $('#quiz-count').textContent=n+' / 4';
+  $$('#quiz-dots i').forEach(function(d,idx){ d.classList.toggle('on', idx<n); });
+  $('#quiz-all').hidden = n<4;
+}
+function qSetDone(q, done, msg){
+  QDONE[q.n]=done;
+  var card=$('#quiz-q'+q.n);
+  card.classList.toggle('is-done', done);
+  $('#q'+q.n+'-retry').hidden=!done;
+  var num=$('#q'+q.n+'-n'), den=q.type==='frac'?$('#q'+q.n+'-d'):null;
+  num.disabled=done; if(den) den.disabled=done;
+  var fb=$('#q'+q.n+'-fb');
+  if(done){ fb.className='q-fb ok'; fb.innerHTML=ICON_OK+(msg||q.ok); }
+  else {
+    fb.className='q-fb'; fb.innerHTML='';
+    num.value=''; if(den) den.value='';
+    var box=num.closest('.ansfrac'); if(box) box.classList.remove('is-shake');
+  }
+  qProgress();
+}
+function quizInit(){
+  var html='';
+  QUIZ_DATA.forEach(function(q){ html+=quizCardHTML(q); });
+  $('#quiz-list').innerHTML=html;
+  QUIZ_DATA.forEach(function(q){
+    var num=$('#q'+q.n+'-n'), den=q.type==='frac'?$('#q'+q.n+'-d'):null;
+    var btn=$('#q'+q.n+'-check');
+    var check=function(){
+      var rn=num.value.replace(/[^0-9]/g,'');
+      if(!rn){ qFeedback(q.n,'plain','숫자만 입력해 주세요.',false); num.focus(); return; }
+      var nm=parseInt(rn,10), dn=0;
+      if(den){
+        var rd=den.value.replace(/[^0-9]/g,'');
+        if(!rd){ qFeedback(q.n,'plain','분자와 분모를 모두 숫자로 써 주세요. (예: 5/6)',false); den.focus(); return; }
+        dn=parseInt(rd,10);
+      } else { dn=q.fixedD; }
+      if(!dn){ qFeedback(q.n,'plain','분모는 0이 될 수 없어요. 다시 써 주세요.',false); den.focus(); return; }
+      var res=q.judge(nm,dn);
+      if(res.ok){
+        store.set(q.key,'1');
+        qSetDone(q,true,res.msg);
+      } else {
+        qFeedback(q.n,'hint',res.msg,false);
+        var box=num.closest('.ansfrac');
+        if(box){
+          box.classList.remove('is-shake'); void box.offsetWidth; box.classList.add('is-shake');
+          clearTimeout(box._shakeT);
+          box._shakeT=setTimeout(function(){ box.classList.remove('is-shake'); }, 450);
+        }
+      }
+    };
+    btn.addEventListener('click', check);
+    num.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+    num.addEventListener('input', function(){ num.value=num.value.replace(/[^0-9]/g,'').slice(0,2); });
+    if(den){
+      den.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+      den.addEventListener('input', function(){ den.value=den.value.replace(/[^0-9]/g,'').slice(0,2); });
+    }
+    $('#q'+q.n+'-retry').addEventListener('click', function(){
+      store.del(q.key); qSetDone(q,false,''); num.focus();
+    });
+  });
+  QUIZ_DATA.forEach(function(q){ if(store.get(q.key)==='1'){ qSetDone(q,true,q.ok); } });
+  qProgress();
+}
+
+/* ============================ ③ 자유 분수 계산 실험실 ============================ */
+var LAB={a:1, da:2, b:1, db:3, op:'+', p:0};
+var LABanim=makeAnim();
+var LABX0=20, LABW=320, LABYA=26, LABYB=94, LABHA=40, LBYR1=166, LBYR2=220, LABHR=44;
+
+function labLabel(yBase, tag, right, ink, fsR){
+  return '<text x="'+LABX0+'" y="'+yBase+'" class="df" font-size="19" fill="'+ink+'">'+tag+'</text>'
+       + '<text x="'+(LABX0+LABW)+'" y="'+yBase+'" text-anchor="end" class="df" font-size="'+(fsR||20)+'" fill="'+ink+'">'+right+'</text>';
+}
+function labResultRow(uid, y, gi0, count, ra, rn, L, op){
+  var X0=LABX0, W=LABW, h=LABHR;
+  var s='';
+  s+='<clipPath id="'+uid+'"><rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10"/></clipPath>';
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10" fill="#FFFFFF"/>';
+  s+='<g clip-path="url(#'+uid+')">';
+  for(var i=0;i<count;i++){
+    var gi=gi0+i, fill=null;
+    if(op==='+'){ if(gi<ra) fill=COL_A.fill; else if(gi<rn) fill=COL_B.fill; }
+    else { if(gi<rn) fill=COL_A.fill; }
+    if(fill){ var x=X0+W*i/L; s+='<rect x="'+f1(x)+'" y="'+y+'" width="'+f1(W/L+0.8)+'" height="'+h+'" fill="'+fill+'"/>'; }
+  }
+  s+='</g>';
+  var lwR=Math.max(0.6, Math.min(2, (W/L)/6));
+  for(var j=1;j<count;j++){
+    var xj=X0+W*j/L, gj=gi0+j;
+    var st='#C9DAEC', wd=lwR;
+    if(gj===rn && rn>0 && rn<L){ st='#0B2C6B'; wd=2.8; }
+    else if(gj<rn){ st='#FFFFFF'; }
+    s+='<line x1="'+f1(xj)+'" y1="'+(y+3)+'" x2="'+f1(xj)+'" y2="'+(y+h-3)+'" stroke="'+st+'" stroke-width="'+wd+'" stroke-linecap="round"/>';
+  }
+  s+='<rect x="'+X0+'" y="'+y+'" width="'+W+'" height="'+h+'" rx="10" fill="none" stroke="#0B2C6B" stroke-width="2.8"/>';
+  return s;
+}
+function labRender(){
+  var a=LAB.a, da=LAB.da, b=LAB.b, db=LAB.db, op=LAB.op, p=clamp(LAB.p,0,1);
+  var L=lcm(da,db), fa=L/da, fb=L/db, ra=a*fa, rb=b*fb;
+  var rn = op==='+' ? ra+rb : ra-rb;
+  var neg = rn<0, zero = (rn===0);
+  var split = p>=0.995;
+  var X0=LABX0, W=LABW;
+  var s='';
+  var rA = (split && fa>1) ? (a+'/'+da+' = '+ra+'/'+L) : (a+'/'+da);
+  var rB = (split && fb>1) ? (b+'/'+db+' = '+rb+'/'+L) : (b+'/'+db);
+  s+=labLabel(LABYA-8, 'A', rA, COL_A.ink, 20);
+  s+=splitStrip('labA', X0, LABYA, LABHA, W, da, a, fa, p, COL_A);
+  s+=labLabel(LABYB-8, 'B', rB, COL_B.ink, 20);
+  s+=splitStrip('labB', X0, LABYB, LABHA, W, db, b, fb, p, COL_B);
+
+  var H=242;
+  var rows=1;
+  if(!split){
+    s+='<rect x="'+X0+'" y="'+LBYR1+'" width="'+W+'" height="'+LABHR+'" rx="10" fill="#FFFFFF" stroke="#9DB7D8" stroke-width="2.4" stroke-dasharray="7 6"/>';
+    s+='<text x="180" y="'+(LBYR1+LABHR/2)+'" text-anchor="middle" dominant-baseline="central" class="df" font-size="26" fill="#9DB7D8">?</text>';
+    s+='<text x="180" y="232" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">슬라이더를 100%까지 밀어 보세요!</text>';
+    H=242;
+  } else if(neg){
+    s+='<rect x="'+X0+'" y="'+LBYR1+'" width="'+W+'" height="92" rx="14" fill="#FFF3E8" stroke="#E8854A" stroke-width="2.4"/>';
+    s+='<text x="180" y="'+(LBYR1+34)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#8F2F08">0보다 작아서 아직 뺄 수 없어요!</text>';
+    s+='<text x="180" y="'+(LBYR1+62)+'" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8F2F08">B를 A보다 작게 만들면 뺄 수 있어요.</text>';
+    H=LBYR1+92+18;
+  } else {
+    rows = rn>L ? 2 : 1;
+    var resTxt;
+    if(zero) resTxt='0';
+    else if(rn<=L){ var g0=gcd(rn,L); resTxt = rn+'/'+L + (g0>1 ? ' = '+(rn/g0)+'/'+(L/g0) : ''); }
+    else { var rem0=rn%L; var g1=gcd(rem0,L); resTxt = rn+'/'+L+' = 1과 '+rem0+'/'+L + (g1>1 ? ' = 1과 '+(rem0/g1)+'/'+(L/g1) : ''); }
+    s+=labLabel(LBYR1-10, '결과', resTxt, '#0B2C6B', 20);
+    s+=labResultRow('labR1', LBYR1, 0, L, ra, rn, L, op);
+    if(rows===2) s+=labResultRow('labR2', LBYR2, L, L, ra, rn, L, op);
+    var noteY = rows===2 ? (LBYR2+LABHR+22) : (LBYR1+LABHR+22);
+    var ann = zero ? '두 분수의 크기가 같아서 0이 돼요!' : ('공통 분모 '+L+'으로 쪼갰어요! 조각 크기가 똑같아졌어요.');
+    s+='<text x="180" y="'+noteY+'" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0A6A62">'+ann+'</text>';
+    H = noteY+14;
+  }
+  var svg=$('#lab-svg');
+  svg.setAttribute('viewBox','0 0 360 '+H);
+  svg.innerHTML=s;
+  svg.setAttribute('aria-label','A '+a+'/'+da+' '+(op==='+'?'더하기':'빼기')+' B '+b+'/'+db+' — 공통 분모 '+L+(split ? (neg ? ', 뺄 수 없음' : ', 결과 '+(zero?'0':rn+'/'+L)) : ', 아직 통분 전'));
+
+  $('#lab-p').value=Math.round(p*100);
+  $('#lab-pout').textContent=Math.round(p*100)+'%';
+  var daI=$('#lab-da'); daI.value=da; $('#lab-da-o').textContent=da;
+  var naI=$('#lab-na'); naI.max=da-1; naI.value=a; $('#lab-na-o').textContent=a;
+  var dbI=$('#lab-db'); dbI.value=db; $('#lab-db-o').textContent=db;
+  var nbI=$('#lab-nb'); nbI.max=db-1; nbI.value=b; $('#lab-nb-o').textContent=b;
+  $$('#lab-op .seg-btn').forEach(function(z){ z.setAttribute('aria-pressed', z.dataset.op===op?'true':'false'); });
+
+  var F=frac, sym = op==='+'?'+':'−', cap='', eq='', eq2='', note='';
+  if(!split){
+    cap='통분 계산';
+    eq='<span class="fa">'+F(a,da)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(b,db)+'</span><span class="op">=</span><span class="res qm">?</span>';
+    note='공통 분모는 '+L+'! 슬라이더를 끝까지 밀면 조각 크기가 같아져요.';
+  } else if(neg){
+    cap='뺄 수 없어요';
+    eq='<span class="fa">'+F(a,da)+'</span><span class="op">−</span><span class="fb">'+F(b,db)+'</span>';
+    note='앞의 수가 뒤의 수보다 작아요. B를 더 작게 만들어 보세요!';
+  } else if(zero){
+    cap='결과';
+    eq='<span class="fa">'+F(a,da)+'</span><span class="op">−</span><span class="fb">'+F(b,db)+'</span><span class="op">=</span><span class="res">0</span>';
+    note='두 분수의 크기가 같아서 0이 돼요!';
+  } else {
+    cap='통분 계산 · 공통 분모 '+L;
+    eq='<span class="fa">'+F(ra,L)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(rb,L)+'</span><span class="op">=</span><span class="res">'+F(rn,L)+'</span>';
+    if(rn>L){
+      var rem=rn%L, g2=gcd(rem,L);
+      eq2='<span class="res">'+F(rn,L)+'</span><span class="op">=</span>1과 '+F(rem,L)+(g2>1 ? '<span class="op">=</span>1과 '+F(rem/g2,L/g2) : '');
+      note='분자만 '+ra+' '+sym+' '+rb+' = '+rn+'! '+L+'조각이 한 묶음(1)이라서 1과 '+rem+'/'+L+'이에요.';
+    } else {
+      var g=gcd(rn,L);
+      if(g>1) eq2='<span class="res">'+F(rn,L)+'</span><span class="op">=</span>'+F(rn/g,L/g)+'<span class="simp-tag">약분</span>';
+      note='분모 '+L+'은 그대로! 분자만 '+ra+' '+sym+' '+rb+' = '+rn+'이에요.';
+    }
+  }
+  $('#lab-cap').textContent=cap;
+  var eqEl=$('#lab-eq');
+  eqEl.innerHTML=eq;
+  eqEl.classList.toggle('is-live', split && !neg);
+  $('#lab-eq2').innerHTML=eq2;
+  $('#lab-eq2').hidden=!eq2;
+  $('#lab-note').textContent=note;
+}
+function labNumChange(which, val){
+  if(which==='da'){ LAB.da=val; LAB.a=Math.min(LAB.a,val-1); }
+  else if(which==='na'){ LAB.a=clamp(val,1,LAB.da-1); }
+  else if(which==='db'){ LAB.db=val; LAB.b=Math.min(LAB.b,val-1); }
+  else { LAB.b=clamp(val,1,LAB.db-1); }
+  LABanim.cancel(); labRender();
+}
+$('#lab-op').addEventListener('click', function(e){
+  var b=e.target.closest?e.target.closest('.seg-btn'):null; if(!b) return;
+  LAB.op=b.dataset.op; LABanim.cancel(); labRender();
+});
+$('#lab-da').addEventListener('input', function(e){ labNumChange('da', +e.target.value); });
+$('#lab-na').addEventListener('input', function(e){ labNumChange('na', +e.target.value); });
+$('#lab-db').addEventListener('input', function(e){ labNumChange('db', +e.target.value); });
+$('#lab-nb').addEventListener('input', function(e){ labNumChange('nb', +e.target.value); });
+$('#lab-p').addEventListener('input', function(e){ LABanim.cancel(); LAB.p=clamp((+e.target.value)/100,0,1); labRender(); });
+$('#lab-go').addEventListener('click', function(){
+  var from=LAB.p;
+  if(from>=0.999){ from=0; LAB.p=0; labRender(); }
+  LABanim.run(from,1,1000,function(v){ LAB.p=v; labRender(); });
+});
+$('#lab-back').addEventListener('click', function(){
+  LABanim.run(LAB.p,0,800,function(v){ LAB.p=v; labRender(); });
+});
+
+/* ============================ init ============================ */
+t1BuildChips(); t1Render();
+t2BuildPresets(); t2Render();
+quizInit();
+labRender();
+})();
+</script>
+</body>
+</html>

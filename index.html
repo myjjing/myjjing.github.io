@@ -96,6 +96,17 @@ img,svg{max-width:100%}
 .coming{margin:14px 4px 0; display:flex; align-items:center; gap:10px; font-weight:800; font-size:clamp(16px,4.1vw,17.5px); color:var(--navy); line-height:1.45}
 .coming .dots{flex:none}
 
+/* ---------- motion card grid (보이는 수학 모션 카드들) ---------- */
+.card-grid{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+  .card-grid .card{display:flex; flex-direction:column}
+  .card-grid .card-points{margin-bottom:16px}
+  .card-grid .card-go{margin-top:auto}
+  .card-grid .card:last-child:nth-child(odd){grid-column:1 / -1}
+}
+.soon{display:inline-flex; align-items:center; font-weight:800; font-size:.86em; color:#0A5B54; background:#DFF6F2; border:1.5px solid #9BD9D2; border-radius:999px; padding:0 10px; line-height:1.6; white-space:nowrap; margin-right:4px}
+
 /* ---------- blog cta ---------- */
 .cta{background:var(--surface); border-top:2px solid var(--line-soft); border-bottom:2px solid var(--line-soft); margin-top:22px}
 .cta-inner{max-width:960px; margin:0 auto; padding:20px 16px; display:flex; flex-direction:column; gap:14px}
@@ -174,28 +185,68 @@ img,svg{max-width:100%}
 <div class="ribbon5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <main class="main">
-  <p class="intro">말로만 외우던 수학을 <b>직접 움직여 보며</b> 이해하는 활동지예요.</p>
+  <p class="intro">말로만 외우던 수학을 <b>직접 움직여 보며</b> 이해하는 활동지 3종이에요.</p>
 
-  <a class="card" href="./venn/" aria-label="벤다이어그램 모션 체험하기">
-    <div class="card-top">
-      <span class="card-num" aria-hidden="true">01</span>
-      <span class="card-tags">
-        <span class="tag t1">초등 3~6학년</span>
-        <span class="tag t2">무료 체험</span>
-        <span class="tag t3">모바일 OK</span>
-      </span>
-    </div>
-    <h2>벤다이어그램 모션</h2>
-    <p class="card-desc">겹치는 사람은 딱 한 번만 세어요. 두 원을 직접 겹치고 합치며 눈으로 이해하는 벤다이어그램 활동지</p>
-    <ul class="card-points">
-      <li>5명 놀이 — 두 원을 손끝으로 겹쳐 보기</li>
-      <li>120명 문제 — 겹침·합침을 원리로 풀기</li>
-      <li>맛보기 퀴즈·실험실 — 숫자를 바꿔도 바로 확인</li>
-    </ul>
-    <span class="card-go">벤다이어그램 모션 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
-  </a>
+  <div class="card-grid">
+    <a class="card" href="./venn/" aria-label="벤다이어그램 모션 체험하기">
+      <div class="card-top">
+        <span class="card-num" aria-hidden="true">01</span>
+        <span class="card-tags">
+          <span class="tag t1">초등 3~6학년</span>
+          <span class="tag t2">무료 체험</span>
+          <span class="tag t3">모바일 OK</span>
+        </span>
+      </div>
+      <h2>벤다이어그램 모션</h2>
+      <p class="card-desc">겹치는 사람은 딱 한 번만 세어요. 두 원을 직접 겹치고 합치며 눈으로 이해하는 벤다이어그램 활동지</p>
+      <ul class="card-points">
+        <li>5명 놀이 — 두 원을 손끝으로 겹쳐 보기</li>
+        <li>120명 문제 — 겹침·합침을 원리로 풀기</li>
+        <li>맛보기 퀴즈·실험실 — 숫자를 바꿔도 바로 확인</li>
+      </ul>
+      <span class="card-go">벤다이어그램 모션 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
 
-  <p class="coming"><span class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i></span>새 활동지가 이곳에 계속 올라와요.</p>
+    <a class="card" href="./fraction/" aria-label="분수 쪼개기 · 통분 모션 체험하기">
+      <div class="card-top">
+        <span class="card-num" aria-hidden="true">02</span>
+        <span class="card-tags">
+          <span class="tag t1">초등 3~6학년</span>
+          <span class="tag t2">무료 체험</span>
+          <span class="tag t3">모바일 OK</span>
+        </span>
+      </div>
+      <h2>분수 쪼개기 · 통분 모션</h2>
+      <p class="card-desc">같은 1을 쪼개도 양은 그대로! 1/2 + 1/3을 2/5로 계산하면 안 되는 이유를 눈으로 확인하는 분수 활동지</p>
+      <ul class="card-points">
+        <li>같은 1 쪼개기 — 막대·피자를 잘게 쪼개도 양은 그대로</li>
+        <li>통분 모션 — 흔한 실수 경고부터 분자 계산까지 5단계</li>
+        <li>맛보기 퀴즈·실험실 — 1/2 + 1/3을 직접 통분해 보기</li>
+      </ul>
+      <span class="card-go">분수 쪼개기 · 통분 모션 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card" href="./decimal/" aria-label="소수점 이동 · 단위 변화 모션 체험하기">
+      <div class="card-top">
+        <span class="card-num" aria-hidden="true">03</span>
+        <span class="card-tags">
+          <span class="tag t1">초등 3~6학년</span>
+          <span class="tag t2">무료 체험</span>
+          <span class="tag t3">모바일 OK</span>
+        </span>
+      </div>
+      <h2>소수점 이동 · 단위 변화 모션</h2>
+      <p class="card-desc">소수점이 한 칸 움직이면 수가 10배! 손가락으로 끌어 보며 소수점 이동과 단위 변화를 익히는 활동지</p>
+      <ul class="card-points">
+        <li>소수점 이동 — 한 칸 움직일 때마다 ×10 · ÷10</li>
+        <li>단위 변화 마법 — 길이·무게·들이를 한 번에 바꾸기</li>
+        <li>맛보기 퀴즈·실험실 — 5문제와 자유 변환으로 바로 확인</li>
+      </ul>
+      <span class="card-go">소수점 이동 모션 체험하기 <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+
+  <p class="coming"><span class="dots" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i></span><span><span class="soon">곧 만나요 · 도형 둘레</span> 새 활동지가 이곳에 계속 올라와요.</span></p>
 </main>
 
 <section class="cta" aria-labelledby="ctaTitle">
