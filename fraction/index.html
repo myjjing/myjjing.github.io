@@ -101,13 +101,17 @@ img,svg{max-width:100%}
 
 /* ---------- stage / board ---------- */
 .stage{
+  position:relative;
   background-color:var(--surface);
   background-image:radial-gradient(#D3E1F3 1.1px, transparent 1.2px);
   background-size:18px 18px;
   border:2px solid var(--line); border-radius:24px; padding:3px;
   box-shadow:var(--shadow); min-width:0;
 }
-.board{display:block; width:100%; height:auto; max-width:760px; margin:0 auto; user-select:none; -webkit-user-select:none; touch-action:manipulation}
+.board{display:block; width:100%; height:auto; max-width:760px; margin:0 auto; user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:grab; -webkit-user-drag:none}
+.board.is-dragging{cursor:grabbing}
+.drag-badge{position:absolute; top:0; left:50%; transform:translate(-50%,-50%); z-index:3; background:var(--navy); color:#fff; font-weight:800; font-size:clamp(15px,4vw,17px); line-height:1.3; padding:3px 14px; border-radius:999px; box-shadow:0 4px 12px rgba(11,44,107,.30); pointer-events:none; white-space:nowrap; opacity:0; transition:opacity .12s}
+.drag-badge.on{opacity:1}
 .board text{font-family:var(--font-read); user-select:none; -webkit-user-select:none}
 .board text.df{font-family:var(--font-disp)}
 
@@ -123,18 +127,26 @@ img,svg{max-width:100%}
 .slider-card{background:#fff; border:2px solid var(--line); border-radius:18px; padding:8px 14px 10px}
 .slider-head{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:clamp(16px,4.2vw,18px); color:var(--ink)}
 .slider-head output{font-family:var(--font-disp); font-size:clamp(24px,6vw,28px); color:var(--ocean-ink); line-height:1}
-.rng{-webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; background:transparent; margin:0; cursor:pointer; touch-action:pan-y}
-.rng::-webkit-slider-runnable-track{height:14px; border-radius:999px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
-.rng::-moz-range-track{height:14px; border-radius:999px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
-.rng::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:32px; height:32px; margin-top:-9px; border-radius:50%; background:#fff; border:4px solid var(--navy); box-shadow:0 2px 8px rgba(8,30,74,.32)}
-.rng::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:#fff; border:4px solid var(--navy); box-shadow:0 2px 8px rgba(8,30,74,.32)}
-.slider-ends{display:flex; justify-content:space-between; gap:10px; font-size:clamp(13.5px,3.6vw,15px); font-weight:700; color:var(--ink2); margin-top:-4px}
+.rng{-webkit-appearance:none; appearance:none; display:block; width:100%; height:52px; background:transparent; margin:0; cursor:pointer; touch-action:pan-y; --thumb-w:36px; -webkit-tap-highlight-color:transparent}
+.rng::-webkit-slider-runnable-track{height:18px; border-radius:999px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
+.rng::-moz-range-track{height:18px; border-radius:999px; background:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:36px; height:36px; margin-top:-9px; border-radius:50%; background:#fff; border:4px solid var(--navy); box-shadow:0 2px 8px rgba(8,30,74,.32); transition:box-shadow .12s}
+.rng::-moz-range-thumb{width:28px; height:28px; border-radius:50%; background:#fff; border:4px solid var(--navy); box-shadow:0 2px 8px rgba(8,30,74,.32)}
+.rng.is-drag::-webkit-slider-thumb{box-shadow:0 0 0 7px rgba(0,105,180,.20), 0 2px 8px rgba(8,30,74,.32)}
+.rngwrap{position:relative; display:block}
+.rng-shield{position:absolute; top:0; right:0; bottom:0; left:0; z-index:1; display:block; cursor:pointer; touch-action:pan-y; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; border-radius:12px}
+.rng.is-drag::-moz-range-thumb{box-shadow:0 0 0 7px rgba(0,105,180,.20), 0 2px 8px rgba(8,30,74,.32)}
+.slider-ends{display:flex; justify-content:space-between; gap:10px; font-size:clamp(13.5px,3.6vw,15px); font-weight:700; color:var(--ink2); margin-top:-6px}
 .slider-ends span:last-child{text-align:right}
-.rng-sm{height:44px}
-.rng-sm::-webkit-slider-runnable-track{height:10px; background:#D9E5F3}
-.rng-sm::-moz-range-track{height:10px; background:#D9E5F3}
-.rng-sm::-webkit-slider-thumb{width:28px; height:28px; margin-top:-9px; border-width:3.5px; border-color:var(--ocean)}
-.rng-sm::-moz-range-thumb{width:20px; height:20px; border-width:3.5px; border-color:var(--ocean)}
+.rng-sm{height:50px; --thumb-w:30px}
+.rng-sm::-webkit-slider-runnable-track{height:12px; background:#D9E5F3}
+.rng-sm::-moz-range-track{height:12px; background:#D9E5F3}
+.rng-sm::-webkit-slider-thumb{width:30px; height:30px; margin-top:-9px; border-width:3.5px; border-color:var(--ocean)}
+.rng-sm::-moz-range-thumb{width:24px; height:24px; border-width:3.5px; border-color:var(--ocean)}
+.kchips{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:10px}
+.kchip{min-height:52px; border-radius:13px; border:2px solid var(--line); background:#fff; font-family:var(--font-disp); font-weight:400; font-size:clamp(21px,5.4vw,24px); color:var(--navy); cursor:pointer; padding:2px; line-height:1; touch-action:manipulation; transition:background .15s, border-color .15s, color .15s, box-shadow .15s}
+.kchip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 3px 8px rgba(11,44,107,.25)}
+.kchip:active{transform:scale(.97)}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:56px; padding:0 12px; border-radius:16px; font-weight:800; font-size:clamp(16.5px,4.35vw,19px); cursor:pointer; border:2px solid transparent; touch-action:manipulation; transition:transform .08s, background .15s; white-space:nowrap}
@@ -412,7 +424,7 @@ img,svg{max-width:100%}
 <!-- ============================ ① 같은 1 쪼개기 ============================ -->
 <section class="tabpanel" id="panel-t1" role="tabpanel" aria-labelledby="tabbtn-t1">
   <div class="stack">
-    <p class="sec-desc">같은 <b>1</b>을 몇 조각으로 쪼개는지에 따라 한 조각의 크기가 달라져요. 슬라이더로 더 잘게 쪼개도 색칠한 양은 그대로!</p>
+    <p class="sec-desc">같은 <b>1</b>을 몇 조각으로 쪼개는지에 따라 한 조각의 크기가 달라져요. 슬라이더를 밀거나 막대를 좌우로 밀어 더 잘게 쪼개도 색칠한 양은 그대로!</p>
 
     <div class="seg seg-2" role="group" aria-label="보드 보기 방식" id="t1-view">
       <button type="button" class="seg-btn" data-view="bar" aria-pressed="true">가로 막대 보기</button>
@@ -422,6 +434,7 @@ img,svg{max-width:100%}
     <div class="t1-layout">
       <div class="stack">
         <div class="stage">
+          <span class="drag-badge" aria-hidden="true"></span>
           <svg id="t1-svg" class="board" viewBox="0 0 360 244" role="img" aria-label="같은 길이의 1 전체 막대 아래에 A, B 두 분수 막대가 있습니다."></svg>
         </div>
         <div class="calc-card">
@@ -436,9 +449,15 @@ img,svg{max-width:100%}
           <div class="slider-head"><label for="t1-k">쪼개기 배율</label><output id="t1-kout" for="t1-k">×1</output></div>
           <input id="t1-k" class="rng" type="range" min="1" max="4" step="1" value="1" aria-label="막대를 더 잘게 쪼개는 배율">
           <div class="slider-ends"><span>×1 그대로</span><span>×4 더 잘게 쪼개기</span></div>
+          <div class="kchips" id="t1-kchips" role="group" aria-label="쪼개기 배율 바로 고르기">
+            <button type="button" class="kchip" data-k="1" aria-pressed="true">×1</button>
+            <button type="button" class="kchip" data-k="2" aria-pressed="false">×2</button>
+            <button type="button" class="kchip" data-k="3" aria-pressed="false">×3</button>
+            <button type="button" class="kchip" data-k="4" aria-pressed="false">×4</button>
+          </div>
         </div>
 
-        <p class="pick-lead">각 막대를 <b>몇 조각</b>으로 나누고 <b>몇 조각</b>을 색칠할지 골라 보세요. 막대를 직접 눌러도 돼요.</p>
+        <p class="pick-lead">각 막대를 <b>몇 조각</b>으로 나누고 <b>몇 조각</b>을 색칠할지 골라 보세요. 막대를 직접 눌러도 되고, 보드를 좌우로 밀면 더 잘게 쪼개져요.</p>
 
         <div class="pick pick-a">
           <div class="pick-top">
@@ -483,6 +502,7 @@ img,svg{max-width:100%}
     <div class="t2-layout">
       <div class="stack">
         <div class="stage">
+          <span class="drag-badge" aria-hidden="true"></span>
           <svg id="t2-svg" class="board" viewBox="0 0 360 198" role="img" aria-label="분수 막대 두 개가 있습니다."></svg>
         </div>
         <div class="step-nav">
@@ -553,7 +573,7 @@ img,svg{max-width:100%}
     <!-- 자유 분수 계산 실험실 -->
     <section class="lab" aria-labelledby="labTitle">
       <h2 id="labTitle">자유 분수 계산 실험실</h2>
-      <p class="sec-desc">두 분수를 골라 더하거나 빼고, <b>통분 쪼개기</b> 슬라이더를 움직여 보세요. 합이 1보다 크면 막대가 두 줄로 나타나요!</p>
+      <p class="sec-desc">두 분수를 골라 더하거나 빼고, 막대를 좌우로 밀거나 <b>통분 쪼개기</b> 슬라이더를 움직여 보세요. 합이 1보다 크면 막대가 두 줄로 나타나요!</p>
 
       <div class="seg seg-2" role="group" aria-label="계산 종류 고르기" id="lab-op">
         <button type="button" class="seg-btn" data-op="+" aria-pressed="true">＋ 더하기</button>
@@ -562,6 +582,7 @@ img,svg{max-width:100%}
 
       <div class="lab-layout">
         <div class="stage">
+          <span class="drag-badge" aria-hidden="true"></span>
           <svg id="lab-svg" class="board" viewBox="0 0 360 240" role="img" aria-label="자유 분수 계산 보드"></svg>
         </div>
 
@@ -698,6 +719,133 @@ function makeAnim(){
       id=requestAnimationFrame(step);
     }
   };
+}
+
+/* ============================ drag helpers (손가락으로 밀기) ============================ */
+/* .rng 슬라이더: 트랙 위 투명 레이어(rng-shield)가 포인터를 받아 누르거나 좌우로 밀면 즉시 값 계산(스냅).
+   네이티브 input[type=range]는 키보드·스크린리더용으로 그대로 두고, 세로 스크롤은 touch-action:pan-y가 허용 */
+function bindRngDrag(input, opts){
+  opts=opts||{};
+  var wrap=document.createElement('span'); wrap.className='rngwrap';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+  var sh=document.createElement('span'); sh.className='rng-shield'; sh.setAttribute('aria-hidden','true');
+  wrap.appendChild(sh);
+  function valFromX(cx){
+    var rc=input.getBoundingClientRect();
+    var th=parseFloat(getComputedStyle(input).getPropertyValue('--thumb-w'))||36;
+    var t=clamp((cx-rc.left-th/2)/Math.max(1, rc.width-th), 0, 1);
+    var mn=+input.min, mx=+input.max, stp=(+input.step)||1;
+    var v=Math.round((mn+t*(mx-mn))/stp)*stp;
+    v=clamp(v, mn, mx);
+    return Math.round(v*1000)/1000;
+  }
+  function fire(type){
+    var ev;
+    try{ ev=new Event(type,{bubbles:true}); }catch(err){ ev=document.createEvent('Event'); ev.initEvent(type,true,true); }
+    input.dispatchEvent(ev);
+  }
+  function apply(cx){
+    var v=valFromX(cx);
+    if(+input.value===v) return;
+    input.value=v;
+    fire('input');
+  }
+  var st=null;
+  function stop(e, cancelled){
+    if(!st) return;
+    var s=st; st=null;
+    input._ptrActive=false;
+    input.classList.remove('is-drag');
+    try{ if(sh.hasPointerCapture && sh.hasPointerCapture(s.id)) sh.releasePointerCapture(s.id); }catch(err){}
+    if(!cancelled){
+      fire('change');
+      if(opts.onEnd) opts.onEnd({tap:!!s.tap, startVal:s.startVal});
+    } else if(opts.onCancel){ opts.onCancel({startVal:s.startVal}); }
+  }
+  sh.addEventListener('pointerdown', function(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    if(st) return;
+    st={id:e.pointerId, x0:e.clientX, y0:e.clientY, active:false, tap:false, startVal:+input.value};
+    input._ptrActive=true;
+    try{ sh.setPointerCapture(e.pointerId); }catch(err){}
+    if(e.cancelable) e.preventDefault();
+    if(e.pointerType==='mouse' || e.pointerType==='pen'){
+      try{ input.focus({preventScroll:true}); }catch(err2){}
+      st.active=true; input.classList.add('is-drag');
+      if(opts.onStart) opts.onStart(st.startVal);
+      apply(e.clientX);
+    }
+  });
+  sh.addEventListener('pointermove', function(e){
+    if(!st || e.pointerId!==st.id) return;
+    var dx=e.clientX-st.x0, dy=e.clientY-st.y0;
+    if(!st.active){
+      if(Math.abs(dx)>6 && Math.abs(dx)>=Math.abs(dy)){
+        st.active=true; input.classList.add('is-drag');
+        if(opts.onStart) opts.onStart(st.startVal);
+      } else { return; }
+    }
+    if(e.cancelable) e.preventDefault();
+    apply(e.clientX);
+  });
+  sh.addEventListener('pointerup', function(e){
+    if(!st || e.pointerId!==st.id) return;
+    if(!st.active){
+      st.tap=true; st.active=true;
+      if(opts.onStart) opts.onStart(st.startVal);
+      apply(e.clientX);
+    }
+    stop(e, false);
+  });
+  sh.addEventListener('pointercancel', function(e){
+    if(!st || e.pointerId!==st.id) return;
+    stop(e, true);
+  });
+  sh.addEventListener('lostpointercapture', function(e){
+    if(st && e.pointerId===st.id) stop(e, true);
+  });
+}
+/* SVG 보드: 가로 의도(abs(dx)>6 && |dx|>=|dy|)일 때만 밀기 시작, 세로는 페이지 스크롤에 맡김 */
+function bindBoardDrag(svg, opts){
+  opts=opts||{};
+  var st=null;
+  function info(e){
+    var rc=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+    return { xv:(e.clientX-rc.left)/rc.width*vb.width, dxv:(e.clientX-st.x0)/rc.width*vb.width, dyv:(e.clientY-st.y0)/rc.height*vb.height };
+  }
+  svg.addEventListener('pointerdown', function(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    if(st) return;
+    if(!opts.canDrag()) return;
+    st={id:e.pointerId, x0:e.clientX, y0:e.clientY, active:false, moved:false};
+    try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  svg.addEventListener('pointermove', function(e){
+    if(!st || e.pointerId!==st.id) return;
+    var dx=e.clientX-st.x0, dy=e.clientY-st.y0;
+    if(!st.active){
+      if(Math.abs(dx)>6 && Math.abs(dx)>=Math.abs(dy)){
+        if(!opts.canDrag()) return;
+        st.active=true; st.moved=true;
+        svg.classList.add('is-dragging');
+        if(opts.onStart) opts.onStart(info(e));
+      } else { return; }
+    }
+    if(e.cancelable) e.preventDefault();
+    if(opts.onMove) opts.onMove(info(e));
+  });
+  function finish(e, cancelled){
+    if(!st) return;
+    if(e.pointerId!=null && e.pointerId!==st.id) return;
+    var s=st; st=null;
+    svg.classList.remove('is-dragging');
+    try{ if(svg.hasPointerCapture && svg.hasPointerCapture(s.id)) svg.releasePointerCapture(s.id); }catch(err){}
+    if(s.moved && opts.onEnd) opts.onEnd(!cancelled, s);
+  }
+  svg.addEventListener('pointerup', function(e){ finish(e,false); });
+  svg.addEventListener('pointercancel', function(e){ finish(e,true); });
+  svg.addEventListener('lostpointercapture', function(e){ finish(e,true); });
 }
 function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
 function lcm(a,b){ return a/gcd(a,b)*b; }
@@ -880,7 +1028,7 @@ function t1Render(){
     html+=t1BarLabel('B',142,COL_B,T1.dB,T1.nB);
     html+=t1StripHTML('t1clipA',T1YA,COL_A,T1.dA,T1.nA);
     html+=t1StripHTML('t1clipB',T1YB,COL_B,T1.dB,T1.nB);
-    html+='<text x="180" y="226" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">막대를 눌러 색칠한 조각을 바꿔 보세요</text>';
+    html+='<text x="180" y="226" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">막대를 좌우로 밀면 쪼개기 · 칸을 누르면 색칠</text>';
     svg.setAttribute('aria-label','같은 길이의 1 전체 막대 아래에 A 막대는 '+T1.nA+'/'+T1.dA+', B 막대는 '+T1.nB+'/'+T1.dB+'만큼 색칠되어 있습니다.');
   } else {
     vb='0 0 360 298';
@@ -891,7 +1039,7 @@ function t1Render(){
     html+=t1PieTitleHTML('B',266,COL_B,T1.dB,T1.nB);
     html+=t1PieSliceHTML(94,180,72,COL_A,T1.dA,T1.nA);
     html+=t1PieSliceHTML(266,180,72,COL_B,T1.dB,T1.nB);
-    html+='<text x="180" y="281" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">원을 눌러 색칠한 조각을 바꿔 보세요</text>';
+    html+='<text x="180" y="281" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">원을 누르면 색칠 · 좌우로 밀면 쪼개기</text>';
     svg.setAttribute('aria-label','같은 크기의 원 두 개 중 A 원은 '+T1.nA+'/'+T1.dA+', B 원은 '+T1.nB+'/'+T1.dB+'만큼 색칠되어 있습니다.');
   }
   svg.setAttribute('viewBox', vb);
@@ -899,6 +1047,7 @@ function t1Render(){
 
   $('#t1-k').value=k;
   $('#t1-kout').textContent='×'+k;
+  $$('#t1-kchips .kchip').forEach(function(b){ b.setAttribute('aria-pressed', (+b.dataset.k)===k?'true':'false'); });
   $$('#t1-view .seg-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.view===T1.view?'true':'false'); });
 
   [['A',T1.dA,T1.nA,'#t1-nvalA','#t1-chipsA'],['B',T1.dB,T1.nB,'#t1-nvalB','#t1-chipsB']].forEach(function(r){
@@ -966,18 +1115,74 @@ $('#panel-t1').addEventListener('click', function(e){
     else T1.nB=clamp(T1.nB+dir,1,T1.dB);
     t1Render(); return;
   }
+  var kc=t.closest?t.closest('.kchip'):null;
+  if(kc){ t1SetKAnim(+kc.dataset.k, 420); return; }
   var vbtn=t.closest?t.closest('#t1-view .seg-btn'):null;
   if(vbtn){ T1.view=vbtn.dataset.view; t1Render(); return; }
   var sv=t.closest?t.closest('#t1-svg'):null;
-  if(sv){ t1Tap(e, sv); }
+  if(sv){
+    if(T1._dragEndAt && (performance.now()-T1._dragEndAt)<420) return;
+    t1Tap(e, sv);
+  }
 });
+function t1AnimFrom(fromK, dur){
+  T1anim.cancel();
+  T1.anim={from:fromK, p:0};
+  T1anim.run(0,1,dur||380,function(p){ if(T1.anim){ T1.anim.p=p; t1Render(); } }, function(){ T1.anim=null; t1Render(); });
+}
+function t1SetKAnim(v, dur){
+  v=clamp(Math.round(v),1,4);
+  if(v===T1.k) return;
+  var from=T1.k;
+  T1anim.cancel(); T1.anim=null;
+  T1.k=v;
+  t1AnimFrom(from, dur||420);
+}
 $('#t1-k').addEventListener('input', function(e){
   var v=clamp(Math.round(+e.target.value),1,4);
   if(v===T1.k) return;
-  T1anim.cancel();
-  T1.anim={from:T1.k, p:0};
-  T1.k=v;
-  T1anim.run(0,1,520,function(p){ if(T1.anim){ T1.anim.p=p; t1Render(); } }, function(){ T1.anim=null; t1Render(); });
+  if(e.target._ptrActive){
+    if(T1._dragFrom==null) T1._dragFrom=T1.k;
+    T1anim.cancel(); T1.anim=null; T1.k=v; t1Render();
+    return;
+  }
+  T1._dragFrom=null;
+  t1SetKAnim(v, 420);
+});
+$('#t1-k').addEventListener('change', function(e){
+  if(e.target._ptrActive) return;
+  var f=T1._dragFrom; T1._dragFrom=null;
+  if(f!=null && f!==T1.k) t1AnimFrom(f, 360);
+  else if(f!=null) t1Render();
+});
+/* ---- T1 보드 좌우 밀기: 쪼개기 배율 ×1↔×4 (막대 너비만큼 밀면 ×1→×4) ---- */
+var t1Badge=$('#t1-svg').parentNode.querySelector('.drag-badge');
+var t1DragFromK=null;
+bindBoardDrag($('#t1-svg'), {
+  canDrag:function(){ return true; },
+  onStart:function(){
+    T1anim.cancel(); T1.anim=null;
+    t1DragFromK=T1.k;
+    t1Badge.textContent='↔ ×'+T1.k; t1Badge.classList.add('on');
+  },
+  onMove:function(m){
+    var k=clamp(t1DragFromK+Math.round(m.dxv/(T1W/3)), 1, 4);
+    if(k!==T1.k){ T1.k=k; t1Render(); }
+    t1Badge.textContent='↔ ×'+T1.k;
+  },
+  onEnd:function(moved, cancelled){
+    t1Badge.classList.remove('on');
+    if(!moved) return;
+    T1._dragEndAt=performance.now();
+    if(!cancelled && t1DragFromK!=null && t1DragFromK!==T1.k) t1AnimFrom(t1DragFromK, 380);
+    t1DragFromK=null;
+  }
+});
+bindRngDrag($('#t1-k'), {
+  onCancel:function(){
+    var f=T1._dragFrom; T1._dragFrom=null;
+    if(f!=null && f!==T1.k) t1AnimFrom(f, 320); else t1Render();
+  }
 });
 
 /* ============================ ② 통분 · 다른 분모 계산 ============================ */
@@ -1056,7 +1261,7 @@ function t2Board3(P,c){
   s+=t2LabelBar('B', T2YB-9, rB, COL_B.ink, 20);
   s+=splitStrip('t2cB',X0,T2YB,T2H,W,P.db,P.b,c.fb,T2.p,COL_B);
   if(full) s+='<text x="180" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#0A6A62">조각 크기가 똑같아졌어요!</text>';
-  else s+='<text x="180" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">슬라이더를 오른쪽 끝까지 밀어 보세요!</text>';
+  else s+='<text x="180" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">막대를 좌우로 밀거나 슬라이더를 끝까지!</text>';
   return s;
 }
 function t2Board4(P,c){
@@ -1288,10 +1493,30 @@ $('#t2-presets').addEventListener('click', function(e){
 $('#t2-prev').addEventListener('click', function(){ t2StopAuto(); if(T2.step>1) t2EnterStep(T2.step-1,false); });
 $('#t2-next').addEventListener('click', function(){ t2StopAuto(); if(T2.step<5) t2EnterStep(T2.step+1,false); });
 $('#t2-auto').addEventListener('click', t2ToggleAuto);
-$('#t2-p').addEventListener('input', function(e){
+function t2ApplyP(v){
   t2StopAuto(); T2anim.cancel();
-  T2.p=clamp((+e.target.value)/100,0,1);
+  T2.p=clamp(v,0,1);
   t2Render();
+}
+$('#t2-p').addEventListener('input', function(e){ t2ApplyP((+e.target.value)/100); });
+$('#t2-p').addEventListener('change', function(e){ t2ApplyP((+e.target.value)/100); });
+bindRngDrag($('#t2-p'));
+/* ---- T2 보드 좌우 밀기: 통분 쪼개기(칼선) — 슬라이더가 열리는 3단계에서만 ---- */
+var t2Badge=$('#t2-svg').parentNode.querySelector('.drag-badge');
+function t2PFromX(xv){
+  var f=clamp((xv-T2X0)/T2W,0,1);
+  if(f<0.025) f=0; else if(f>0.975) f=1;
+  return Math.round(f*100)/100;
+}
+bindBoardDrag($('#t2-svg'), {
+  canDrag:function(){ return T2.step===3; },
+  onStart:function(){ t2StopAuto(); T2anim.cancel(); t2Badge.textContent='↔ '+Math.round(T2.p*100)+'%'; t2Badge.classList.add('on'); },
+  onMove:function(m){
+    var f=t2PFromX(m.xv);
+    if(f!==T2.p){ T2.p=f; t2Render(); }
+    t2Badge.textContent='↔ '+Math.round(T2.p*100)+'%';
+  },
+  onEnd:function(){ t2Badge.classList.remove('on'); }
 });
 
 /* ============================ ③ 퀴즈 ============================ */
@@ -1514,7 +1739,7 @@ function labRender(){
   if(!split){
     s+='<rect x="'+X0+'" y="'+LBYR1+'" width="'+W+'" height="'+LABHR+'" rx="10" fill="#FFFFFF" stroke="#9DB7D8" stroke-width="2.4" stroke-dasharray="7 6"/>';
     s+='<text x="180" y="'+(LBYR1+LABHR/2)+'" text-anchor="middle" dominant-baseline="central" class="df" font-size="26" fill="#9DB7D8">?</text>';
-    s+='<text x="180" y="232" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">슬라이더를 100%까지 밀어 보세요!</text>';
+    s+='<text x="180" y="232" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">막대를 좌우로 밀거나 슬라이더를 끝까지!</text>';
     H=242;
   } else if(neg){
     s+='<rect x="'+X0+'" y="'+LBYR1+'" width="'+W+'" height="92" rx="14" fill="#FFF3E8" stroke="#E8854A" stroke-width="2.4"/>';
@@ -1552,7 +1777,7 @@ function labRender(){
   if(!split){
     cap='통분 계산';
     eq='<span class="fa">'+F(a,da)+'</span><span class="op">'+sym+'</span><span class="fb">'+F(b,db)+'</span><span class="op">=</span><span class="res qm">?</span>';
-    note='공통 분모는 '+L+'! 슬라이더를 끝까지 밀면 조각 크기가 같아져요.';
+    note='공통 분모는 '+L+'! 슬라이더를 끝까지 밀거나 막대를 좌우로 밀면 조각 크기가 같아져요.';
   } else if(neg){
     cap='뺄 수 없어요';
     eq='<span class="fa">'+F(a,da)+'</span><span class="op">−</span><span class="fb">'+F(b,db)+'</span>';
@@ -1597,7 +1822,31 @@ $('#lab-da').addEventListener('input', function(e){ labNumChange('da', +e.target
 $('#lab-na').addEventListener('input', function(e){ labNumChange('na', +e.target.value); });
 $('#lab-db').addEventListener('input', function(e){ labNumChange('db', +e.target.value); });
 $('#lab-nb').addEventListener('input', function(e){ labNumChange('nb', +e.target.value); });
-$('#lab-p').addEventListener('input', function(e){ LABanim.cancel(); LAB.p=clamp((+e.target.value)/100,0,1); labRender(); });
+$('#lab-da').addEventListener('change', function(e){ labNumChange('da', +e.target.value); });
+$('#lab-na').addEventListener('change', function(e){ labNumChange('na', +e.target.value); });
+$('#lab-db').addEventListener('change', function(e){ labNumChange('db', +e.target.value); });
+$('#lab-nb').addEventListener('change', function(e){ labNumChange('nb', +e.target.value); });
+function labApplyP(v){ LABanim.cancel(); LAB.p=clamp(v,0,1); labRender(); }
+$('#lab-p').addEventListener('input', function(e){ labApplyP((+e.target.value)/100); });
+$('#lab-p').addEventListener('change', function(e){ labApplyP((+e.target.value)/100); });
+bindRngDrag($('#lab-da')); bindRngDrag($('#lab-na')); bindRngDrag($('#lab-db')); bindRngDrag($('#lab-nb')); bindRngDrag($('#lab-p'));
+/* ---- LAB 보드 좌우 밀기: 통분 쪼개기(칼선) ---- */
+var labBadge=$('#lab-svg').parentNode.querySelector('.drag-badge');
+function labPFromX(xv){
+  var f=clamp((xv-LABX0)/LABW,0,1);
+  if(f<0.025) f=0; else if(f>0.975) f=1;
+  return Math.round(f*100)/100;
+}
+bindBoardDrag($('#lab-svg'), {
+  canDrag:function(){ return true; },
+  onStart:function(){ LABanim.cancel(); labBadge.textContent='↔ '+Math.round(LAB.p*100)+'%'; labBadge.classList.add('on'); },
+  onMove:function(m){
+    var f=labPFromX(m.xv);
+    if(f!==LAB.p){ LAB.p=f; labRender(); }
+    labBadge.textContent='↔ '+Math.round(LAB.p*100)+'%';
+  },
+  onEnd:function(){ labBadge.classList.remove('on'); }
+});
 $('#lab-go').addEventListener('click', function(){
   var from=LAB.p;
   if(from>=0.999){ from=0; LAB.p=0; labRender(); }
