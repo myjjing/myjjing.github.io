@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>With 마이찡 · 도형 조각 합체 모션</title>
+<meta name="description" content="정사각형·직각삼각형 조각을 돌리고 뒤집고 겹쳐 붙이며 '같은 모양'을 눈으로 깨닫는 도형 조각 합체 모션 — 몇 가지 모양을 만들 수 있을까? 직접 붙여 보며 세는 무료 모션 교구 (With 마이찡)">
+<style>
+/* ==========================================================================
+   도형 조각 합체 모션 — 스타일 (공개판)
+   따뜻한 미색 종이톤(#f4f1e9) + 잉크 네이비(#1c2d45) + 웜 차콜 다크모드
+   상단 With 마이찡 스펙트럼 리본 · 큰 글씨(18~19px+) · 터치 48px+
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f4f1e9; --surface:#fcfbf7; --surface2:#efeade; --surface3:#e7e1d1;
+  --ink:#1c2d45; --ink2:#46576d; --ink3:#5c6b7e;
+  --line:#d3cab8; --line-strong:#b3a68d;
+  --ribbon:linear-gradient(90deg,#224b7d 0%,#2f6aa3 28%,#3a7ca5 52%,#2a8a7f 76%,#84a83a 100%);
+  --brand1:#1f3d66; --brand2:#2d5f96; --brand-ink:#ffffff;
+  --accent:#1b4a80; --accent-ink:#123a63; --accent-soft:#e2ebf4; --accent-line:#9db9d6;
+  --coral:#b6492d; --coral-ink:#7c2d17; --coral-soft:#f8e4dc; --coral-line:#e0a591;
+  --ok:#2a7449; --ok-bg:#e2f0e2; --ok-ink:#143b27; --ok-line:#7db592;
+  --bad:#a83f33; --bad-bg:#f8e2dc; --bad-ink:#6f2017; --bad-line:#dd9a90;
+  --gold:#8d6412; --gold-bg:#f6ecd2; --gold-ink:#543a06; --gold-line:#d4b56a;
+  --board-bg:#fbf9f2; --grid:#d9d1c0; --grid-strong:#c4b9a3;
+  --shadow:0 8px 22px rgba(72,56,28,.10), 0 2px 5px rgba(72,56,28,.06);
+  --p0:#3b7cb8; --p1:#c85a3c; --p2:#338f62; --p3:#b98a2a;
+  --p0d:#1d4d7c; --p1d:#8d361f; --p2d:#1b5a3a; --p3d:#6f4f10;
+  --shape-fill:#3b7cb8; --shape-stroke:#1d4d7c;
+  --sil-fill:#ddd6c6; --sil-stroke:#a79b85;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --disp:"Jua","Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#15181e; --surface:#1d222c; --surface2:#252c39; --surface3:#2d3644;
+  --ink:#f0ece2; --ink2:#c5c6be; --ink3:#a9adb4;
+  --line:#3b4353; --line-strong:#5a6580;
+  --brand1:#2c5687; --brand2:#3b6da5; --brand-ink:#ffffff;
+  --accent:#9cc2ea; --accent-ink:#c3dbf4; --accent-soft:#22344c; --accent-line:#3f6489;
+  --coral:#e58a6f; --coral-ink:#ffc9b8; --coral-soft:#43282a; --coral-line:#8b4c44;
+  --ok:#6fd09a; --ok-bg:#1b3a2b; --ok-ink:#cdefdb; --ok-line:#3a7a58;
+  --bad:#f0958a; --bad-bg:#432426; --bad-ink:#ffd6d1; --bad-line:#8d4a48;
+  --gold:#e2bd6c; --gold-bg:#3b3018; --gold-ink:#f4dfae; --gold-line:#7c6736;
+  --board-bg:#1b2029; --grid:#343d4c; --grid-strong:#4b586e;
+  --shadow:0 8px 22px rgba(0,0,0,.42);
+  --p0:#5f9bd6; --p1:#e07a5f; --p2:#58b07f; --p3:#d6ab54;
+  --p0d:#a9cdf0; --p1d:#f5b6a4; --p2d:#a5dcbf; --p3d:#eed49a;
+  --shape-fill:#5f9bd6; --shape-stroke:#a9cdf0;
+  --sil-fill:#2c3442; --sil-stroke:#5c6780;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font); font-weight:600; font-size:18.5px; line-height:1.62;
+  letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+}
+button{font-family:inherit; color:inherit; font-weight:800}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:3px solid var(--brand2); outline-offset:2px}
+[hidden]{display:none !important}
+svg{max-width:100%}
+.tabpanel[hidden]{display:none}
+
+.ribbon{height:8px; width:100%; background:var(--ribbon)}
+
+/* ---------- 상단 ---------- */
+.top{max-width:1140px; margin:0 auto; padding:12px 14px 8px; display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 220px}
+.mark{width:62px; height:62px; flex:none; border-radius:18px; background:#fff; display:grid; place-items:center; box-shadow:0 4px 14px rgba(40,30,10,.18), 0 0 0 2px rgba(31,61,102,.14); overflow:hidden}
+.mark img{width:52px; height:auto; display:block}
+.brand-tx{min-width:0}
+.badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:3px}
+.tag-priv{display:inline-block; background:var(--ok-bg); color:var(--ok-ink); border:1.5px solid var(--ok-line); font-weight:800; font-size:14.5px; padding:0 10px; border-radius:999px; line-height:1.55}
+.tag-brand{display:inline-flex; align-items:center; gap:6px; background:var(--surface); color:var(--ink2); border:1.5px solid var(--line); font-weight:800; font-size:14.5px; padding:0 10px; border-radius:999px; line-height:1.55}
+.tag-brand .dots i{width:7px; height:7px}
+.brand h1{font-family:var(--disp); font-weight:400; font-size:clamp(25px,6.4vw,34px); line-height:1.16; color:var(--ink); letter-spacing:-.005em}
+.brand h1 em{font-style:normal; color:var(--accent)}
+.brand-sub{font-size:clamp(14.5px,3.8vw,16px); font-weight:700; color:var(--ink2); margin-top:2px; line-height:1.4}
+.top-act{display:flex; gap:8px; flex:none}
+.icon-btn{width:50px; height:50px; border-radius:15px; border:1.5px solid var(--line); background:var(--surface); font-size:21px; cursor:pointer; display:grid; place-items:center; line-height:1; box-shadow:0 2px 6px rgba(60,45,20,.08)}
+.icon-btn:active{transform:scale(.96)}
+
+/* ---------- 탭 ---------- */
+.tabbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:2px solid var(--line); padding:8px 10px}
+.tabs{max-width:1140px; margin:0 auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; background:var(--surface3); padding:5px; border-radius:20px}
+.tab{min-height:56px; border:2px solid transparent; background:transparent; border-radius:15px; font-weight:800; font-size:clamp(15px,3.9vw,16.5px); color:var(--ink); cursor:pointer; padding:3px 2px; line-height:1.15; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; touch-action:manipulation; transition:background .2s, color .2s, box-shadow .2s}
+.tab-ic{font-size:19px; line-height:1}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--brand1) 0%,var(--brand2) 100%); color:var(--brand-ink); box-shadow:0 5px 12px rgba(31,61,102,.28)}
+.tab:active{transform:scale(.985)}
+@media (min-width:760px){ .tab{flex-direction:row; gap:7px; min-height:54px; font-size:18px} .tab-ic{font-size:20px} }
+
+/* ---------- 공통 ---------- */
+main{max-width:1140px; margin:0 auto; padding:14px 12px 10px}
+.stack{display:flex; flex-direction:column; gap:12px; min-width:0}
+.card{background:var(--surface); border:1.5px solid var(--line); border-radius:22px; padding:14px; box-shadow:var(--shadow); min-width:0}
+.sec-title{font-size:clamp(19px,4.8vw,22px); font-weight:900; display:flex; align-items:center; gap:8px; margin:0 0 8px; color:var(--ink); line-height:1.3}
+.sec-title .dot{width:10px; height:10px; border-radius:50%; background:var(--ribbon); flex:none}
+.small{font-size:16px; font-weight:600; color:var(--ink2); line-height:1.55}
+.mini-note{font-size:15px; font-weight:700; color:var(--ink2); line-height:1.5; margin-top:6px}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:54px; padding:8px 16px; border-radius:16px; font-weight:800; font-size:clamp(17px,4.3vw,19px); cursor:pointer; border:2px solid transparent; touch-action:manipulation; transition:transform .08s, background .15s, box-shadow .15s; line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,var(--brand1) 0%,var(--brand2) 100%); color:var(--brand-ink); box-shadow:0 6px 14px rgba(31,61,102,.26)}
+.btn.ghost{background:var(--surface); border-color:var(--line-strong); color:var(--ink)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.sm{min-height:48px; font-size:16.5px; padding:6px 14px; border-radius:13px}
+.btn.big{min-height:60px; font-size:20px; border-radius:18px}
+.btn:disabled{opacity:.45; cursor:default}
+
+/* ---------- Tab1 : 4단계 비법 ---------- */
+.t1-grid{display:grid; gap:12px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){ .t1-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:20px; align-items:start} }
+.stepbar{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.step-btn{min-height:62px; border-radius:16px; border:2px solid var(--line); background:var(--surface); color:var(--ink2); cursor:pointer; padding:5px 3px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-size:clamp(14px,3.55vw,15.5px); line-height:1.2; font-weight:800; touch-action:manipulation}
+.step-btn b{font-family:var(--disp); font-weight:400; font-size:22px; line-height:1; color:var(--accent)}
+.step-btn.is-on{background:linear-gradient(135deg,var(--brand1),var(--brand2)); border-color:transparent; color:#fff; box-shadow:0 5px 12px rgba(31,61,102,.26)}
+.step-btn.is-on b{color:#fff}
+.step-btn.is-done{border-color:var(--ok-line); color:var(--ok-ink); background:var(--ok-bg)}
+.stage-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
+.stage-tag{display:inline-block; background:var(--accent-soft); color:var(--accent-ink); border:1.5px solid var(--accent-line); border-radius:999px; font-size:14.5px; font-weight:800; padding:1px 10px; line-height:1.5}
+.stage-title{font-family:var(--disp); font-weight:400; font-size:clamp(22px,5.4vw,27px); color:var(--ink); line-height:1.2}
+.stage-box{position:relative; background:var(--board-bg); border:1.5px solid var(--line); border-radius:18px; overflow:hidden; min-height:230px; display:flex; align-items:center; justify-content:center}
+.stage-box svg{display:block; width:100%; height:auto}
+.stage-cap{margin-top:8px; font-size:clamp(16px,4vw,18px); font-weight:800; color:var(--ink2); text-align:center; line-height:1.45; min-height:1.45em}
+.stage-cap b{color:var(--accent-ink)}
+.row3{display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:8px}
+.row3.no-replay{grid-template-columns:1fr 1.4fr}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.explain-card h3{font-size:clamp(19px,4.6vw,22px); font-weight:900; margin-bottom:6px; line-height:1.3}
+.explain-card p{font-size:clamp(17px,4.05vw,18.5px); line-height:1.62; color:var(--ink); font-weight:600}
+.explain-card p + p{margin-top:8px}
+.kv{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.kv-item{display:flex; gap:10px; align-items:flex-start; background:var(--surface2); border-radius:14px; padding:9px 12px; font-size:16.5px; line-height:1.5; font-weight:700; color:var(--ink)}
+.kv-item .knum{flex:none; width:28px; height:28px; border-radius:50%; background:var(--brand1); color:#fff; display:grid; place-items:center; font-size:15px; font-weight:800; margin-top:1px}
+.hint-pill{display:inline-flex; align-items:center; gap:6px; background:var(--gold-bg); color:var(--gold-ink); border:1.5px solid var(--gold-line); border-radius:14px; padding:8px 12px; font-size:16px; font-weight:800; line-height:1.45; margin-top:10px}
+.link-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:50px; width:100%; border-radius:15px; border:2px dashed var(--accent-line); background:var(--accent-soft); color:var(--accent-ink); font-size:17px; font-weight:800; cursor:pointer; margin-top:10px}
+.link-btn:active{transform:scale(.99)}
+
+/* SVG 애니메이션 공통 */
+.grid-line{stroke:var(--grid); stroke-width:2}
+.grid-line.strong{stroke:var(--grid-strong); stroke-width:3}
+.piece-g polygon{stroke-width:3.5; stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.piece-g.c0 polygon{fill:var(--p0); stroke:var(--p0d)}
+.piece-g.c1 polygon{fill:var(--p1); stroke:var(--p1d)}
+.piece-g.c2 polygon{fill:var(--p2); stroke:var(--p2d)}
+.piece-g.c3 polygon{fill:var(--p3); stroke:var(--p3d)}
+.svg-label{font-family:var(--font); font-weight:800; font-size:22px; fill:var(--ink)}
+.svg-label-sm{font-family:var(--font); font-weight:800; font-size:21px; fill:var(--ink2)}
+.svg-pill{fill:var(--surface); stroke:var(--line-strong); stroke-width:2}
+.scan-edge{fill:none; stroke:var(--grid-strong); stroke-width:4; stroke-linecap:round; stroke-linejoin:round}
+.scan-edge.lit{stroke:var(--coral); stroke-width:7}
+.scan-dot{fill:var(--gold); stroke:var(--ink); stroke-width:2.5}
+.vtx{fill:var(--surface); stroke:var(--ink); stroke-width:3}
+.vtx.lit{fill:var(--gold); stroke:var(--gold-ink)}
+.len-label{font-family:var(--font); font-weight:800; font-size:24px; fill:var(--coral-ink); opacity:0; transition:opacity .2s}
+.len-label.lit{opacity:1}
+.plus-mark{font-family:var(--font); font-weight:900; font-size:34px; fill:var(--accent); opacity:0; transition:opacity .25s}
+.plus-mark.lit{opacity:1}
+.pin-g rect{fill:var(--gold-bg); stroke:var(--gold-line); stroke-width:2}
+.pin-g text{font-family:var(--font); font-weight:800; font-size:20px; fill:var(--gold-ink)}
+
+/* Step4 카드 합치기 무대 */
+.s4-wrap{display:flex; flex-direction:column; gap:10px; width:100%; padding:12px 10px 10px}
+.s4-top{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap}
+.s4-big{position:relative; width:150px; height:150px; flex:none}
+.s4-big svg{position:absolute; inset:0; width:100%; height:100%; transition:opacity .45s}
+.s4-big .lay-b{opacity:0}
+.s4-big.show-b .lay-b{opacity:1}
+.s4-big.show-b .lay-a{opacity:0}
+.s4-count{display:flex; flex-direction:column; gap:4px; align-items:center}
+.s4-num{font-family:var(--disp); font-size:56px; line-height:1; color:var(--accent-ink)}
+.s4-num small{font-family:var(--font); font-size:19px; font-weight:800; color:var(--ink2)}
+.s4-name{font-size:16.5px; font-weight:800; color:var(--ink2); text-align:center}
+.s4-cards{position:relative; height:132px; width:100%}
+.s4-card{position:absolute; top:0; height:120px; border-radius:16px; border:2px solid var(--line); background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 3px; transition:left .55s cubic-bezier(.3,.7,.2,1), width .55s cubic-bezier(.3,.7,.2,1), opacity .4s, transform .5s; overflow:hidden}
+.s4-card svg{width:70px; height:70px; flex:none}
+.s4-card .s4-cap{font-size:13.5px; font-weight:800; color:var(--ink2); line-height:1.15; text-align:center}
+.s4-card.merged{border-color:var(--gold-line); background:var(--gold-bg)}
+.s4-card.merged .s4-cap{color:var(--gold-ink)}
+.s4-card.is-ghost{opacity:.92; transform:scale(.92)}
+.s4-card.is-gone{opacity:0; transform:scale(.7); pointer-events:none}
+.s4-tag{display:inline-block; font-size:12.5px; font-weight:800; padding:0 6px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); line-height:1.5}
+
+/* ---------- Tab2 : 작업판 ---------- */
+/* 모바일(세로) 기본: 작업판(보드) FIRST → 조작부 바로 아래 → 진행 → 상태 → 세트/기준 스트립 */
+#panel-t2{display:flex; flex-direction:column; gap:10px}
+#panel-t2 > .t2-play{order:1}
+#panel-t2 > .t2-strip{order:2}
+.t2-play{display:flex; flex-direction:column; gap:10px}
+.t2-board-col,.t2-side{min-width:0; display:flex; flex-direction:column; gap:10px}
+.t2-strip{display:flex; flex-direction:column; gap:8px}
+.t2-strip .seg{margin-top:0}
+.t2-strip .mini-note{margin-top:0}
+.chip-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
+.chip{position:relative; min-height:62px; padding:6px 8px 6px 9px; border-radius:16px; border:2px solid var(--line); background:var(--surface2); color:var(--ink); font-weight:800; font-size:15px; cursor:pointer; display:flex; align-items:center; gap:6px; line-height:1.15; touch-action:manipulation; text-align:left}
+.chip-id{font-family:var(--disp); font-size:21px; line-height:1; color:var(--accent-ink); flex:none}
+.chip-tx{font-size:14px; font-weight:800; line-height:1.16; flex:1 1 auto; min-width:0}
+.chip .chip-n{position:absolute; top:2px; right:7px; font-size:12px; font-weight:800; color:var(--ink2); line-height:1.4}
+.chip.is-on{background:linear-gradient(135deg,var(--brand1),var(--brand2)); border-color:transparent; color:#fff}
+.chip.is-on .chip-id{color:#fff}
+.chip.is-on .chip-n{color:#dbe8f5}
+.chip:active{transform:scale(.97)}
+.seg{display:grid; gap:6px; background:var(--surface3); padding:5px; border-radius:18px; margin-top:10px}
+.seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-btn{min-height:58px; border:2px solid transparent; border-radius:14px; background:transparent; color:var(--ink); cursor:pointer; padding:5px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.2; font-weight:800; font-size:clamp(15.5px,4vw,17.5px); touch-action:manipulation}
+.seg-btn .seg-sub{font-size:13.5px; font-weight:800; color:var(--ink2); margin-top:2px}
+.seg-btn[aria-pressed="true"]{background:var(--surface); border-color:var(--brand1); box-shadow:0 3px 9px rgba(31,61,102,.16)}
+html[data-theme="dark"] .seg-btn[aria-pressed="true"]{border-color:var(--accent)}
+.seg-btn[aria-pressed="true"] .seg-sub{color:var(--accent-ink)}
+.seg-btn:active{transform:scale(.985)}
+.board-wrap{background-color:var(--board-bg); background-image:radial-gradient(var(--grid) 1px, transparent 1.2px); background-size:20px 20px; border:2px solid var(--line); border-radius:22px; padding:6px; box-shadow:var(--shadow); width:100%; max-width:574px; margin:0 auto}
+.board{display:block; width:100%; height:auto; max-width:560px; margin:0 auto; touch-action:none; user-select:none; -webkit-user-select:none}
+.board .cell-rect{fill:var(--board-bg)}
+.board .gl{stroke:var(--grid); stroke-width:2}
+.board .gl.b{stroke:var(--grid-strong); stroke-width:3.5}
+.board .frame{fill:none; stroke:var(--line-strong); stroke-width:4}
+.board .piece-poly{cursor:grab; stroke-width:4; stroke-linejoin:round; transition:stroke-width .12s}
+.board .piece-poly.p0{fill:var(--p0); stroke:var(--p0d)}
+.board .piece-poly.p1{fill:var(--p1); stroke:var(--p1d)}
+.board .piece-poly.p2{fill:var(--p2); stroke:var(--p2d)}
+.board .piece-poly.p3{fill:var(--p3); stroke:var(--p3d)}
+.board .piece-poly.is-sel{stroke:var(--ink); stroke-width:8; filter:drop-shadow(0 0 6px rgba(30,40,60,.35))}
+.board .piece-poly.is-bad{stroke:var(--bad); stroke-width:9; animation:shake .32s linear}
+.board .sel-halo{fill:var(--gold); opacity:.22}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+.live-status{display:flex; align-items:center; gap:9px; border-radius:18px; padding:10px 13px; font-size:clamp(16.5px,4.1vw,18px); font-weight:800; line-height:1.45; border:2px solid var(--line); background:var(--surface); color:var(--ink2); transition:background .2s, border-color .2s, color .2s}
+.live-status .ls-ic{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--surface3); font-size:16px}
+.live-status.new{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok-ink)}
+.live-status.new .ls-ic{background:var(--ok); color:#fff}
+.live-status.dup{background:var(--gold-bg); border-color:var(--gold-line); color:var(--gold-ink)}
+.live-status.dup .ls-ic{background:var(--gold); color:#fff}
+.live-status.warn{background:var(--coral-soft); border-color:var(--coral-line); color:var(--coral-ink)}
+.live-status.err{background:var(--bad-bg); border-color:var(--bad-line); color:var(--bad-ink)}
+.live-status.err .ls-ic,.live-status.warn .ls-ic{background:var(--bad); color:#fff}
+.live-status.ok{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok-ink)}
+.sel-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.sel-label{font-size:16.5px; font-weight:800; color:var(--ink2)}
+.sel-chip{display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:2px 12px; font-size:16.5px; font-weight:800; background:var(--accent-soft); color:var(--accent-ink); border:1.5px solid var(--accent-line)}
+.sel-chip i{display:inline-block; width:14px; height:14px; border-radius:4px}
+.pad-row{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center}
+.dpad{display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(3,48px); gap:4px}
+.pad-btn{min-height:48px; height:48px; width:48px; padding:0; font-size:19px; border-radius:13px}
+.dpad [data-move="up"]{grid-column:2; grid-row:1}
+.dpad [data-move="left"]{grid-column:1; grid-row:2}
+.dpad [data-move="down"]{grid-column:2; grid-row:3}
+.dpad [data-move="right"]{grid-column:3; grid-row:2}
+.rot-col{display:flex; flex-direction:column; gap:8px}
+.act-btn{width:100%; justify-content:center}
+.btn-row{display:grid; grid-template-columns:1.25fr 1fr; gap:8px; margin-top:10px}
+.prog-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:18px; font-weight:800}
+.prog-head b{font-family:var(--disp); font-weight:400; font-size:26px; color:var(--accent-ink); line-height:1}
+.bar{height:14px; border-radius:999px; background:var(--surface3); overflow:hidden; margin-top:6px}
+.bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--brand1),var(--aqua-grad,#2a8a7f)); transition:width .4s ease}
+.dots{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+.dots .dot{width:14px; height:14px; border-radius:50%; background:var(--surface3); border:1.5px solid var(--line-strong)}
+.dots .dot.on{background:var(--ok); border-color:var(--ok-line)}
+.prog-sub{font-size:15.5px; font-weight:700; color:var(--ink2); margin-top:6px; line-height:1.5}
+
+/* ---------- Tab2 : 태블릿 가로(760px+) 한눈 레이아웃 ----------
+   상단 한 줄 스트립(세트 + 기준 + 1줄 힌트) → 왼쪽 보드 / 오른쪽 조작부+진행+상태 */
+@media (min-width:760px){
+  #panel-t2{gap:8px}
+  #panel-t2 > .t2-play{order:0}
+  #panel-t2 > .t2-strip{order:0}
+  .t2-play{display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:12px; align-items:start}
+  .t2-board-col{display:block}
+  .t2-side{gap:6px}
+  .t2-strip{display:grid; grid-template-columns:minmax(0,1fr) 300px; grid-template-areas:"chips basis" "note note"; align-items:center; gap:4px 10px; padding:6px 10px; border-radius:18px}
+  .t2-chips{grid-area:chips; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px}
+  .t2-strip .chip{min-height:44px; padding:3px 10px 3px 7px; border-radius:12px; gap:4px}
+  .t2-strip .chip-id{font-size:18px}
+  .t2-strip .chip-tx{font-size:12.5px; line-height:1.12}
+  .t2-strip .chip .chip-n{top:0; right:5px; font-size:10.5px; line-height:1.35}
+  .t2-basis{grid-area:basis; margin-top:0; padding:2px; border-radius:14px; gap:4px}
+  .t2-basis .seg-btn{min-height:44px; padding:2px 4px; font-size:15px; line-height:1.15; border-radius:11px}
+  .t2-basis .seg-btn .seg-sub{font-size:11.5px; margin-top:0; line-height:1.2}
+  .t2-note{grid-area:note; margin-top:0; font-size:14px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .board-wrap{width:min(100%, var(--board-fit, 574px)); max-width:574px; margin:0 auto; padding:5px; border-radius:20px}
+  .board{max-width:560px}
+  /* 조작부 컴팩트 */
+  .t2-controls.card{padding:7px 10px; border-radius:18px}
+  .t2-controls .sel-row{margin-bottom:3px; gap:6px}
+  .t2-controls .sel-label{font-size:15px; line-height:1.3}
+  .t2-controls .sel-chip{font-size:15px; line-height:1.3; padding:1px 10px}
+  .t2-controls .pad-row{gap:8px}
+  .t2-controls .dpad{grid-template-columns:repeat(3,44px); grid-template-rows:repeat(3,44px); gap:2px}
+  .t2-controls .pad-btn{min-height:44px; height:44px; width:44px; font-size:17px; border-radius:11px}
+  .t2-controls .rot-col{gap:6px}
+  .t2-controls .act-btn{min-height:44px; font-size:16.5px; padding:4px 10px; border-radius:13px; white-space:nowrap}
+  .t2-controls .btn-row{margin-top:4px; gap:6px; grid-template-columns:1.15fr 1fr}
+  .t2-controls .btn-row .btn{min-height:46px; font-size:16.5px; padding:4px 8px; border-radius:14px; white-space:nowrap}
+  .t2-controls .btn-row .btn.big{min-height:46px; font-size:17.5px}
+  /* 진행 카드 컴팩트 */
+  .t2-prog.card{padding:7px 10px; border-radius:18px}
+  .t2-prog .prog-head{font-size:15px; line-height:1.3}
+  .t2-prog .prog-head b{font-size:22px}
+  .t2-prog .bar{height:9px; margin-top:4px}
+  .t2-prog .dots{margin-top:5px; gap:4px}
+  .t2-prog .dots .dot{width:11px; height:11px}
+  .t2-prog .prog-sub{font-size:13.5px; line-height:1.35; margin-top:4px}
+  .live-status{padding:6px 10px; font-size:15.5px; line-height:1.4; border-radius:14px; gap:8px}
+  .live-status .ls-ic{width:26px; height:26px; font-size:14px}
+}
+@media (min-width:760px) and (max-width:999px){
+  .t2-strip{grid-template-columns:minmax(0,1fr); grid-template-areas:"chips" "basis" "note"}
+  .t2-note{white-space:normal}
+}
+/* ---------- 태블릿 가로 저높이(≤820px) : 헤더·탭바 높이도 낮춰 한 화면에 더 크게 ---------- */
+@media (min-width:760px) and (max-height:820px){
+  .top{padding:4px 14px 3px; gap:4px 10px}
+  .mark{width:40px; height:40px; border-radius:12px}
+  .mark img{width:33px}
+  .brand{gap:10px}
+  .brand-tx{display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0}
+  .badges{margin-bottom:0}
+  .brand h1{font-size:23px; line-height:1.12}
+  .brand-sub{display:none}
+  .icon-btn{width:44px; height:44px; border-radius:13px; font-size:19px}
+  .tabbar{padding:3px 10px}
+  .tabs{padding:3px}
+  .tab{min-height:44px; font-size:17px}
+  .tab-ic{font-size:18px}
+  main{padding-top:8px}
+  .foot{padding:8px 14px 12px}
+}
+/* ---------- 아주 낮은 가로 화면(≤660px) : 오른쪽 기둥까지 한 화면에 ---------- */
+@media (min-width:760px) and (max-height:660px){
+  .t2-side{gap:5px}
+  .t2-controls.card{padding:6px 9px}
+  .t2-controls .sel-row{margin-bottom:2px}
+  .t2-controls .btn-row{margin-top:3px}
+  .t2-controls .btn-row .btn,.t2-controls .btn-row .btn.big{min-height:44px}
+  .t2-prog.card{padding:6px 9px}
+  .t2-prog .bar{height:8px; margin-top:3px}
+  .t2-prog .dots{margin-top:4px}
+  .t2-prog .dots .dot{width:10px; height:10px}
+  .t2-prog .prog-sub{font-size:12.5px; line-height:1.3; margin-top:3px}
+  .live-status{padding:4px 8px; font-size:14.5px; line-height:1.35; gap:6px}
+  .live-status .ls-ic{width:24px; height:24px; font-size:13px}
+}
+
+/* ---------- Tab3 : 도감 + 함정 ---------- */
+.g-top{display:flex; flex-direction:column; gap:10px}
+.g-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:9px}
+.g-card{position:relative; background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:8px 6px 7px; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:148px; justify-content:center}
+.g-card.found{border-color:var(--ok-line); box-shadow:0 3px 10px rgba(40,100,60,.10)}
+.g-card.miss{border-style:dashed; background:var(--surface2)}
+.g-num{position:absolute; top:6px; left:8px; font-family:var(--disp); font-size:19px; line-height:1; color:var(--ink2)}
+.g-card.found .g-num{color:var(--ok-ink)}
+.g-check{position:absolute; top:5px; right:6px; font-size:16px; line-height:1.2}
+.g-shape{width:88px; height:88px; display:flex; align-items:center; justify-content:center; flex:none}
+.g-shape svg{width:100%; height:100%; max-width:100%; max-height:100%; display:block}
+.g-name{font-size:14.5px; font-weight:800; color:var(--ink2); text-align:center; line-height:1.25}
+.g-card.found .g-name{color:var(--ok-ink)}
+.g-q{font-family:var(--disp); font-size:44px; line-height:1; color:var(--line-strong)}
+.g-badge{display:inline-block; font-size:12.5px; font-weight:800; padding:0 7px; border-radius:999px; background:var(--gold-bg); color:var(--gold-ink); border:1px solid var(--gold-line); line-height:1.5}
+.g-badge.ok{background:var(--ok-bg); color:var(--ok-ink); border-color:var(--ok-line)}
+.g-toggle{display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 14px; border-radius:999px; border:2px solid var(--line); background:var(--surface); font-size:16px; font-weight:800; cursor:pointer; color:var(--ink)}
+.g-toggle .sw{width:36px; height:22px; border-radius:999px; background:var(--surface3); position:relative; flex:none; transition:background .2s}
+.g-toggle .sw::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:left .2s}
+.g-toggle[aria-pressed="true"]{border-color:var(--brand1); background:var(--accent-soft); color:var(--accent-ink)}
+.g-toggle[aria-pressed="true"] .sw{background:var(--brand2)}
+.g-toggle[aria-pressed="true"] .sw::after{left:16px}
+.trap-list{display:flex; flex-direction:column; gap:10px}
+.trap-card{display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 12px; align-items:start; background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:12px 13px}
+.trap-num{width:42px; height:42px; border-radius:13px; background:var(--coral-soft); color:var(--coral-ink); border:2px solid var(--coral-line); display:grid; place-items:center; font-family:var(--disp); font-size:23px; line-height:1; flex:none}
+.trap-title{font-size:clamp(18px,4.4vw,20.5px); font-weight:900; line-height:1.3; margin-bottom:3px}
+.trap-body{font-size:16.5px; line-height:1.58; color:var(--ink); font-weight:600}
+.trap-body b{color:var(--coral-ink)}
+.trap-demo{grid-column:1 / -1; display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--surface2); border-radius:16px; padding:8px 10px}
+.trap-demo svg{width:104px; height:104px; flex:none; border-radius:12px; background:var(--surface); border:1.5px solid var(--line)}
+.trap-demo .trap-txt{flex:1 1 160px; font-size:15.5px; font-weight:800; color:var(--ink2); line-height:1.4}
+.trap-demo .btn{flex:0 0 auto}
+
+/* ---------- Tab4 : 퀴즈 ---------- */
+.q-wrap{max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:12px}
+.qstat{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:16.5px; font-weight:800; color:var(--ink2)}
+.qstat b{color:var(--ink); font-family:var(--disp); font-weight:400; font-size:23px}
+.qcard{background:var(--surface); border:1.5px solid var(--line); border-radius:24px; padding:14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px}
+.qhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.qidx{display:inline-grid; place-items:center; min-width:36px; height:36px; border-radius:11px; background:var(--accent-soft); color:var(--accent-ink); border:1.5px solid var(--accent-line); font-family:var(--disp); font-size:20px; line-height:1; padding:0 6px}
+.qq{font-size:clamp(19px,4.8vw,22.5px); font-weight:900; line-height:1.35}
+.qsub{font-size:16px; font-weight:700; color:var(--ink2); line-height:1.45}
+.qshapes{display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:var(--board-bg); border:1.5px solid var(--line); border-radius:18px; padding:10px}
+.qshape{position:relative; display:flex; flex-direction:column; align-items:center; gap:2px}
+.qshape .qs-svg{width:132px; height:132px; background:var(--surface); border:2px solid var(--line); border-radius:16px; display:flex; align-items:center; justify-content:center; padding:6px; flex:none}
+.qshape .qs-svg svg{width:100%; height:100%; max-width:100%; max-height:100%; display:block}
+.qshape .qs-lab{font-size:15px; font-weight:800; color:var(--ink2)}
+.qshape .qs-lab b{color:var(--accent-ink)}
+.q-vs{font-family:var(--disp); font-size:24px; color:var(--ink2)}
+.qopts{display:grid; gap:8px; grid-template-columns:1fr 1fr}
+.qopts.opts-shape{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts-shape .qopt{padding:6px 8px; gap:8px; justify-content:flex-start}
+.opts-shape .qo-svg{width:80px; height:80px}
+.qshapes.small{gap:7px; padding:8px}
+.qshapes.small .qs-svg{width:80px; height:80px; padding:4px; border-radius:13px}
+@media (max-width:420px){
+  .opts-shape .qo-svg{width:62px; height:62px}
+  .opts-shape .qo-key{width:32px; height:32px; font-size:18px}
+  .opts-shape .qopt{padding:5px; gap:5px}
+  .qshapes.small .qs-svg{width:66px; height:66px}
+}
+.qopt{display:flex; align-items:center; gap:10px; min-height:64px; padding:8px 12px; border-radius:18px; border:2px solid var(--line-strong); background:var(--surface); cursor:pointer; text-align:left; font-size:18px; font-weight:800; touch-action:manipulation}
+.qopt:active{transform:scale(.99)}
+.qopt .qo-key{flex:none; width:38px; height:38px; border-radius:12px; background:var(--surface2); border:1.5px solid var(--line); display:grid; place-items:center; font-family:var(--disp); font-size:21px; color:var(--ink); line-height:1}
+.qopt .qo-svg{flex:none; width:84px; height:84px; display:flex; align-items:center; justify-content:center}
+.qopt .qo-svg svg{width:100%; height:100%; max-width:100%; max-height:100%; display:block}
+.qopt .qo-txt{flex:1; font-size:17px; line-height:1.25}
+.qopt.is-correct{border-color:var(--ok); background:var(--ok-bg); color:var(--ok-ink)}
+.qopt.is-wrong{border-color:var(--bad); background:var(--bad-bg); color:var(--bad-ink)}
+.qopt:disabled{cursor:default; opacity:.9}
+.qfb{border-radius:18px; padding:11px 13px; font-size:17.5px; font-weight:800; line-height:1.5; border:2px solid var(--line); background:var(--surface2); color:var(--ink); display:none}
+.qfb.show{display:block}
+.qfb.ok{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok-ink)}
+.qfb.bad{background:var(--bad-bg); border-color:var(--bad-line); color:var(--bad-ink)}
+.qfb .qfb-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px}
+.q-actions{display:flex; gap:8px; flex-wrap:wrap}
+.q-actions .btn{flex:1 1 150px}
+.q-done{text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 4px}
+.q-done .big-num{font-family:var(--disp); font-size:64px; line-height:1; color:var(--accent-ink)}
+.q-done p{font-size:18px; font-weight:800; color:var(--ink2)}
+.speed-bar{height:16px; border-radius:999px; background:var(--surface3); overflow:hidden}
+.speed-bar i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--brand1),var(--aqua-grad,#2a8a7f)); transition:width .1s linear}
+.speed-hud{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:18px; font-weight:800; color:var(--ink2)}
+.speed-hud b{font-family:var(--disp); font-weight:400; font-size:30px; color:var(--accent-ink)}
+
+/* ---------- 모션 모달 ---------- */
+.modal{position:fixed; inset:0; z-index:80; background:rgba(16,22,34,.56); display:flex; align-items:center; justify-content:center; padding:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.modal-card{width:min(600px,100%); max-height:94vh; overflow:auto; background:var(--surface); border:2px solid var(--line-strong); border-radius:26px; padding:14px; box-shadow:0 18px 50px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:8px}
+.mm-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.mm-badge{display:inline-block; background:var(--gold-bg); color:var(--gold-ink); border:1.5px solid var(--gold-line); border-radius:999px; font-size:14.5px; font-weight:800; padding:1px 10px; line-height:1.55}
+.mm-badge.ok{background:var(--ok-bg); color:var(--ok-ink); border-color:var(--ok-line)}
+.mm-badge.bad{background:var(--bad-bg); color:var(--bad-ink); border-color:var(--bad-line)}
+.mm-head h3{font-family:var(--disp); font-weight:400; font-size:clamp(22px,5.4vw,27px); line-height:1.2}
+.mm-stage{background:var(--board-bg); border:1.5px solid var(--line); border-radius:18px; overflow:hidden}
+.mm-svg{display:block; width:100%; height:auto}
+.mm-legend{display:flex; gap:12px; flex-wrap:wrap; font-size:15px; font-weight:800; color:var(--ink2); padding:2px 4px 0}
+.mm-legend .lg{display:inline-flex; align-items:center; gap:6px}
+.mm-legend i{display:inline-block; width:16px; height:16px; border-radius:5px}
+.mm-legend .lg-a i{background:var(--p0); border:2px solid var(--p0d)}
+.mm-legend .lg-b i{background:var(--p1); border:2px solid var(--p1d)}
+.mm-steps{display:flex; gap:6px; flex-wrap:wrap}
+.mm-step{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface2); font-size:15px; font-weight:800; color:var(--ink2); line-height:1.4}
+.mm-step.is-on{background:var(--brand1); border-color:transparent; color:#fff}
+.mm-step.is-done{border-color:var(--ok-line); background:var(--ok-bg); color:var(--ok-ink)}
+.mm-msg{font-size:clamp(16.5px,4.1vw,18px); font-weight:800; line-height:1.5; color:var(--ink)}
+.mm-actions{display:flex; gap:8px}
+.mm-actions .btn{flex:1}
+
+/* svg 렌더링 공통 (도감·퀴즈·모달) */
+.shape-svg{display:block; overflow:visible}
+.shape-svg polygon{stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.svg-atoms .ap0{fill:var(--p0); stroke:var(--p0d)}
+.svg-atoms .ap1{fill:var(--p1); stroke:var(--p1d)}
+.svg-atoms .ap2{fill:var(--p2); stroke:var(--p2d)}
+.svg-atoms .ap3{fill:var(--p3); stroke:var(--p3d)}
+.svg-atoms polygon{stroke-width:3px; stroke-opacity:.9}
+.svg-sil polygon{fill:var(--shape-fill); stroke:var(--shape-stroke); stroke-width:3px}
+.svg-ghost polygon{fill:var(--sil-fill); stroke:var(--sil-stroke); stroke-width:2.5px; stroke-dasharray:5 4}
+.svg-quiz-a polygon{fill:var(--p0); stroke:var(--p0d); stroke-width:3.5px}
+.svg-quiz-b polygon{fill:var(--p1); stroke:var(--p1d); stroke-width:3.5px}
+.svg-opt polygon{fill:var(--p0); stroke:var(--p0d); stroke-width:3px}
+.svg-wrong polygon{fill:var(--coral); stroke:var(--coral-ink); stroke-width:3px}
+.mm-svg .mm-t{fill:var(--p0); fill-opacity:.5; stroke:var(--p0d); stroke-width:3px; vector-effect:non-scaling-stroke; stroke-linejoin:round}
+.mm-svg .mm-s{fill:var(--p1); fill-opacity:.62; stroke:var(--p1d); stroke-width:3px; vector-effect:non-scaling-stroke; stroke-linejoin:round}
+.mm-svg .mm-outline{fill:none; stroke:var(--ink); stroke-width:3px; stroke-dasharray:7 5; vector-effect:non-scaling-stroke; opacity:.55}
+.mm-svg .tick{font-family:var(--font); font-weight:900; font-size:34px; fill:var(--bad)}
+.mm-svg .tick-ok{font-family:var(--font); font-weight:900; font-size:30px; fill:var(--ok)}
+.mm-svg .slot-label{font-family:var(--font); font-weight:800; font-size:16px; fill:var(--ink2)}
+
+.foot{max-width:1140px; margin:0 auto; padding:18px 14px calc(26px + env(safe-area-inset-bottom)); text-align:center; font-size:14.5px; font-weight:700; color:var(--ink3)}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+@media (max-width:420px){
+  .qopts{grid-template-columns:1fr}
+  .qshape .qs-svg{width:112px; height:112px}
+  .g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step-btn b{font-size:20px}
+}
+@media (min-width:760px) and (max-width:939px){
+  .g-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+
+/* ==========================================================================
+   공개판 — With 마이찡 스펙트럼 리본 시그니처 (순백 바탕 · 고대비)
+   원본의 따뜻한 미색 종이톤을 순백·스펙트럼 5색으로 바꿔 사이트 전체와 통일
+   ========================================================================== */
+:root{
+  --bg:#FFFFFF; --surface:#F8FBFF; --surface2:#EAF2FB; --surface3:#E7EFF8;
+  --ink:#081E4A; --ink2:#2B4263; --ink3:#3A5478;
+  --line:#C9DAEC; --line-strong:#9DB7D8;
+  --ribbon:linear-gradient(90deg,#0B2C6B 0%,#0069B4 25%,#008AC7 50%,#11998E 75%,#4C9A2A 100%);
+  --brand1:#0B2C6B; --brand2:#0D7FC0; --brand-ink:#ffffff;
+  --accent:#0069B4; --accent-ink:#004F8A; --accent-soft:#E2F0FB; --accent-line:#9CC5E8;
+  --coral:#C2410C; --coral-ink:#8F2F08; --coral-soft:#FFF3E8; --coral-line:#E8A074;
+  --ok:#11998E; --ok-bg:#E0F5F3; --ok-ink:#06524B; --ok-line:#6FCFC2;
+  --bad:#C2410C; --bad-bg:#FDE8DD; --bad-ink:#7A2A08; --bad-line:#E0A58A;
+  --gold:#8A5A00; --gold-bg:#FFF6DC; --gold-ink:#57400A; --gold-line:#E7C264;
+  --board-bg:#F3F7FC; --grid:#D5E3F2; --grid-strong:#A9C0DC;
+  --shadow:0 10px 26px rgba(11,44,107,.09), 0 2px 6px rgba(11,44,107,.05);
+  --p0:#0069B4; --p1:#C2410C; --p2:#11998E; --p3:#B8860B;
+  --p0d:#004F8A; --p1d:#8F2F08; --p2d:#0A6A62; --p3d:#6B4E00;
+  --shape-fill:#008AC7; --shape-stroke:#0B2C6B;
+  --sil-fill:#DCE7F2; --sil-stroke:#9DB7D8;
+  --aqua-grad:#11998E;
+}
+html[data-theme="light"] .mark{box-shadow:0 4px 14px rgba(11,44,107,.16), 0 0 0 2px rgba(11,44,107,.12)}
+.tag-priv{background:#E0F5F3; color:#06524B; border-color:#6FCFC2}
+.tag-brand{background:#F8FBFF; color:#0B2C6B; border-color:#C9DAEC}
+
+/* ---------- other motions (허브로) ---------- */
+.motelink{max-width:1080px; margin:26px auto 0; padding:0 16px}
+.motelink-a{display:flex; align-items:center; gap:11px; min-height:64px; padding:11px 14px 11px 16px; background:linear-gradient(180deg,#F7FAFE 0%,#EEF5FC 100%); border:2px solid #C9DAEC; border-radius:20px; text-decoration:none; color:#0B2C6B; touch-action:manipulation; transition:transform .12s, background .15s}
+.motelink-a:active{transform:translateY(1px); background:#F3F7FC}
+.motelink-txt{flex:1 1 auto; min-width:0; font-weight:800; font-size:clamp(16px,4.1vw,18px); line-height:1.4; color:#081E4A; letter-spacing:-0.01em}
+.motelink-txt b{color:#0069B4; font-weight:900}
+.motelink-arrow{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#E2F0FB; color:#004F8A; font-weight:900; font-size:17px; line-height:1}
+.fdots{display:inline-flex; gap:4px}
+.fdots i{display:block; width:9px; height:9px; border-radius:50%}
+.fd1{background:#0B2C6B}.fd2{background:#0069B4}.fd3{background:#008AC7}.fd4{background:#11998E}.fd5{background:#4C9A2A}
+
+/* ---------- more free materials (최신 무료 학습자료) ---------- */
+.more{max-width:1080px; margin:26px auto 0; padding:0 16px}
+.more-title{margin:0; font-weight:900; font-size:clamp(20.5px,5.3vw,27px); line-height:1.32; color:#081E4A; letter-spacing:-0.02em}
+.more-sub{margin:6px 0 0; font-weight:700; font-size:clamp(15.5px,3.9vw,17px); color:#2B4263; line-height:1.5}
+.more-sub b{color:#0069B4; font-weight:900}
+.more-list{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px}
+.more-list li{--m-accent:#0B2C6B; --m-num:#0B2C6B; --m-soft:#E6EEF9; --m-edge:#A9C0E0}
+.more-list li:nth-child(2){--m-accent:#0069B4; --m-num:#0B4C85; --m-soft:#E2F0FB; --m-edge:#9CC5E8}
+.more-list li:nth-child(3){--m-accent:#008AC7; --m-num:#075E85; --m-soft:#E0F3FC; --m-edge:#8FD3EE}
+.more-list li:nth-child(4){--m-accent:#11998E; --m-num:#0A6B62; --m-soft:#E0F5F3; --m-edge:#7FD6CD}
+.more-list li:nth-child(5){--m-accent:#4C9A2A; --m-num:#2F6518; --m-soft:#E9F5E3; --m-edge:#A9D48C}
+.more-list li:nth-child(6){--m-accent:#0B2C6B; --m-num:#0B2C6B; --m-soft:#E6EEF9; --m-edge:#A9C0E0}
+.more-list li:nth-child(7){--m-accent:#0069B4; --m-num:#0B4C85; --m-soft:#E2F0FB; --m-edge:#9CC5E8}
+.more-list li:nth-child(8){--m-accent:#008AC7; --m-num:#075E85; --m-soft:#E0F3FC; --m-edge:#8FD3EE}
+.more-list li:nth-child(9){--m-accent:#11998E; --m-num:#0A6B62; --m-soft:#E0F5F3; --m-edge:#7FD6CD}
+.more-list li:nth-child(10){--m-accent:#4C9A2A; --m-num:#2F6518; --m-soft:#E9F5E3; --m-edge:#A9D48C}
+.more-list li:nth-child(11){--m-accent:#0B2C6B; --m-num:#0B2C6B; --m-soft:#E6EEF9; --m-edge:#A9C0E0}
+.more-card{position:relative; display:flex; align-items:center; gap:11px; min-height:74px; padding:11px 12px 11px 18px; background:#fff; border:2px solid #C9DAEC; border-radius:20px; text-decoration:none; color:#0B2C6B; overflow:hidden; touch-action:manipulation; transition:transform .12s, background .15s}
+.more-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--m-accent)}
+.more-card:active{transform:translateY(1px); background:#F3F7FC}
+.more-no{flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-weight:900; font-size:18px; line-height:1; letter-spacing:0; background:var(--m-soft); color:var(--m-num); border:1.5px solid var(--m-edge)}
+.more-body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.more-name{font-weight:900; font-size:clamp(18px,4.7vw,21px); line-height:1.34; color:#081E4A; letter-spacing:-0.02em}
+.more-free{font-weight:800; font-size:.82em; color:#0A6E64; white-space:nowrap}
+.more-desc{font-weight:700; font-size:clamp(15px,3.9vw,16.5px); line-height:1.4; color:#3A5478}
+.more-arrow{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--m-soft); color:var(--m-num); font-weight:900; font-size:17px; line-height:1}
+@media (min-width:820px){
+  .more-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
+  .more-list li:last-child:nth-child(odd){grid-column:1 / -1}
+}
+
+/* ---------- footer ---------- */
+.footer{max-width:1080px; margin:18px auto 0; padding:18px 16px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; color:#0B2C6B; border-top:2px solid #E1EBF6}
+.footer-brand{display:inline-flex; align-items:center; gap:9px; font-weight:900; font-size:19px; letter-spacing:-0.01em; color:#0B2C6B}
+.footer-brand .fdots i{width:11px; height:11px}
+.blog-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:58px; padding:0 24px; border-radius:20px; background:linear-gradient(135deg,#0B2C6B 0%,#0069B4 100%); color:#fff !important; font-weight:900; font-size:clamp(17px,4.3vw,19.5px); text-decoration:none; box-shadow:0 6px 14px rgba(11,44,107,.26); touch-action:manipulation; line-height:1.25}
+.blog-btn:active{transform:translateY(1px)}
+.footer-link{font-weight:800; font-size:15.5px; color:#0069B4; text-decoration:none; border-bottom:1.5px solid #9CC5E8; line-height:1.5}
+.footer-copy{font-weight:700; font-size:13.5px; color:#2B4263}
+
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<header class="top">
+  <div class="brand">
+    <div class="mark"><img src="data:image/webp;base64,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" alt="With 마이찡 로고"></div>
+    <div class="brand-tx">
+      <div class="badges">
+        <span class="tag-priv">무료 모션 교구</span>
+        <span class="tag-brand"><span class="fdots"><i class="fd1"></i><i class="fd2"></i><i class="fd3"></i><i class="fd4"></i><i class="fd5"></i></span>With 마이찡</span>
+      </div>
+      <h1>도형 조각 합체 <em>모션</em></h1>
+      <p class="brand-sub">돌리고 · 뒤집고 · 겹쳐 보며 “같은 모양”을 눈으로 깨닫는 도형 개수 비법</p>
+    </div>
+  </div>
+  <div class="top-act">
+    <button id="themeBtn" class="icon-btn" aria-label="밝기 바꾸기" title="밝기 바꾸기">🌙</button>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="학습 코너">
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabbtn-t1" role="tab" aria-selected="true" aria-controls="panel-t1" data-tab="t1"><span class="tab-ic">⚡</span><span>4단계 비법</span></button>
+    <button class="tab" id="tabbtn-t2" role="tab" aria-selected="false" aria-controls="panel-t2" data-tab="t2"><span class="tab-ic">🧩</span><span>직접 붙이기</span></button>
+    <button class="tab" id="tabbtn-t3" role="tab" aria-selected="false" aria-controls="panel-t3" data-tab="t3"><span class="tab-ic">📖</span><span>정답 도감</span></button>
+    <button class="tab" id="tabbtn-t4" role="tab" aria-selected="false" aria-controls="panel-t4" data-tab="t4"><span class="tab-ic">🎯</span><span>퀴즈</span></button>
+  </div>
+</nav>
+
+<main>
+  <!-- ================= TAB 1 : 4단계 비법 모션 ================= -->
+  <section id="panel-t1" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-t1">
+    <div class="t1-grid">
+      <div class="stack">
+        <div class="stepbar" id="stepbar" role="tablist" aria-label="비법 4단계">
+          <button class="step-btn is-on" data-step="1" role="tab" aria-selected="true"><b>1</b><span>기준 조각 고정</span></button>
+          <button class="step-btn" data-step="2" role="tab" aria-selected="false"><b>2</b><span>변·꼭짓점 스캔</span></button>
+          <button class="step-btn" data-step="3" role="tab" aria-selected="false"><b>3</b><span>회전·뒤집기 중복</span></button>
+          <button class="step-btn" data-step="4" role="tab" aria-selected="false"><b>4</b><span>겉모양 vs 칼선</span></button>
+        </div>
+        <div class="card">
+          <div class="stage-head">
+            <span class="stage-tag" id="stepTag">1단계</span>
+            <h2 class="stage-title" id="stepTitle">기준 조각을 딱 고정!</h2>
+          </div>
+          <div class="stage-box" id="stepStage"></div>
+          <div class="stage-cap" id="stepCap" aria-live="polite"></div>
+          <div class="row3" style="margin-top:10px">
+            <button class="btn ghost sm" id="stepPrev">← 이전</button>
+            <button class="btn ghost sm" id="stepReplay">↻ 다시 보기</button>
+            <button class="btn primary sm" id="stepNext">다음 단계 →</button>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card explain-card" id="stepExplain"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 : 직접 붙이는 작업판 ================= -->
+  <section id="panel-t2" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-t2" hidden>
+    <div class="card t2-strip">
+      <div class="chip-row t2-chips" id="setChips" role="group" aria-label="문제 세트 고르기"></div>
+      <div class="seg seg-2 t2-basis" id="basisWrap" role="group" aria-label="세는 기준">
+        <button class="seg-btn" id="basisOutline" data-basis="outline" aria-pressed="true">겉모양 기준<span class="seg-sub" id="basisOutlineSub">4가지 · 1031·시험 표준</span></button>
+        <button class="seg-btn" id="basisLines" data-basis="lines" aria-pressed="false">안쪽 칼선 기준<span class="seg-sub" id="basisLinesSub">5가지 · 이음선 구분</span></button>
+      </div>
+      <p class="mini-note t2-note" id="basisNote"></p>
+    </div>
+    <div class="t2-play">
+      <div class="t2-board-col">
+        <div class="board-wrap">
+          <svg id="boardSvg" class="board" viewBox="0 0 500 500" role="application" aria-label="도형 조각을 끌거나 방향 버튼으로 옮겨 붙이는 작업판"></svg>
+        </div>
+      </div>
+      <div class="t2-side">
+        <div class="card t2-controls">
+          <div class="sel-row">
+            <span class="sel-label">선택한 조각</span>
+            <span class="sel-chip" id="selChip"><i id="selSw" style="background:var(--p0)"></i><span id="selName">조각 1</span></span>
+          </div>
+          <div class="pad-row">
+            <div class="dpad" role="group" aria-label="선택한 조각을 한 칸씩 옮기기">
+              <button class="btn ghost pad-btn" data-move="up" aria-label="위로 한 칸">▲</button>
+              <button class="btn ghost pad-btn" data-move="left" aria-label="왼쪽으로 한 칸">◀</button>
+              <button class="btn ghost pad-btn" data-move="down" aria-label="아래로 한 칸">▼</button>
+              <button class="btn ghost pad-btn" data-move="right" aria-label="오른쪽으로 한 칸">▶</button>
+            </div>
+            <div class="rot-col">
+              <button class="btn ghost act-btn" id="rotBtn">↻ 90° 회전</button>
+              <button class="btn ghost act-btn" id="flipBtn">⇄ 좌우 뒤집기</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary big" id="regBtn">✅ 등록하기</button>
+            <button class="btn ghost" id="resetBtn">↺ 처음 자리로</button>
+          </div>
+        </div>
+        <div class="card t2-prog">
+          <div class="prog-head"><span id="progLabel">찾은 모양</span><b id="progCount">0 / 4</b></div>
+          <div class="bar"><i id="progBar"></i></div>
+          <div class="dots" id="progDots"></div>
+          <div class="prog-sub" id="progSub"></div>
+        </div>
+        <div class="live-status" id="liveStatus" role="status" aria-live="polite"><span class="ls-ic" id="liveIc">✋</span><span id="liveTxt">조각을 끌어다 변을 맞대어 붙여 보세요.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 : 전수 정답 도감 + 함정 Top 5 ================= -->
+  <section id="panel-t3" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-t3" hidden>
+    <div class="stack">
+      <div class="card">
+        <h2 class="sec-title"><span class="dot"></span>전수 정답 도감</h2>
+        <div class="chip-row" id="gChips" role="group" aria-label="도감 문제 세트"></div>
+        <div class="seg seg-2" id="gBasisWrap" role="group" aria-label="도감 세는 기준">
+          <button class="seg-btn" id="gBasisOutline" data-basis="outline" aria-pressed="true">겉모양 기준<span class="seg-sub" id="gBasisOutlineSub"></span></button>
+          <button class="seg-btn" id="gBasisLines" data-basis="lines" aria-pressed="false">안쪽 칼선 기준<span class="seg-sub" id="gBasisLinesSub"></span></button>
+        </div>
+        <p class="mini-note" id="gBasisNote"></p>
+        <div class="sel-row" style="justify-content:space-between;margin:8px 0 0">
+          <div class="small" id="gSummary"></div>
+          <button class="g-toggle" id="gHintBtn" aria-pressed="false"><span class="sw"></span>실루엣 힌트</button>
+        </div>
+      </div>
+      <div class="g-grid" id="gGrid"></div>
+      <div class="card">
+        <h2 class="sec-title"><span class="dot"></span>실수 함정 Top 5</h2>
+        <div class="trap-list" id="trapList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4 : 퀴즈 & 스피드 챌린지 ================= -->
+  <section id="panel-t4" class="tabpanel" role="tabpanel" aria-labelledby="tabbtn-t4" hidden>
+    <div class="q-wrap">
+      <div class="card">
+        <div class="seg seg-2" id="quizModes" role="group" aria-label="퀴즈 종류">
+          <button class="seg-btn" data-qmode="same" aria-pressed="true">같은 모양일까?<span class="seg-sub">회전·뒤집기 판별 10문제</span></button>
+          <button class="seg-btn" data-qmode="impossible" aria-pressed="false">만들 수 없는 모양<span class="seg-sub">조각 수·넓이 10문제</span></button>
+          <button class="seg-btn" data-qmode="missing" aria-pressed="false">빠진 모양 찾기<span class="seg-sub">누락된 1개 8문제</span></button>
+          <button class="seg-btn" data-qmode="speed" aria-pressed="false">⏱ 스피드 60초<span class="seg-sub">같은 모양? 연속 도전</span></button>
+        </div>
+        <div class="qstat" id="qStat" style="margin-top:10px"></div>
+      </div>
+      <div class="qcard" id="quizCard"></div>
+    </div>
+  </section>
+</main>
+
+<section class="motelink" aria-label="다른 모션 교구">
+  <a class="motelink-a" href="https://myjjing.github.io/">
+    <span class="fdots" aria-hidden="true"><i class="fd1"></i><i class="fd2"></i><i class="fd3"></i><i class="fd4"></i><i class="fd5"></i></span>
+    <span class="motelink-txt"><b>보이는 수학 모션</b> 다른 교구도 보러 가기</span>
+    <span class="motelink-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="more" aria-labelledby="moreTitle">
+  <h2 class="more-title" id="moreTitle">📌 다른 무료 학습자료도 만나보세요</h2>
+  <p class="more-sub">도형 조각 합체 모션 말고도 <b>With 마이찡</b> 블로그에서 무료로 나눈 학습자료 11가지예요. 누르면 해당 블로그 글로 바로 열려요.</p>
+  <ul class="more-list">
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224539177543">
+      <span class="more-no" aria-hidden="true">01</span>
+      <span class="more-body">
+        <span class="more-name">도형 둘레 펼치기 모션 <span class="more-free">(무료 모션 체험)</span></span>
+        <span class="more-desc">변을 펼쳐 보며 이해하는 도형 둘레 공식</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224536304901">
+      <span class="more-no" aria-hidden="true">02</span>
+      <span class="more-body">
+        <span class="more-name">가로세로 낱말퍼즐퀴즈 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">초등교과 어휘력·창의력 활동지</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224533324000">
+      <span class="more-no" aria-hidden="true">03</span>
+      <span class="more-body">
+        <span class="more-name">어린이신문 제1호 <span class="more-free">(PDF 무료 나눔)</span></span>
+        <span class="more-desc">12월 4주차 초등 문해력 주간신문</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224532652626">
+      <span class="more-no" aria-hidden="true">04</span>
+      <span class="more-body">
+        <span class="more-name">소수점 이동 · 단위 변화 모션 <span class="more-free">(무료 모션 체험)</span></span>
+        <span class="more-desc">소수점이 움직이면 수가 10배</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224531624457">
+      <span class="more-no" aria-hidden="true">05</span>
+      <span class="more-body">
+        <span class="more-name">분수 쪼개기 · 통분 모션 <span class="more-free">(무료 모션 체험)</span></span>
+        <span class="more-desc">분모가 다른 분수, 통분을 눈으로</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224530430763">
+      <span class="more-no" aria-hidden="true">06</span>
+      <span class="more-body">
+        <span class="more-name">벤다이어그램 모션 <span class="more-free">(무료 모션 체험)</span></span>
+        <span class="more-desc">겹치는 사람은 딱 한 번만 세기</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224525431089">
+      <span class="more-no" aria-hidden="true">07</span>
+      <span class="more-body">
+        <span class="more-name">초등 두뇌놀이 15종 <span class="more-free">(PDF 무료 나눔)</span></span>
+        <span class="more-desc">숨은그림·틀린그림·미로찾기</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224523889282">
+      <span class="more-no" aria-hidden="true">08</span>
+      <span class="more-body">
+        <span class="more-name">초등 영어 스피치 카드 <span class="more-free">(PDF 무료 나눔)</span></span>
+        <span class="more-desc">하루 5분 영어 말하기</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224518950404">
+      <span class="more-no" aria-hidden="true">09</span>
+      <span class="more-body">
+        <span class="more-name">겨울방학·2027 연간 플래너 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">생활계획표·독서기록</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224516944674">
+      <span class="more-no" aria-hidden="true">10</span>
+      <span class="more-body">
+        <span class="more-name">2027 한자 8급·7급 연상카드 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">급수 일정 비교·필수 어휘</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="more-card" href="https://blog.naver.com/barbie-jjing/224515612365">
+      <span class="more-no" aria-hidden="true">11</span>
+      <span class="more-body">
+        <span class="more-name">황소수학·1031 사고력 모의고사 <span class="more-free">(무료 나눔)</span></span>
+        <span class="more-desc">입학·편입 비교·요점정리</span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ul>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand"><span class="fdots" aria-hidden="true"><i class="fd1"></i><i class="fd2"></i><i class="fd3"></i><i class="fd4"></i><i class="fd5"></i></span><span>With 마이찡</span></div>
+  <a class="blog-btn" href="https://blog.naver.com/barbie-jjing">With 마이찡 블로그에서 무료 자료 더 보기 <span aria-hidden="true">→</span></a>
+  <a class="footer-link" href="https://myjjing.github.io/">보이는 수학 모션 전체 보기 →</a>
+  <div class="footer-copy">무단 배포 및 상업적 이용 금지</div>
+</footer>
+
+<!-- 모션 비교 모달 -->
+<div id="motionModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mmTitle">
+    <div class="mm-head"><span class="mm-badge" id="mmBadge">이미 찾은 모양</span><h3 id="mmTitle">똑같은 모양이에요!</h3></div>
+    <div class="mm-legend" id="mmLegend"><span class="lg lg-a"><i></i>내가 만든 모양</span><span class="lg lg-b"><i></i>이미 찾은 모양</span></div>
+    <div class="mm-stage"><svg id="mmSvg" class="mm-svg" viewBox="0 0 600 320" aria-hidden="true"></svg></div>
+    <div class="mm-steps" id="mmSteps"></div>
+    <p class="mm-msg" id="mmMsg"></p>
+    <div class="mm-actions"><button class="btn primary" id="mmClose">알겠어요</button></div>
+  </div>
+</div>
+
+<script>
+window.SCM_DATA = {"sets":{"A2":{"id":"A2","name":"정사각형 2조각","kind":"sq","n":2,"pieceArea":1.0,"counts":{"outline":1,"lines":1,"merges":0},"dual":false,"outlines":[{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,1,2","poly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"bbox":[0,0,1,2],"members":[0]}],"lines":[{"lkey":"S:0,0|S:0,1","atoms":[["S",0,0],["S",0,1]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,1,2","poly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,2]],[[1,0],[1,1]],[[1,1],[1,2]]],"inner":[[[0,1],[1,1]]],"bbox":[0,0,1,2],"area":2.0,"outline":0,"idx":0}]},"A3":{"id":"A3","name":"정사각형 3조각","kind":"sq","n":3,"pieceArea":1.0,"counts":{"outline":2,"lines":2,"merges":0},"dual":false,"outlines":[{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,2,1;1,2,2,2;2,1,2,2","poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"bbox":[0,0,2,2],"members":[0]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,1,3;1,0,1,1;1,1,1,2;1,2,1,3","poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"bbox":[0,0,1,3],"members":[1]}],"lines":[{"lkey":"S:0,0|S:0,1|S:1,0","atoms":[["S",0,0],["S",0,1],["S",1,0]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,2,1;1,2,2,2;2,1,2,2","poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,2],[1,1],[2,1],[2,0],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,2]],[[1,0],[2,0]],[[1,1],[1,2]],[[1,1],[2,1]],[[2,0],[2,1]]],"inner":[[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":3.0,"outline":0,"idx":0},{"lkey":"S:0,0|S:0,1|S:0,2","atoms":[["S",0,0],["S",0,1],["S",0,2]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,1,3;1,0,1,1;1,1,1,2;1,2,1,3","poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[0,3]],[[0,3],[1,3]],[[1,0],[1,1]],[[1,1],[1,2]],[[1,2],[1,3]]],"inner":[[[0,1],[1,1]],[[0,2],[1,2]]],"bbox":[0,0,1,3],"area":3.0,"outline":1,"idx":1}]},"A4":{"id":"A4","name":"정사각형 4조각","kind":"sq","n":4,"pieceArea":1.0,"counts":{"outline":5,"lines":5,"merges":0},"dual":false,"outlines":[{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,2,0;1,2,2,2;2,0,2,1;2,1,2,2","poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"bbox":[0,0,2,2],"members":[0]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,1,3;1,0,1,1;1,1,1,2;1,2,2,2;1,3,2,3;2,2,2,3","poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"bbox":[0,0,2,3],"members":[1]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,1,3;1,0,1,1;1,1,2,1;1,2,1,3;1,2,2,2;2,1,2,2","poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"bbox":[0,0,2,3],"members":[2]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,2,1;1,2,1,3;1,3,2,3;2,1,2,2;2,2,2,3","poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"bbox":[0,0,2,3],"members":[3]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,0,4;0,4,1,4;1,0,1,1;1,1,1,2;1,2,1,3;1,3,1,4","poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"bbox":[0,0,1,4],"members":[4]}],"lines":[{"lkey":"S:0,0|S:0,1|S:1,0|S:1,1","atoms":[["S",0,0],["S",0,1],["S",1,0],["S",1,1]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,2,0;1,2,2,2;2,0,2,1;2,1,2,2","poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,2]],[[1,0],[2,0]],[[1,2],[2,2]],[[2,0],[2,1]],[[2,1],[2,2]]],"inner":[[[0,1],[1,1]],[[1,0],[1,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"bbox":[0,0,2,2],"area":4.0,"outline":0,"idx":0},{"lkey":"S:0,0|S:0,1|S:0,2|S:1,0","atoms":[["S",0,0],["S",0,1],["S",0,2],["S",1,0]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,1,3;1,0,1,1;1,1,1,2;1,2,2,2;1,3,2,3;2,2,2,3","poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[2,1],[2,0],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[0,3]],[[0,3],[1,3]],[[1,0],[2,0]],[[1,1],[1,2]],[[1,1],[2,1]],[[1,2],[1,3]],[[2,0],[2,1]]],"inner":[[[0,1],[1,1]],[[0,2],[1,2]],[[1,0],[1,1]]],"bbox":[0,0,2,3],"area":4.0,"outline":1,"idx":1},{"lkey":"S:0,0|S:0,1|S:0,2|S:1,1","atoms":[["S",0,0],["S",0,1],["S",0,2],["S",1,1]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,1,3;1,0,1,1;1,1,2,1;1,2,1,3;1,2,2,2;2,1,2,2","poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[0,3]],[[0,3],[1,3]],[[1,0],[1,1]],[[1,1],[2,1]],[[1,2],[1,3]],[[1,2],[2,2]],[[2,1],[2,2]]],"inner":[[[0,1],[1,1]],[[0,2],[1,2]],[[1,1],[1,2]]],"bbox":[0,0,2,3],"area":4.0,"outline":2,"idx":2},{"lkey":"S:0,0|S:0,1|S:1,1|S:1,2","atoms":[["S",0,0],["S",0,1],["S",1,1],["S",1,2]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,2,1;1,2,1,3;1,3,2,3;2,1,2,2;2,2,2,3","poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,2]],[[1,0],[1,1]],[[1,1],[2,1]],[[1,2],[1,3]],[[1,3],[2,3]],[[2,1],[2,2]],[[2,2],[2,3]]],"inner":[[[0,1],[1,1]],[[1,1],[1,2]],[[1,2],[2,2]]],"bbox":[0,0,2,3],"area":4.0,"outline":3,"idx":3},{"lkey":"S:0,0|S:0,1|S:0,2|S:0,3","atoms":[["S",0,0],["S",0,1],["S",0,2],["S",0,3]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,0,3;0,3,0,4;0,4,1,4;1,0,1,1;1,1,1,2;1,2,1,3;1,3,1,4","poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[0,3]],[[0,3],[0,4]],[[0,4],[1,4]],[[1,0],[1,1]],[[1,1],[1,2]],[[1,2],[1,3]],[[1,3],[1,4]]],"inner":[[[0,1],[1,1]],[[0,2],[1,2]],[[0,3],[1,3]]],"bbox":[0,0,1,4],"area":4.0,"outline":4,"idx":4}]},"B":{"id":"B","name":"삼각형 2조각","kind":"tri","n":2,"pieceArea":0.5,"counts":{"outline":3,"lines":3,"merges":0},"dual":false,"outlines":[{"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,1,1","poly":[[0,0],[0,1],[1,1],[1,0]],"bbox":[0,0,1,1],"members":[0]},{"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,1,1","poly":[[0,0],[0,1],[0,2],[1,1]],"bbox":[0,0,1,2],"members":[1]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,1,2","poly":[[0,0],[0,1],[1,2],[1,1]],"bbox":[0,0,1,2],"members":[2]}],"lines":[{"lkey":"T:0,0,0|T:0,0,2","atoms":[["T",0,0,0],["T",0,0,2]],"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,1,1","poly":[[0,0],[0,1],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,1]],[[1,0],[1,1]]],"inner":[[[0,1],[1,0]]],"bbox":[0,0,1,1],"area":1.0,"outline":0,"idx":0},{"lkey":"T:0,0,1|T:1,0,0","atoms":[["T",0,0,1],["T",1,0,0]],"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,1,1","poly":[[0,0],[0,1],[0,2],[1,1]],"lpoly":[[0,0],[1,0],[2,0],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,0]],[[1,1],[2,0]]],"inner":[[[1,0],[1,1]]],"bbox":[0,0,1,2],"area":1.0,"outline":1,"idx":1},{"lkey":"T:0,0,1|T:1,0,3","atoms":[["T",0,0,1],["T",1,0,3]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,1,2","poly":[[0,0],[0,1],[1,2],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,1]],[[1,1],[2,1]]],"inner":[[[1,0],[1,1]]],"bbox":[0,0,1,2],"area":1.0,"outline":2,"idx":2}]},"C":{"id":"C","name":"삼각형 3조각","kind":"tri","n":3,"pieceArea":0.5,"counts":{"outline":4,"lines":5,"merges":1},"dual":true,"outlines":[{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,1,1","poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"bbox":[0,0,1,2],"members":[0,1]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,1;1,2,2,1","poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"bbox":[0,0,2,2],"members":[2]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,2;1,2,2,2","poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"bbox":[0,0,2,2],"members":[3]},{"okey":"0,1,1,0;0,1,1,1;1,0,2,1;1,1,1,2;1,2,2,1","poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"bbox":[0,0,2,2],"members":[4]}],"lines":[{"lkey":"T:0,0,0|T:0,0,2|T:0,1,0","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,1,1","poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,1]],[[1,0],[1,1]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]]],"bbox":[0,0,1,2],"area":1.5,"outline":0,"idx":0},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,1","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,1,1","poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[1,1]],[[1,1],[1,2]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]]],"bbox":[0,0,1,2],"area":1.5,"outline":0,"idx":1},{"lkey":"T:0,0,1|T:1,0,3|T:1,1,0","atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,0]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,1;1,2,2,1","poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[1,2],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,1]],[[1,1],[1,2]],[[1,2],[2,1]]],"inner":[[[1,0],[1,1]],[[1,1],[2,1]]],"bbox":[0,0,2,2],"area":1.5,"outline":1,"idx":2},{"lkey":"T:0,0,1|T:1,0,3|T:1,1,1","atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,2;1,2,2,2","poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[2,2],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,1]],[[1,1],[2,2]],[[2,1],[2,2]]],"inner":[[[1,0],[1,1]],[[1,1],[2,1]]],"bbox":[0,0,2,2],"area":1.5,"outline":2,"idx":3},{"lkey":"T:0,0,2|T:0,1,1|T:1,0,3","atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3]],"okey":"0,1,1,0;0,1,1,1;1,0,2,1;1,1,1,2;1,2,2,1","poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"lpoly":[[0,1],[1,0],[2,1],[1,1],[1,2]],"edges":[[[0,1],[1,0]],[[0,1],[1,2]],[[1,0],[2,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"inner":[[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":1.5,"outline":3,"idx":4}]},"D":{"id":"D","name":"삼각형 4조각","kind":"tri","n":4,"pieceArea":0.5,"counts":{"outline":14,"lines":21,"merges":7},"dual":true,"outlines":[{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,1,2","poly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"bbox":[0,0,1,2],"members":[0,1]},{"okey":"0,1,1,0;0,1,1,2;1,0,2,1;1,2,2,1","poly":[[0,1],[1,0],[2,1],[1,2]],"bbox":[0,0,2,2],"members":[2]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,2,0;1,1,2,0","poly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"bbox":[0,0,2,2],"members":[3,4]},{"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,2,1;1,1,2,1","poly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"bbox":[0,0,2,2],"members":[5,6]},{"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,2,1;1,1,1,2;1,2,2,1","poly":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"bbox":[0,0,2,2],"members":[7,8]},{"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,2,1;1,1,2,2;2,1,2,2","poly":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"bbox":[0,0,2,2],"members":[9,10]},{"okey":"0,0,0,1;0,0,1,0;0,1,1,2;1,0,2,1;1,1,1,2;1,1,2,1","poly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"bbox":[0,0,2,2],"members":[11,12]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,0,1,1;1,0,2,1;1,2,2,1","poly":[[0,0],[0,1],[1,2],[2,1],[1,0],[1,1]],"bbox":[0,0,2,2],"members":[13]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,0;1,2,2,1;2,0,2,1","poly":[[0,0],[0,1],[1,2],[2,1],[2,0],[1,1]],"bbox":[0,0,2,2],"members":[14]},{"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,0,3;0,3,1,2;1,1,1,2","poly":[[0,0],[0,1],[0,2],[0,3],[1,2],[1,1]],"bbox":[0,0,1,3],"members":[15]},{"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,1,3;1,1,1,2;1,2,1,3","poly":[[0,0],[0,1],[0,2],[1,3],[1,2],[1,1]],"bbox":[0,0,1,3],"members":[16,17]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,2;1,2,1,3;1,3,2,2","poly":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"bbox":[0,0,2,3],"members":[18]},{"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,2;1,2,2,3;2,2,2,3","poly":[[0,0],[0,1],[1,2],[2,3],[2,2],[1,1]],"bbox":[0,0,2,3],"members":[19]},{"okey":"0,1,1,0;0,1,1,1;1,0,2,1;1,1,2,2;2,1,3,1;2,2,3,1","poly":[[0,1],[1,0],[2,1],[3,1],[2,2],[1,1]],"bbox":[0,0,3,2],"members":[20]}],"lines":[{"lkey":"T:0,0,0|T:0,0,2|T:0,1,0|T:0,1,2","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0],["T",0,1,2]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,1,2","poly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,2]],[[1,0],[1,1]],[[1,1],[1,2]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[0,2],[1,1]]],"bbox":[0,0,1,2],"area":2.0,"outline":0,"idx":0},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,1|T:0,1,3","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1],["T",0,1,3]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,2;1,0,1,1;1,1,1,2","poly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,2]],[[1,0],[1,1]],[[1,1],[1,2]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[0,1],[1,2]]],"bbox":[0,0,1,2],"area":2.0,"outline":0,"idx":1},{"lkey":"T:0,0,2|T:0,1,1|T:1,0,3|T:1,1,0","atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3],["T",1,1,0]],"okey":"0,1,1,0;0,1,1,2;1,0,2,1;1,2,2,1","poly":[[0,1],[1,0],[2,1],[1,2]],"lpoly":[[0,1],[1,0],[2,1],[1,2]],"edges":[[[0,1],[1,0]],[[0,1],[1,2]],[[1,0],[2,1]],[[1,2],[2,1]]],"inner":[[[0,1],[1,1]],[[1,0],[1,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":1,"idx":2},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,0|T:1,0,0","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0],["T",1,0,0]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,2,0;1,1,2,0","poly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,1]],[[1,0],[2,0]],[[1,1],[2,0]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":2,"idx":3},{"lkey":"T:0,0,1|T:0,0,3|T:0,1,0|T:1,0,0","atoms":[["T",0,0,1],["T",0,0,3],["T",0,1,0],["T",1,0,0]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,2,0;1,1,2,0","poly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,1]],[[1,0],[2,0]],[[1,1],[2,0]]],"inner":[[[0,0],[1,1]],[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":2,"idx":4},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,0|T:1,0,3","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0],["T",1,0,3]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,2,1;1,1,2,1","poly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,1]],[[1,0],[2,1]],[[1,1],[2,1]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":3,"idx":5},{"lkey":"T:0,0,1|T:0,0,3|T:0,1,0|T:1,0,3","atoms":[["T",0,0,1],["T",0,0,3],["T",0,1,0],["T",1,0,3]],"okey":"0,0,0,1;0,0,1,0;0,1,0,2;0,2,1,1;1,0,2,1;1,1,2,1","poly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[0,2]],[[0,2],[1,1]],[[1,0],[2,1]],[[1,1],[2,1]]],"inner":[[[0,0],[1,1]],[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":3,"idx":6},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,1|T:1,1,0","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1],["T",1,1,0]],"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,2,1;1,1,1,2;1,2,2,1","poly":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[2,1],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[1,1]],[[1,1],[2,1]],[[1,2],[2,1]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[1,1],[1,2]]],"bbox":[0,0,2,2],"area":2.0,"outline":4,"idx":7},{"lkey":"T:0,0,1|T:0,0,3|T:0,1,1|T:1,1,0","atoms":[["T",0,0,1],["T",0,0,3],["T",0,1,1],["T",1,1,0]],"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,2,1;1,1,1,2;1,2,2,1","poly":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[2,1],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[1,1]],[[1,1],[2,1]],[[1,2],[2,1]]],"inner":[[[0,0],[1,1]],[[0,1],[1,1]],[[1,1],[1,2]]],"bbox":[0,0,2,2],"area":2.0,"outline":4,"idx":8},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,1|T:1,1,3","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1],["T",1,1,3]],"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,2,1;1,1,2,2;2,1,2,2","poly":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[2,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[1,1]],[[1,1],[2,2]],[[1,2],[2,2]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[1,1],[1,2]]],"bbox":[0,0,2,2],"area":2.0,"outline":5,"idx":9},{"lkey":"T:0,0,1|T:0,0,3|T:0,1,1|T:1,1,3","atoms":[["T",0,0,1],["T",0,0,3],["T",0,1,1],["T",1,1,3]],"okey":"0,0,0,1;0,0,1,0;0,1,1,1;1,0,2,1;1,1,2,2;2,1,2,2","poly":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[2,2],[1,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[1,1]],[[1,1],[2,2]],[[1,2],[2,2]]],"inner":[[[0,0],[1,1]],[[0,1],[1,1]],[[1,1],[1,2]]],"bbox":[0,0,2,2],"area":2.0,"outline":5,"idx":10},{"lkey":"T:0,0,0|T:0,0,2|T:0,1,1|T:1,0,3","atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1],["T",1,0,3]],"okey":"0,0,0,1;0,0,1,0;0,1,1,2;1,0,2,1;1,1,1,2;1,1,2,1","poly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[2,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"inner":[[[0,1],[1,0]],[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":6,"idx":11},{"lkey":"T:0,0,1|T:0,0,3|T:0,1,1|T:1,0,3","atoms":[["T",0,0,1],["T",0,0,3],["T",0,1,1],["T",1,0,3]],"okey":"0,0,0,1;0,0,1,0;0,1,1,2;1,0,2,1;1,1,1,2;1,1,2,1","poly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"lpoly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"edges":[[[0,0],[0,1]],[[0,0],[1,0]],[[0,1],[1,2]],[[1,0],[2,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"inner":[[[0,0],[1,1]],[[0,1],[1,1]],[[1,0],[1,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":6,"idx":12},{"lkey":"T:0,0,1|T:0,1,1|T:1,0,3|T:1,1,0","atoms":[["T",0,0,1],["T",0,1,1],["T",1,0,3],["T",1,1,0]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,0,1,1;1,0,2,1;1,2,2,1","poly":[[0,0],[0,1],[1,2],[2,1],[1,0],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[1,2],[0,1],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[0,1],[1,1]],[[0,1],[1,2]],[[1,0],[2,1]],[[1,2],[2,1]]],"inner":[[[1,0],[1,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":7,"idx":13},{"lkey":"T:0,0,1|T:0,1,2|T:1,0,3|T:1,1,0","atoms":[["T",0,0,1],["T",0,1,2],["T",1,0,3],["T",1,1,0]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,0;1,2,2,1;2,0,2,1","poly":[[0,0],[0,1],[1,2],[2,1],[2,0],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[1,2],[0,2],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[0,2],[1,1]],[[0,2],[1,2]],[[1,0],[2,1]],[[1,2],[2,1]]],"inner":[[[1,0],[1,1]],[[1,1],[1,2]],[[1,1],[2,1]]],"bbox":[0,0,2,2],"area":2.0,"outline":8,"idx":14},{"lkey":"T:0,0,1|T:1,0,0|T:1,0,2|T:2,0,0","atoms":[["T",0,0,1],["T",1,0,0],["T",1,0,2],["T",2,0,0]],"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,0,3;0,3,1,2;1,1,1,2","poly":[[0,0],[0,1],[0,2],[0,3],[1,2],[1,1]],"lpoly":[[0,0],[1,0],[2,0],[3,0],[2,1],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,0]],[[1,1],[2,1]],[[2,0],[3,0]],[[2,1],[3,0]]],"inner":[[[1,0],[1,1]],[[1,1],[2,0]],[[2,0],[2,1]]],"bbox":[0,0,1,3],"area":2.0,"outline":9,"idx":15},{"lkey":"T:0,0,1|T:1,0,0|T:1,0,2|T:2,0,3","atoms":[["T",0,0,1],["T",1,0,0],["T",1,0,2],["T",2,0,3]],"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,1,3;1,1,1,2;1,2,1,3","poly":[[0,0],[0,1],[0,2],[1,3],[1,2],[1,1]],"lpoly":[[0,0],[1,0],[2,0],[3,1],[2,1],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,0]],[[1,1],[2,1]],[[2,0],[3,1]],[[2,1],[3,1]]],"inner":[[[1,0],[1,1]],[[1,1],[2,0]],[[2,0],[2,1]]],"bbox":[0,0,1,3],"area":2.0,"outline":10,"idx":16},{"lkey":"T:0,0,1|T:1,0,1|T:1,0,3|T:2,0,3","atoms":[["T",0,0,1],["T",1,0,1],["T",1,0,3],["T",2,0,3]],"okey":"0,0,0,1;0,0,1,1;0,1,0,2;0,2,1,3;1,1,1,2;1,2,1,3","poly":[[0,0],[0,1],[0,2],[1,3],[1,2],[1,1]],"lpoly":[[0,0],[1,0],[2,0],[3,1],[2,1],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,0]],[[1,1],[2,1]],[[2,0],[3,1]],[[2,1],[3,1]]],"inner":[[[1,0],[1,1]],[[1,0],[2,1]],[[2,0],[2,1]]],"bbox":[0,0,1,3],"area":2.0,"outline":10,"idx":17},{"lkey":"T:0,0,1|T:1,0,3|T:1,1,1|T:2,1,0","atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1],["T",2,1,0]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,2;1,2,1,3;1,3,2,2","poly":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[3,1],[2,2],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,1]],[[1,1],[2,2]],[[2,1],[3,1]],[[2,2],[3,1]]],"inner":[[[1,0],[1,1]],[[1,1],[2,1]],[[2,1],[2,2]]],"bbox":[0,0,2,3],"area":2.0,"outline":11,"idx":18},{"lkey":"T:0,0,1|T:1,0,3|T:1,1,1|T:2,1,3","atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1],["T",2,1,3]],"okey":"0,0,0,1;0,0,1,1;0,1,1,2;1,1,2,2;1,2,2,3;2,2,2,3","poly":[[0,0],[0,1],[1,2],[2,3],[2,2],[1,1]],"lpoly":[[0,0],[1,0],[2,1],[3,2],[2,2],[1,1]],"edges":[[[0,0],[1,0]],[[0,0],[1,1]],[[1,0],[2,1]],[[1,1],[2,2]],[[2,1],[3,2]],[[2,2],[3,2]]],"inner":[[[1,0],[1,1]],[[1,1],[2,1]],[[2,1],[2,2]]],"bbox":[0,0,2,3],"area":2.0,"outline":12,"idx":19},{"lkey":"T:0,0,2|T:0,1,1|T:1,1,3|T:1,2,0","atoms":[["T",0,0,2],["T",0,1,1],["T",1,1,3],["T",1,2,0]],"okey":"0,1,1,0;0,1,1,1;1,0,2,1;1,1,2,2;2,1,3,1;2,2,3,1","poly":[[0,1],[1,0],[2,1],[3,1],[2,2],[1,1]],"lpoly":[[0,1],[1,0],[1,1],[2,2],[1,3],[1,2]],"edges":[[[0,1],[1,0]],[[0,1],[1,2]],[[1,0],[1,1]],[[1,1],[2,2]],[[1,2],[1,3]],[[1,3],[2,2]]],"inner":[[[0,1],[1,1]],[[1,1],[1,2]],[[1,2],[2,2]]],"bbox":[0,0,3,2],"area":2.0,"outline":13,"idx":20}]}},"quiz":{"same":[{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[3,0],[2,0],[1,0],[0,0],[0,1],[1,1],[2,1],[3,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[2,0],[1,0],[0,1],[1,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[2,0],[1,0],[0,0],[1,1]],"k":3,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[2,0],[1,0],[0,0],[1,1]],"k":3,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[0,1]],"k":6,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[0,0],[0,1],[1,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"b":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[2,2],[2,1],[2,0],[1,0],[0,0],[0,1],[1,1],[1,2]],"k":2,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"b":[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[2,1],[1,1],[0,1],[1,0]],"k":7,"ans":"same"},{"a":[[0,1],[1,0],[2,1],[1,2],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[2,2],[1,1]],"b":[[0,1],[1,0],[2,1],[1,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1],[1,0]],"b":[[2,1],[1,1],[0,1],[1,0],[2,0]],"k":7,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,3],[2,2],[1,1]],"b":[[0,2],[1,2],[2,1],[3,0],[2,0],[1,1]],"k":3,"ans":"same"},{"a":[[0,0],[0,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[1,0]],"b":[[0,0],[0,1],[1,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[2,2],[1,1]],"b":[[0,0],[1,0],[2,1],[2,2],[1,1]],"k":6,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1],[1,0]],"b":[[0,0],[0,1],[1,2],[2,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[0,1],[1,0],[2,1],[1,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[2,3],[2,2],[1,1]],"b":[[0,0],[0,1],[1,2],[2,1],[1,0],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[3,1],[2,1],[1,1],[0,1],[0,0],[1,0],[2,0],[3,0]],"k":7,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,2],[1,1]],"b":[[0,2],[0,1],[1,0],[2,0],[1,1]],"k":5,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"b":[[2,0],[2,1],[1,1],[0,2],[0,1],[1,0]],"k":4,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[0,2],[1,2],[2,1],[1,0],[1,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"b":[[2,2],[1,2],[0,1],[1,1],[1,0],[2,1]],"k":7,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"b":[[3,2],[2,2],[1,1],[0,1],[1,0],[2,1]],"k":7,"ans":"same"}],"speed":[{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[0,1],[1,1],[2,1],[1,0]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,2],[1,1]],"b":[[0,0],[1,0],[2,0],[3,0],[2,1],[1,1]],"k":6,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[0,1],[1,0],[2,1],[1,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"b":[[0,0],[0,1],[1,2],[2,3],[2,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[2,1],[1,1],[0,1],[1,0]],"k":7,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,2],[1,1]],"b":[[2,0],[2,1],[1,2],[0,2],[1,1]],"k":4,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"b":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[2,0],[2,1],[2,2],[1,2],[0,2],[0,1],[1,1],[1,0]],"k":4,"ans":"same"},{"a":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"b":[[0,1],[1,0],[2,1],[3,1],[2,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"b":[[2,2],[2,1],[1,1],[1,0],[0,1],[1,2]],"k":2,"ans":"same"},{"a":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"b":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[0,1],[1,1],[2,1],[1,0]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[0,2],[0,1],[1,0],[1,1]],"k":5,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1],[1,0]],"b":[[0,2],[0,1],[0,0],[1,1],[1,2]],"k":5,"ans":"same"},{"a":[[0,0],[0,1],[1,1],[1,0]],"b":[[0,0],[0,1],[1,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[1,0],[2,0],[3,0],[3,1],[2,1],[1,1],[0,1]],"k":6,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,2],[1,2],[2,2],[2,1],[2,0],[1,0],[1,1],[0,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,2],[1,1]],"b":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,2],[1,2],[2,2],[2,1],[2,0],[1,0],[1,1],[0,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[2,2],[1,2],[0,1],[1,0],[1,1]],"k":7,"ans":"same"},{"a":[[0,0],[0,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"b":[[2,2],[2,1],[2,0],[1,1],[0,1],[1,2]],"k":2,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[0,1],[1,1],[2,0],[1,0]],"k":3,"ans":"same"},{"a":[[0,1],[1,0],[2,1],[1,2],[1,1]],"b":[[0,0],[0,1],[1,2],[2,1],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"b":[[2,3],[2,2],[1,1],[1,0],[0,1],[1,2]],"k":2,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,1]],"b":[[0,0],[0,1],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1]],"b":[[2,0],[1,0],[0,0],[1,1]],"k":3,"ans":"same"},{"a":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"b":[[0,2],[0,1],[0,0],[1,1],[2,1],[1,2]],"k":5,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[2,0],[2,1],[2,2],[1,2],[0,2],[0,1],[1,1],[1,0]],"k":4,"ans":"same"},{"a":[[0,1],[1,0],[2,1],[1,2],[1,1]],"b":[[0,0],[0,1],[1,2],[2,1],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,1],[1,0]],"b":[[2,0],[1,0],[0,0],[1,1],[2,1]],"k":3,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,1],[1,0],[2,1],[1,2],[1,1]],"b":[[0,0],[0,1],[1,2],[2,2],[1,1]],"ans":"diff"},{"a":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"b":[[0,2],[0,1],[1,1],[1,0],[2,1],[1,2]],"k":5,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[0,2],[1,2],[2,1],[1,0],[1,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,1],[1,1]],"b":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ans":"diff"},{"a":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[1,1],[1,0]],"b":[[0,2],[1,2],[2,2],[2,1],[2,0],[1,0],[1,1],[0,1]],"k":1,"ans":"same"},{"a":[[0,0],[0,1],[1,2],[2,2],[1,1]],"b":[[2,2],[2,1],[1,0],[0,0],[1,1]],"k":2,"ans":"same"}],"impossible":[{"q":"정사각형 4조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 정사각형 4조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"ok":true}],"ans":0,"why":"정답 모양은 정사각형 5조각이 있어야 만들 수 있어요. 지금은 4조각뿐이에요!"},{"q":"정사각형 4조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 정사각형 4조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,4],[2,4],[2,3],[2,2],[1,2],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"ok":true}],"ans":0,"why":"정답 모양은 정사각형 5조각이 있어야 만들 수 있어요. 지금은 4조각뿐이에요!"},{"q":"정사각형 4조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 정사각형 4조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"ok":true}],"ans":1,"why":"정답 모양은 정사각형 5조각이 있어야 만들 수 있어요. 지금은 4조각뿐이에요!"},{"q":"직각이등변삼각형 2조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 2조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,1],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ok":false}],"ans":3,"why":"정답 모양은 직각이등변삼각형 3조각이 있어야 만들 수 있어요. 지금은 2조각뿐이에요!"},{"q":"직각이등변삼각형 2조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 2조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[1,1],[1,0]],"ok":true}],"ans":2,"why":"정답 모양은 직각이등변삼각형 3조각이 있어야 만들 수 있어요. 지금은 2조각뿐이에요!"},{"q":"직각이등변삼각형 2조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 2조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,1],[1,0]],"ok":true}],"ans":1,"why":"정답 모양은 직각이등변삼각형 3조각이 있어야 만들 수 있어요. 지금은 2조각뿐이에요!"},{"q":"직각이등변삼각형 3조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 3조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,1],[1,2],[2,1],[1,0]],"ok":false},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"ok":true}],"ans":2,"why":"정답 모양은 직각이등변삼각형 4조각이 있어야 만들 수 있어요. 지금은 3조각뿐이에요!"},{"q":"직각이등변삼각형 3조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 3조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ok":true},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"ok":false}],"ans":3,"why":"정답 모양은 직각이등변삼각형 4조각이 있어야 만들 수 있어요. 지금은 3조각뿐이에요!"},{"q":"직각이등변삼각형 3조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 3조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,2],[1,1],[2,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"ok":true},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"ok":true}],"ans":0,"why":"정답 모양은 직각이등변삼각형 4조각이 있어야 만들 수 있어요. 지금은 3조각뿐이에요!"},{"q":"직각이등변삼각형 4조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 4조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,1],[2,2],[2,1],[1,0]],"ok":true},{"poly":[[0,1],[0,2],[1,3],[1,2],[2,1],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,3],[1,2],[1,1]],"ok":true},{"poly":[[0,1],[1,0],[2,1],[3,1],[2,2],[1,1]],"ok":true}],"ans":1,"why":"정답 모양은 직각이등변삼각형 5조각이 있어야 만들 수 있어요. 지금은 4조각뿐이에요!"},{"q":"직각이등변삼각형 4조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 4조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,3],[1,2],[1,1]],"ok":true},{"poly":[[0,1],[0,2],[1,3],[2,2],[1,2],[1,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"ok":true}],"ans":2,"why":"정답 모양은 직각이등변삼각형 5조각이 있어야 만들 수 있어요. 지금은 4조각뿐이에요!"},{"q":"직각이등변삼각형 4조각으로 만들 수 없는 모양은?","sub":"나머지 3개는 모두 직각이등변삼각형 4조각으로 만들 수 있어요.","opts":[{"poly":[[0,0],[0,1],[1,2],[1,3],[2,2],[1,1]],"ok":true},{"poly":[[0,0],[0,1],[1,2],[2,1],[1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1],[2,1],[1,0]],"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1],[2,0],[1,0]],"ok":true}],"ans":1,"why":"정답 모양은 직각이등변삼각형 5조각이 있어야 만들 수 있어요. 지금은 4조각뿐이에요!"}],"missing":[{"q":"직각이등변삼각형 2조각 (겉모양 기준) — 빠진 모양 1개는?","sub":"위에 보이는 2가지를 빼면 전체 3가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[1,1]],"atoms":null}],"opts":[{"poly":[[0,0],[0,1],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[1,2],[1,1]],"atoms":null,"ok":true}],"ans":2,"why":"빠진 모양을 찾았어요! 전체는 3가지예요."},{"q":"직각이등변삼각형 2조각 (겉모양 기준) — 빠진 모양 1개는?","sub":"위에 보이는 2가지를 빼면 전체 3가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[1,1]],"atoms":null}],"opts":[{"poly":[[0,0],[0,1],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[1,2],[1,1]],"atoms":null,"ok":true}],"ans":2,"why":"빠진 모양을 찾았어요! 전체는 3가지예요."},{"q":"정사각형 4조각 (겉모양 기준) — 빠진 모양 1개는?","sub":"위에 보이는 4가지를 빼면 전체 5가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"atoms":null}],"opts":[{"poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"atoms":null,"ok":true}],"ans":3,"why":"빠진 모양을 찾았어요! 전체는 5가지예요."},{"q":"정사각형 4조각 (겉모양 기준) — 빠진 모양 1개는?","sub":"위에 보이는 4가지를 빼면 전체 5가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[0,2],[1,2],[2,2],[2,1],[2,0],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"atoms":null}],"opts":[{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[2,2],[1,2],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,3],[1,2],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,3],[2,2],[2,1],[1,1],[1,0]],"atoms":null,"ok":true}],"ans":3,"why":"빠진 모양을 찾았어요! 전체는 5가지예요."},{"q":"직각이등변삼각형 3조각 (겉모양 기준) — 빠진 모양 1개는?","sub":"위에 보이는 3가지를 빼면 전체 4가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":null},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":null}],"opts":[{"poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"atoms":null,"ok":true},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":null,"ok":false}],"ans":0,"why":"빠진 모양을 찾았어요! 전체는 4가지예요."},{"q":"직각이등변삼각형 3조각 (겉모양 기준) — 빠진 모양 1개는?","sub":"위에 보이는 3가지를 빼면 전체 4가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":null},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":null},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":null}],"opts":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":null,"ok":false},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":null,"ok":false},{"poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"atoms":null,"ok":true}],"ans":3,"why":"빠진 모양을 찾았어요! 전체는 4가지예요."},{"q":"직각이등변삼각형 3조각 (안쪽 칼선 기준) — 빠진 모양 1개는?","sub":"위에 보이는 4가지를 빼면 전체 5가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]]},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]]},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1]]},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3]]}],"opts":[{"poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,0]],"ok":true},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3]],"ok":false},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]],"ok":false}],"ans":0,"why":"빠진 모양을 찾았어요! 전체는 5가지예요."},{"q":"직각이등변삼각형 3조각 (안쪽 칼선 기준) — 빠진 모양 1개는?","sub":"위에 보이는 4가지를 빼면 전체 5가지! 빠진 1개를 골라 보세요.","shown":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]]},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]]},{"poly":[[0,0],[0,1],[1,2],[2,1],[1,1]],"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,0]]},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3]]}],"opts":[{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]],"ok":false},{"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]],"ok":false},{"poly":[[0,1],[1,0],[2,1],[1,2],[1,1]],"atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3]],"ok":false},{"poly":[[0,0],[0,1],[1,2],[2,2],[1,1]],"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1]],"ok":true}],"ans":3,"why":"빠진 모양을 찾았어요! 전체는 5가지예요."}]},"traps":{"t1":{"a_poly":[[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[2,2],[2,1],[1,1],[1,0]],"a_atoms":[["S",0,0],["S",0,1],["S",0,2],["S",1,1]],"b_atoms":[["S",0,0],["S",1,0],["S",1,1],["S",2,0]],"k":1},"t2":{"a_atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]],"b_atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]],"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]]},"t3":{"a_atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]],"b_atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]],"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]],"lines":[{"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,0]],"poly":[[0,0],[0,1],[0,2],[1,1],[1,0]]},{"atoms":[["T",0,0,0],["T",0,0,2],["T",0,1,1]],"poly":[[0,0],[0,1],[1,2],[1,1],[1,0]]},{"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,0]],"poly":[[0,0],[1,0],[2,1],[1,2],[1,1]]},{"atoms":[["T",0,0,1],["T",1,0,3],["T",1,1,1]],"poly":[[0,0],[1,0],[2,1],[2,2],[1,1]]},{"atoms":[["T",0,0,2],["T",0,1,1],["T",1,0,3]],"poly":[[0,1],[1,0],[2,1],[1,1],[1,2]]}]}},"meta":{"counts":{"A2":{"outline":1,"lines":1,"merges":0},"A3":{"outline":2,"lines":2,"merges":0},"A4":{"outline":5,"lines":5,"merges":0},"B":{"outline":3,"lines":3,"merges":0},"C":{"outline":4,"lines":5,"merges":1},"D":{"outline":14,"lines":21,"merges":7}},"ref5":{"outline":4,"lines":5,"merges":1}}};
+</script>
+<script>
+/* ==========================================================================
+   도형 조각 합체 모션 — 앱 로직 (공개판)
+   · 기하: D4 대칭군 정규화(조각 atoms / 겉모양 boundary edges)
+   · 작업판: 격자 스냅 드래그 + 방향/회전/뒤집기 버튼 + 실시간 합동 판별
+   · 모션: 회전·뒤집기·겹치기 / 8가지 전수 시도 애니메이션
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var D = window.SCM_DATA;
+  var SES = ['A2', 'A3', 'A4', 'B', 'C', 'D'];
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------------- 0. 저장소 (한 항목 = 한 키, scm_*) ---------------- */
+  var K = {
+    found: function (sid, idx) { return 'scm_found_' + sid + '_' + idx; },
+    prefSet: 'scm_pref_set', prefBasis: 'scm_pref_basis', prefTheme: 'scm_pref_theme',
+    prefHint: 'scm_pref_hint', prefGSet: 'scm_pref_gset', prefGBasis: 'scm_pref_gbasis',
+    bestSame: 'scm_best_same', bestImp: 'scm_best_impossible', bestMiss: 'scm_best_missing', bestSpeed: 'scm_best_speed'
+  };
+/* 공개판: 브라우저 저장소를 쓰지 않고, 화면을 여는 동안의 메모리 상태로만 기록해요 */
+  var MEM = {};
+  function lsGet(k, d) { return Object.prototype.hasOwnProperty.call(MEM, k) ? MEM[k] : d; }
+  function lsSet(k, v) { MEM[k] = String(v); }
+
+  var S = {
+    tab: 't1', theme: 'light', basis: 'outline', set: 'C',
+    gSet: 'C', gBasis: 'outline', gHint: false,
+    found: {}, step: 1, quizMode: 'same'
+  };
+
+  // 데이터 색인
+  SES.forEach(function (sid) {
+    var st = D.sets[sid];
+    st.lkeyMap = {}; st.okeyMap = {};
+    st.lines.forEach(function (ln, i) { ln.idx = i; st.lkeyMap[ln.lkey] = i; });
+    st.outlines.forEach(function (o, i) { o.idx = i; st.okeyMap[o.okey] = i; });
+    var set = {};
+    st.lines.forEach(function (ln, i) { if (lsGet(K.found(sid, i), '') === '1') set[ln.lkey] = true; });
+    S.found[sid] = set;
+  });
+
+  /* ---------------- 1. 기하 핵심 ---------------- */
+  function d4(k, x, y) {
+    switch (k) {
+      case 0: return [x, y];
+      case 1: return [-y, x];
+      case 2: return [-x, -y];
+      case 3: return [y, -x];
+      case 4: return [-x, y];
+      case 5: return [x, -y];
+      case 6: return [y, x];
+      default: return [-y, -x];
+    }
+  }
+  // c: 0 왼쪽 위(TL)  1 오른쪽 위(TR)  2 오른쪽 아래(BR)  3 왼쪽 아래(BL)
+  var TRI_VERTS = [
+    [[0, 0], [1, 0], [0, 1]],
+    [[0, 0], [1, 0], [1, 1]],
+    [[1, 0], [1, 1], [0, 1]],
+    [[0, 0], [1, 1], [0, 1]]
+  ];
+  var TRI_REL = ['0,0;0,1;1,0', '0,0;1,0;1,1', '0,1;1,0;1,1', '0,0;0,1;1,1'];
+  var COMP = [2, 3, 0, 1];
+
+  function atomVerts(a) {
+    if (a[0] === 'S') { var i = a[1], j = a[2]; return [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]; }
+    var t = TRI_VERTS[a[3]], ii = a[1], jj = a[2];
+    return t.map(function (p) { return [ii + p[0], jj + p[1]]; });
+  }
+  function vertsToAtom(vs) {
+    var mx = Infinity, my = Infinity, t, p;
+    for (t = 0; t < vs.length; t++) { p = vs[t]; if (p[0] < mx) mx = p[0]; if (p[1] < my) my = p[1]; }
+    if (vs.length === 4) return ['S', mx, my];
+    var rel = vs.map(function (q) { return (q[0] - mx) + ',' + (q[1] - my); }).sort().join(';');
+    return ['T', mx, my, TRI_REL.indexOf(rel)];
+  }
+  function atomStr(a) { return a[0] === 'S' ? ('S:' + a[1] + ',' + a[2]) : ('T:' + a[1] + ',' + a[2] + ',' + a[3]); }
+  function cmpAtoms(a, b) { var sa = atomStr(a), sb = atomStr(b); return sa < sb ? -1 : (sa > sb ? 1 : 0); }
+  function shapeStr(atoms) { return atoms.map(atomStr).sort().join('|'); }
+  function transformAtoms(atoms, k) {
+    var out = atoms.map(function (a) { return vertsToAtom(atomVerts(a).map(function (p) { return d4(k, p[0], p[1]); })); });
+    var mi = Infinity, mj = Infinity, t;
+    for (t = 0; t < out.length; t++) { if (out[t][1] < mi) mi = out[t][1]; if (out[t][2] < mj) mj = out[t][2]; }
+    return out.map(function (a) {
+      return a[0] === 'S' ? ['S', a[1] - mi, a[2] - mj] : ['T', a[1] - mi, a[2] - mj, a[3]];
+    }).sort(cmpAtoms);
+  }
+  function canonAtoms(atoms) {
+    var best = null, k, t, i, c;
+    for (k = 0; k < 8; k++) {
+      t = transformAtoms(atoms, k);
+      if (!best) { best = t; continue; }
+      for (i = 0; i < t.length; i++) {
+        c = cmpAtoms(t[i], best[i]);
+        if (c !== 0) { if (c < 0) best = t; break; }
+      }
+    }
+    return best;
+  }
+  function lkeyOf(atoms) { return shapeStr(canonAtoms(atoms)); }
+
+  function edgeNorm(p, q) {
+    if (p[0] < q[0] || (p[0] === q[0] && p[1] <= q[1])) return [p, q];
+    return [q, p];
+  }
+  function atomEdges(a) {
+    var vs = atomVerts(a), n = vs.length, out = [], t;
+    for (t = 0; t < n; t++) out.push(edgeNorm(vs[t], vs[(t + 1) % n]));
+    return out;
+  }
+  function edgeKey(e) { return e[0][0] + ',' + e[0][1] + '-' + e[1][0] + ',' + e[1][1]; }
+  function boundaryEdges(atoms) {
+    var m = {}, t, j;
+    for (t = 0; t < atoms.length; t++) {
+      var es = atomEdges(atoms[t]);
+      for (j = 0; j < es.length; j++) { var k = edgeKey(es[j]); m[k] = (m[k] || 0) + 1; }
+    }
+    var out = [];
+    for (var key in m) {
+      if (m[key] === 1) {
+        var parts = key.split('-');
+        var p = parts[0].split(',').map(Number), q = parts[1].split(',').map(Number);
+        out.push([p, q]);
+      }
+    }
+    return out;
+  }
+  function edgeCmp(a, b) {
+    for (var t = 0; t < 4; t++) {
+      var va = t < 2 ? a[0][t] : a[1][t - 2];
+      var vb = t < 2 ? b[0][t] : b[1][t - 2];
+      if (va !== vb) return va - vb;
+    }
+    return 0;
+  }
+  function normEdges(edges) {
+    var mx = Infinity, my = Infinity, t, j;
+    for (t = 0; t < edges.length; t++) for (j = 0; j < 2; j++) { if (edges[t][j][0] < mx) mx = edges[t][j][0]; if (edges[t][j][1] < my) my = edges[t][j][1]; }
+    return edges.map(function (e) {
+      return edgeNorm([e[0][0] - mx, e[0][1] - my], [e[1][0] - mx, e[1][1] - my]);
+    }).sort(edgeCmp);
+  }
+  function edgeArrCmp(a, b) {
+    var n = Math.min(a.length, b.length), i, c;
+    for (i = 0; i < n; i++) { c = edgeCmp(a[i], b[i]); if (c) return c; }
+    return a.length - b.length;
+  }
+  function transformEdges(edges, k) {
+    return edges.map(function (e) { return edgeNorm(d4(k, e[0][0], e[0][1]), d4(k, e[1][0], e[1][1])); });
+  }
+  function canonEdges(edges) {
+    var best = null, k, ne;
+    for (k = 0; k < 8; k++) {
+      ne = normEdges(transformEdges(edges, k));
+      if (!best || edgeArrCmp(ne, best) < 0) best = ne;
+    }
+    return best;
+  }
+  function okeyOfEdges(edges) {
+    return canonEdges(edges).map(function (e) { return e[0][0] + ',' + e[0][1] + ',' + e[1][0] + ',' + e[1][1]; }).join(';');
+  }
+  function edgesFromPoly(poly) {
+    var n = poly.length, out = [], t;
+    for (t = 0; t < n; t++) out.push(edgeNorm([poly[t][0], poly[t][1]], [poly[(t + 1) % n][0], poly[(t + 1) % n][1]]));
+    return out;
+  }
+  // target = d4(k)(source) + 이동  → k 반환, 없으면 -1
+  function findMap(tEdges, sEdges) {
+    var tk = normEdges(tEdges).map(edgeKey).join(';'), k;
+    for (k = 0; k < 8; k++) {
+      var ne = normEdges(transformEdges(sEdges, k));
+      if (ne.map(edgeKey).join(';') === tk) return k;
+    }
+    return -1;
+  }
+  function decompose(k) {
+    if (k === 0) return { theta: 0, flip: false };
+    if (k === 1) return { theta: 90, flip: false };
+    if (k === 2) return { theta: 180, flip: false };
+    if (k === 3) return { theta: 270, flip: false };
+    if (k === 4) return { theta: 0, flip: true };
+    if (k === 5) return { theta: 180, flip: true };
+    if (k === 6) return { theta: 270, flip: true };
+    return { theta: 90, flip: true };
+  }
+  function kLabel(k) {
+    return ['그대로', '↻ 90° 돌리기', '↻ 180° 돌리기', '↺ 90° 돌리기(270°)', '⇄ 좌우 뒤집기',
+      '↻ 180° + ⇄ 좌우 뒤집기', '↻ 90° + ⇄ 좌우 뒤집기', '↺ 90° + ⇄ 좌우 뒤집기'][k] || '그대로';
+  }
+
+  /* ---------------- 2. SVG 조각 그리기 ---------------- */
+  function pts(vs) { return vs.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+
+  function svgAtoms(atoms, extraCls) {
+    var list = atoms.map(atomVerts), maxx = 0, maxy = 0, minx = 1e9, miny = 1e9, t, j, p;
+    for (t = 0; t < list.length; t++) for (j = 0; j < list[t].length; j++) {
+      p = list[t][j];
+      if (p[0] > maxx) maxx = p[0]; if (p[1] > maxy) maxy = p[1];
+      if (p[0] < minx) minx = p[0]; if (p[1] < miny) miny = p[1];
+    }
+    var pad = 0.24;
+    var vb = (minx - pad) + ' ' + (miny - pad) + ' ' + (maxx - minx + 2 * pad) + ' ' + (maxy - miny + 2 * pad);
+    var inner = list.map(function (vs, idx) { return '<polygon class="ap' + (idx % 4) + '" points="' + pts(vs) + '"/>'; }).join('');
+    return '<svg class="shape-svg svg-atoms ' + (extraCls || '') + '" viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>';
+  }
+  function svgPoly(poly, cls) {
+    var xs = poly.map(function (p) { return p[0]; }), ys = poly.map(function (p) { return p[1]; });
+    var minx = Math.min.apply(null, xs), miny = Math.min.apply(null, ys);
+    var maxx = Math.max.apply(null, xs), maxy = Math.max.apply(null, ys);
+    var pad = 0.24;
+    var vb = (minx - pad) + ' ' + (miny - pad) + ' ' + (maxx - minx + 2 * pad) + ' ' + (maxy - miny + 2 * pad);
+    return '<svg class="shape-svg ' + (cls || '') + '" viewBox="' + vb + '" aria-hidden="true"><polygon points="' + pts(poly) + '"/></svg>';
+  }
+
+  /* ---------------- 3. 테마 & 탭 ---------------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+  function initTheme() {
+    /* 공개판: 기기의 다크모드 설정과 상관없이 순백(밝은 화면)으로 시작해요. 🌙 버튼으로 어둡게 바꿀 수 있어요. */
+    var t = lsGet(K.prefTheme, '');
+    if (t !== 'dark' && t !== 'light') t = 'light';
+    S.theme = t; applyTheme(t);
+  }
+  function switchTab(t) {
+    S.tab = t;
+    if (t !== 't1') clearStepAnims();
+    $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+    ['t1', 't2', 't3', 't4'].forEach(function (id) { $('#panel-' + id).hidden = (id !== t); });
+    if (t === 't1') { buildStepStage(S.step); }
+    if (t === 't2') { renderBoard(); refreshBoardUI(); fitBoard(); }
+    if (t === 't3') { renderGallery(); }
+    if (t === 't4') { if (!QZ.inited) { QZ.inited = true; quizStart(S.quizMode); } }
+    try { window.scrollTo(0, 0); } catch (e) { }
+  }
+
+  /* ---------------- 4. 작업판 (Tab 2) ---------------- */
+  var BN = 5, BC = 100;
+  var BOARD = { set: 'C', pieces: [], sel: 0, drag: null, lastEval: null };
+
+  function initialPieces(sid) {
+    var st = D.sets[sid], arr = [], t;
+    if (st.kind === 'sq') {
+      if (st.n === 2) return [{ k: 'S', i: 0, j: 0 }, { k: 'S', i: 2, j: 0 }];
+      if (st.n === 3) return [{ k: 'S', i: 0, j: 0 }, { k: 'S', i: 2, j: 0 }, { k: 'S', i: 4, j: 0 }];
+      return [{ k: 'S', i: 0, j: 0 }, { k: 'S', i: 2, j: 0 }, { k: 'S', i: 4, j: 0 }, { k: 'S', i: 2, j: 2 }];
+    }
+    for (t = 0; t < st.n; t++) arr.push({ k: 'T', i: t, j: 1, c: 0 });
+    return arr;
+  }
+  function pieceAtoms(p) { return p.k === 'S' ? ['S', p.i, p.j] : ['T', p.i, p.j, p.c]; }
+  function pieceVerts(p) { return atomVerts(pieceAtoms(p)); }
+
+  function cellConflict(a, b) {
+    if (a.i !== b.i || a.j !== b.j) return false;
+    if (a.k === 'S' || b.k === 'S') return true;
+    return COMP[a.c] !== b.c;
+  }
+  var COVERS_T = [['T', 'L'], ['T', 'R'], ['B', 'R'], ['B', 'L']];
+  function coversSide(p, side) { return p.k === 'S' ? true : COVERS_T[p.c].indexOf(side) >= 0; }
+  function piecesAdjacent(a, b) {
+    if (a.i === b.i && a.j === b.j) return (a.k === 'T' && b.k === 'T' && COMP[a.c] === b.c);
+    var di = b.i - a.i, dj = b.j - a.j;
+    if (di === 0 && dj === -1) return coversSide(a, 'T') && coversSide(b, 'B');
+    if (di === 0 && dj === 1) return coversSide(a, 'B') && coversSide(b, 'T');
+    if (di === -1 && dj === 0) return coversSide(a, 'L') && coversSide(b, 'R');
+    if (di === 1 && dj === 0) return coversSide(a, 'R') && coversSide(b, 'L');
+    return false;
+  }
+  function evaluateBoard() {
+    var ps = BOARD.pieces, x, y, bad = {};
+    for (x = 0; x < ps.length; x++) for (y = x + 1; y < ps.length; y++) {
+      if (cellConflict(ps[x], ps[y])) { bad[x] = true; bad[y] = true; }
+    }
+    for (var bk in bad) if (bad.hasOwnProperty(bk)) return { state: 'overlap', bad: bad };
+    var seen = { 0: true }, stack = [0];
+    while (stack.length) {
+      var a = stack.pop();
+      for (var b = 0; b < ps.length; b++) {
+        if (!seen[b] && piecesAdjacent(ps[a], ps[b])) { seen[b] = true; stack.push(b); }
+      }
+    }
+    var cnt = 0; for (var kk in seen) if (seen.hasOwnProperty(kk)) cnt++;
+    if (cnt < ps.length) return { state: 'apart', seen: seen };
+    var atoms = ps.map(pieceAtoms);
+    var edges = boundaryEdges(atoms);
+    return { state: 'ok', atoms: atoms, edges: edges, lkey: lkeyOf(atoms), okey: okeyOfEdges(edges) };
+  }
+
+  function classify(ev) {
+    if (ev.state !== 'ok') return { kind: ev.state };
+    var st = D.sets[BOARD.set];
+    var lIdx = st.lkeyMap[ev.lkey];
+    var oIdx = st.okeyMap[ev.okey];
+    if (lIdx === undefined || oIdx === undefined) return { kind: 'unknown' };
+    var found = S.found[st.id];
+    var group = st.outlines[oIdx];
+    var compareIdx;
+    for (var t = 0; t < group.members.length; t++) {
+      if (found[st.lines[group.members[t]].lkey]) { compareIdx = group.members[t]; break; }
+    }
+    var lineFound = !!found[st.lines[lIdx].lkey];
+    if (S.basis === 'outline') {
+      if (compareIdx === undefined) return { kind: 'new', lIdx: lIdx, oIdx: oIdx };
+      if (lineFound) return { kind: 'dup', lIdx: lIdx, oIdx: oIdx, compareIdx: compareIdx };
+      return { kind: 'dup-outline', lIdx: lIdx, oIdx: oIdx, compareIdx: compareIdx };
+    }
+    if (!lineFound) return { kind: 'new', lIdx: lIdx, oIdx: oIdx, outlineAlready: compareIdx !== undefined };
+    return { kind: 'dup', lIdx: lIdx, oIdx: oIdx, compareIdx: lIdx };
+  }
+
+  function renderBoard() {
+    var svg = $('#boardSvg');
+    var ev = evaluateBoard();
+    BOARD.lastEval = ev;
+    var h = '<rect class="cell-rect" x="0" y="0" width="500" height="500" rx="10"/>';
+    var t;
+    for (t = 1; t < BN; t++) {
+      h += '<line class="gl" x1="' + (t * BC) + '" y1="0" x2="' + (t * BC) + '" y2="500"/>';
+      h += '<line class="gl" x1="0" y1="' + (t * BC) + '" x2="500" y2="' + (t * BC) + '"/>';
+    }
+    h += '<rect class="frame" x="2" y="2" width="496" height="496" rx="10"/>';
+    var sel = BOARD.pieces[BOARD.sel];
+    if (sel) {
+      if (sel.k === 'S') h += '<rect class="sel-halo" x="' + (sel.i * BC + 4) + '" y="' + (sel.j * BC + 4) + '" width="92" height="92" rx="6"/>';
+      else h += '<polygon class="sel-halo" points="' + pts(pieceVerts(sel).map(function (p) { return [p[0] * BC, p[1] * BC]; })) + '"/>';
+    }
+    var idxs = BOARD.pieces.map(function (_, i) { return i; });
+    idxs.sort(function (a, b) { return (a === BOARD.sel ? 1 : 0) - (b === BOARD.sel ? 1 : 0); });
+    for (var z = 0; z < idxs.length; z++) {
+      var i = idxs[z], p = BOARD.pieces[i];
+      var vs = pieceVerts(p).map(function (q) { return [q[0] * BC, q[1] * BC]; });
+      var cls = 'piece-poly p' + (i % 4);
+      if (i === BOARD.sel) cls += ' is-sel';
+      if (ev.state === 'overlap' && ev.bad[i]) cls += ' is-bad';
+      h += '<polygon data-pid="' + i + '" class="' + cls + '" points="' + pts(vs) + '"/>';
+    }
+    svg.innerHTML = h;
+    return ev;
+  }
+
+  function foundCounts(st) {
+    var f = S.found[st.id], out = 0, line = 0;
+    st.outlines.forEach(function (o) { if (o.members.some(function (mi) { return f[st.lines[mi].lkey]; })) out++; });
+    st.lines.forEach(function (l) { if (f[l.lkey]) line++; });
+    return { outFound: out, lineFound: line };
+  }
+
+  function updateProgress() {
+    var st = D.sets[BOARD.set];
+    var fc = foundCounts(st);
+    var total = S.basis === 'outline' ? st.outlines.length : st.lines.length;
+    var got = S.basis === 'outline' ? fc.outFound : fc.lineFound;
+    $('#progCount').textContent = got + ' / ' + total;
+    $('#progBar').style.width = (total ? Math.round(100 * got / total) : 0) + '%';
+    $('#progLabel').textContent = st.name + ' · ' + (S.basis === 'outline' ? '겉모양 기준' : '안쪽 칼선 기준');
+    var dots = '', t;
+    for (t = 0; t < total; t++) dots += '<span class="dot' + (t < got ? ' on' : '') + '"></span>';
+    $('#progDots').innerHTML = dots;
+    var sub = '';
+    if (st.dual) {
+      sub = (S.basis === 'outline'
+        ? ('안쪽 칼선 기준으로는 ' + fc.lineFound + ' / ' + st.lines.length)
+        : ('겉모양 기준으로는 ' + fc.outFound + ' / ' + st.outlines.length)) + ' · ';
+    }
+    if (got >= total) sub += '🎉 이 기준은 모두 찾았어요!';
+    else if (st.dual && S.basis === 'outline') sub += '겉 테두리가 같으면 칼선이 달라도 1가지예요.';
+    else if (st.dual) sub += '겉모양이 같아도 안쪽 칼선이 다르면 따로 세요.';
+    else sub += '찾은 모양은 이 기기에 자동 저장돼요.';
+    $('#progSub').textContent = sub;
+  }
+
+  function refreshBoardUI() {
+    var st = D.sets[BOARD.set];
+    var ev = BOARD.lastEval || evaluateBoard();
+    var c = classify(ev);
+    var box = $('#liveStatus'), ic = $('#liveIc'), tx = $('#liveTxt');
+    box.classList.remove('new', 'dup', 'warn', 'err', 'ok');
+    if (c.kind === 'overlap') { box.classList.add('err'); ic.textContent = '⚠'; tx.innerHTML = '조각이 <b>겹쳐요</b>! 빨간 조각을 다른 칸으로 옮겨 주세요.'; }
+    else if (c.kind === 'apart') { box.classList.add('warn'); ic.textContent = '↔'; tx.innerHTML = '조각이 <b>떨어져 있어요</b>. 변과 변을 꼭 맞대어 붙여 보세요.'; }
+    else if (c.kind === 'unknown') { box.classList.add('warn'); ic.textContent = '?'; tx.innerHTML = '아직 도감에 없는 모양이에요. 다시 한 번 확인해 보세요.'; }
+    else if (c.kind === 'new') { box.classList.add('new'); ic.textContent = '✨'; tx.innerHTML = '새 모양 발견! <b>[등록하기]</b>를 눌러 도감에 저장하세요.' + (c.outlineAlready ? ' (겉모양은 같고 칼선이 달라요)' : ''); }
+    else if (c.kind === 'dup-outline') { box.classList.add('dup'); ic.textContent = '🔁'; tx.innerHTML = '이미 찾은 모양과 <b>겉모양이 같아요</b> — [등록하기]를 누르면 겹쳐서 보여 줄게요.'; }
+    else if (c.kind === 'dup') { box.classList.add('dup'); ic.textContent = '🔁'; tx.innerHTML = '이미 찾은 모양이에요 — [등록하기]를 누르면 <b>어떻게 겹치는지</b> 보여 줄게요.'; }
+    var p = BOARD.pieces[BOARD.sel];
+    if (p) {
+      $('#selName').textContent = '조각 ' + (BOARD.sel + 1) + (st.kind === 'sq' ? ' · 정사각형' : ' · 삼각형');
+      $('#selSw').style.background = 'var(--p' + (BOARD.sel % 4) + ')';
+    }
+    updateProgress();
+  }
+
+  function afterBoardChange() {
+    renderBoard();
+    refreshBoardUI();
+  }
+
+  function renderSetChips() {
+    var wrap = $('#setChips');
+    wrap.innerHTML = SES.map(function (sid) {
+      var st = D.sets[sid];
+      var total = S.basis === 'outline' ? st.outlines.length : st.lines.length;
+      var nm = (st.kind === 'sq' ? '정사각형 ' : '삼각형 ') + st.n + '조각';
+      var letter = sid.charAt(0) === 'A' ? ('A' + st.n) : sid;
+      return '<button class="chip' + (sid === BOARD.set ? ' is-on' : '') + '" data-set="' + sid + '" aria-pressed="' + (sid === BOARD.set) + '"><span class="chip-id">' + letter + '</span><span class="chip-tx">' + nm + '</span><span class="chip-n">' + total + '</span></button>';
+    }).join('');
+  }
+
+  function renderBasisUI() {
+    var st = D.sets[BOARD.set];
+    $('#basisOutline').setAttribute('aria-pressed', S.basis === 'outline' ? 'true' : 'false');
+    $('#basisLines').setAttribute('aria-pressed', S.basis === 'lines' ? 'true' : 'false');
+    $('#basisOutlineSub').textContent = st.outlines.length + '가지' + (st.dual ? ' · 1031·시험 표준' : '');
+    $('#basisLinesSub').textContent = st.lines.length + '가지' + (st.dual ? ' · 이음선 구분' : '');
+    var note = $('#basisNote');
+    if (st.dual) {
+      note.innerHTML = (st.id === 'C')
+        ? '🔥 1031 정답은 <b>겉모양 기준 4가지</b>! 칼선 5가지 중 겉모양이 같은 사다리꼴 짝 1쌍이 합쳐져 4가지가 돼요.'
+        : '칼선 21가지 중 겉모양이 같은 짝 7쌍이 합쳐져 <b>겉모양 14가지</b>가 돼요.';
+    } else if (st.kind === 'tri') {
+      note.textContent = '삼각형 2조각은 겉모양 기준과 칼선 기준이 둘 다 3가지로 같아요.';
+    } else {
+      note.textContent = '정사각형 조각은 안쪽 칼선이 없어서 두 기준의 답이 같아요.';
+    }
+  }
+
+  function setBoardSet(sid) {
+    BOARD.set = sid;
+    BOARD.pieces = initialPieces(sid);
+    BOARD.sel = 0;
+    lsSet(K.prefSet, sid);
+    renderSetChips();
+    renderBasisUI();
+    afterBoardChange();
+  }
+  function setBasis(b) {
+    S.basis = b;
+    lsSet(K.prefBasis, b);
+    renderSetChips();
+    renderBasisUI();
+    refreshBoardUI();
+  }
+
+  /* 태블릿 가로: 보드가 화면 아래로 잘리지 않도록 보드 최대 너비(--board-fit)를 지금 화면 높이에 맞춘다. */
+  function fitBoard() {
+    var wrap = document.querySelector('.board-wrap');
+    if (!wrap || S.tab !== 't2') return;
+    wrap.style.removeProperty('--board-fit');
+    if (window.innerWidth < 760) return;
+    var top = wrap.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var avail = Math.floor(window.innerHeight - top - 8);
+    if (avail < 220) avail = 220;
+    wrap.style.setProperty('--board-fit', avail + 'px');
+  }
+
+  function boardPoint(e) {
+    var svg = $('#boardSvg'), r = svg.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * 500 / r.width, y: (e.clientY - r.top) * 500 / r.height };
+  }
+  function onBoardDown(e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-pid]') : null;
+    if (!t) return;
+    var pid = Number(t.getAttribute('data-pid'));
+    BOARD.sel = pid;
+    var p = BOARD.pieces[pid], pt = boardPoint(e);
+    BOARD.drag = { pid: pid, offX: pt.x - p.i * BC, offY: pt.y - p.j * BC, moved: false };
+    try { $('#boardSvg').setPointerCapture(e.pointerId); } catch (err) { }
+    if (e.preventDefault) e.preventDefault();
+    afterBoardChange();
+  }
+  function onBoardMove(e) {
+    var d = BOARD.drag; if (!d) return;
+    var pt = boardPoint(e), p = BOARD.pieces[d.pid];
+    var ni = Math.round((pt.x - d.offX) / BC), nj = Math.round((pt.y - d.offY) / BC);
+    ni = Math.max(0, Math.min(BN - 1, ni)); nj = Math.max(0, Math.min(BN - 1, nj));
+    if (ni !== p.i || nj !== p.j) { p.i = ni; p.j = nj; d.moved = true; afterBoardChange(); }
+  }
+  function onBoardUp(e) {
+    if (!BOARD.drag) return;
+    BOARD.drag = null;
+    try { $('#boardSvg').releasePointerCapture(e.pointerId); } catch (err) { }
+    afterBoardChange();
+  }
+
+  function moveSel(dx, dy) {
+    var p = BOARD.pieces[BOARD.sel]; if (!p) return;
+    var ni = p.i + dx, nj = p.j + dy;
+    if (ni < 0 || nj < 0 || ni >= BN || nj >= BN) return;
+    p.i = ni; p.j = nj;
+    afterBoardChange();
+  }
+  function rotateSel() {
+    var p = BOARD.pieces[BOARD.sel]; if (!p) return;
+    if (p.k === 'S') { flashStatus('정사각형 조각은 돌려도 모양이 그대로예요!', 'ok'); return; }
+    p.c = (p.c + 1) % 4;
+    afterBoardChange();
+  }
+  function flipSel() {
+    var p = BOARD.pieces[BOARD.sel]; if (!p) return;
+    if (p.k === 'S') { flashStatus('정사각형 조각은 뒤집어도 그대로예요!', 'ok'); return; }
+    p.c = [1, 0, 3, 2][p.c];
+    afterBoardChange();
+  }
+  function flashStatus(msg, cls) {
+    var box = $('#liveStatus');
+    box.classList.remove('new', 'dup', 'warn', 'err', 'ok');
+    box.classList.add(cls || 'ok');
+    $('#liveIc').textContent = '💡';
+    $('#liveTxt').innerHTML = msg;
+  }
+
+  function addFound(st, lIdx) {
+    var lk = st.lines[lIdx].lkey;
+    if (!S.found[st.id][lk]) {
+      S.found[st.id][lk] = true;
+      lsSet(K.found(st.id, lIdx), '1');
+    }
+  }
+
+  function registerShape() {
+    var ev = BOARD.lastEval || evaluateBoard();
+    var c = classify(ev);
+    if (c.kind === 'overlap' || c.kind === 'apart') {
+      var box = $('#liveStatus');
+      if (box.animate) {
+        try { box.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 280 }); } catch (e) { }
+      }
+      return;
+    }
+    var st = D.sets[BOARD.set];
+    if (c.kind === 'new') {
+      addFound(st, c.lIdx);
+      renderBoard();
+      refreshBoardUI();
+      showNewFound(c);
+      return;
+    }
+    if (c.kind === 'dup' || c.kind === 'dup-outline') {
+      var isNewLine = !S.found[st.id][st.lines[c.lIdx].lkey];
+      if (isNewLine) addFound(st, c.lIdx);
+      renderBoard();
+      refreshBoardUI();
+      openDupModal(c, isNewLine);
+      return;
+    }
+    renderBoard();
+    refreshBoardUI();
+  }
+
+  function showNewFound(c) {
+    var st = D.sets[BOARD.set];
+    var fc = foundCounts(st);
+    var total = S.basis === 'outline' ? st.outlines.length : st.lines.length;
+    var got = S.basis === 'outline' ? fc.outFound : fc.lineFound;
+    var box = $('#liveStatus');
+    box.classList.remove('warn', 'err', 'dup', 'ok');
+    box.classList.add('ok');
+    $('#liveIc').textContent = '🎉';
+    var msg = '새 모양 찾았어요! <b>(' + got + ' / ' + total + ')</b>';
+    if (c.kind === 'new' && c.outlineAlready) msg = '새 칼선 모양 찾았어요! <b>(' + got + ' / ' + total + ')</b> 겉모양은 같고 안쪽 칼선이 달라요.';
+    if (got >= total) msg += ' — 이 기준 도감 완성! 🏆';
+    $('#liveTxt').innerHTML = msg;
+    if (box.animate) {
+      try { box.animate([{ transform: 'scale(.97)' }, { transform: 'scale(1.015)' }, { transform: 'scale(1)' }], { duration: 420 }); } catch (e) { }
+    }
+  }
+
+  /* ---------------- 5. 모션 오버레이 엔진 ---------------- */
+  var MM = { raf: 0, timer: 0, timer2: 0 };
+
+  function overlayBounds(shapes) {
+    var maxx = 0, maxy = 0, t, j;
+    for (t = 0; t < shapes.length; t++) for (j = 0; j < shapes[t].length; j++) {
+      if (shapes[t][j][0] > maxx) maxx = shapes[t][j][0];
+      if (shapes[t][j][1] > maxy) maxy = shapes[t][j][1];
+    }
+    return { w: maxx, h: maxy };
+  }
+
+  function playOverlay(svgEl, opt) {
+    cancelAnimationFrame(MM.raf); clearTimeout(MM.timer); clearTimeout(MM.timer2);
+    svgEl.removeAttribute('data-done');
+    var W = 600, H = 320;
+    var tShapes = opt.targetAtoms ? opt.targetAtoms.map(atomVerts) : [opt.targetPoly];
+    var sShapes = opt.sourceAtoms ? opt.sourceAtoms.map(atomVerts) : [opt.sourcePoly];
+    var tb = overlayBounds(tShapes), sb = overlayBounds(sShapes);
+    var s = Math.min(212 / Math.max(tb.w, sb.w, 1), 200 / Math.max(tb.h, sb.h, 1), 90);
+    var ct = [tb.w / 2, tb.h / 2], cs = [sb.w / 2, sb.h / 2];
+    var tx = 186, ty = H / 2 - 6;
+    var sxSlot = 418;
+    var sep = (sxSlot - tx) / s;
+    var ox = tx - s * ct[0], oy = ty - s * ct[1];
+    var h = '<g transform="translate(' + ox + ',' + oy + ') scale(' + s + ')">';
+    h += '<g class="mm-target">';
+    for (var t = 0; t < tShapes.length; t++) h += '<polygon class="mm-t" points="' + pts(tShapes[t]) + '"/>';
+    if (opt.targetPoly) h += '<polygon class="mm-outline" points="' + pts(opt.targetPoly) + '"/>';
+    h += '</g>';
+    h += '<g id="mmSrcG" class="mm-source">';
+    for (var u = 0; u < sShapes.length; u++) h += '<polygon class="mm-s" points="' + pts(sShapes[u]) + '"/>';
+    h += '</g></g>';
+    h += '<text class="slot-label" x="' + tx + '" y="' + (H - 14) + '" text-anchor="middle">' + (opt.labelA || '내가 만든 모양') + '</text>';
+    h += '<text class="slot-label" id="mmSrcLab" x="' + sxSlot + '" y="' + (H - 14) + '" text-anchor="middle">' + (opt.labelB || '이미 찾은 모양') + '</text>';
+    h += '<g id="mmStamp"></g>';
+    svgEl.innerHTML = h;
+    var srcG = svgEl.querySelector('#mmSrcG');
+    var stampG = svgEl.querySelector('#mmStamp');
+    var lab = svgEl.querySelector('#mmSrcLab');
+    var chipsEl = opt.chipsEl || null;
+
+    function apply(theta, fx, px, py) {
+      srcG.setAttribute('transform', 'translate(' + px + ' ' + py + ') rotate(' + theta + ') scale(' + fx + ' 1) translate(' + (-cs[0]) + ' ' + (-cs[1]) + ')');
+    }
+
+    if (opt.kind === 'try') { runTry(); return; }
+
+    var dk = decompose(opt.k || 0);
+    var thetaT = dk.theta === 270 ? -90 : dk.theta;
+    var segs = [];
+    if (thetaT !== 0) segs.push({ key: 'rot', dur: 560, label: (thetaT > 0 ? '↻ ' : '↺ ') + Math.abs(thetaT) + '° 돌리기' });
+    if (dk.flip) segs.push({ key: 'flip', dur: 460, label: '⇄ 뒤집기' });
+    segs.push({ key: 'move', dur: 640, label: '겹치기' });
+    segs.push({ key: 'hold', dur: 900, label: '✓ 겹침!' });
+    if (chipsEl) chipsEl.innerHTML = segs.map(function (sg) { return '<span class="mm-step" data-key="' + sg.key + '">' + sg.label + '</span>'; }).join('');
+    var total = 0, segStarts = [], a;
+    for (a = 0; a < segs.length; a++) { segStarts.push(total); total += segs[a].dur; }
+    var t0 = performance.now(), lastPhase = -1;
+    function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+    apply(0, 1, ct[0] + sep, ct[1]);
+    function frame(now) {
+      var el = Math.min(total, now - t0), cur = segs.length - 1, theta = 0, fx = 1, m = 0, i, p, pe;
+      for (i = 0; i < segs.length; i++) {
+        if (el < segStarts[i] + segs[i].dur) { cur = i; break; }
+      }
+      for (i = 0; i < segs.length; i++) {
+        p = Math.max(0, Math.min(1, (el - segStarts[i]) / segs[i].dur));
+        pe = ease(p);
+        if (segs[i].key === 'rot') theta = thetaT * pe;
+        else if (segs[i].key === 'flip') fx = 1 - 2 * pe;
+        else if (segs[i].key === 'move') m = pe;
+      }
+      apply(theta, fx, ct[0] + sep * (1 - m), ct[1]);
+      if (cur !== lastPhase) {
+        lastPhase = cur;
+        if (chipsEl) {
+          Array.prototype.forEach.call(chipsEl.children, function (c, ci) {
+            c.classList.toggle('is-on', ci === cur);
+            c.classList.toggle('is-done', ci < cur);
+          });
+        }
+        if (opt.onPhase) opt.onPhase(segs[cur].key, cur);
+      }
+      if (el < total) { MM.raf = requestAnimationFrame(frame); }
+      else {
+        stampG.innerHTML = '<text class="tick-ok" x="' + tx + '" y="' + (ty - 112) + '" text-anchor="middle">✓ 완전히 겹쳐요!</text>';
+        lab.textContent = '겹쳤어요!';
+        if (chipsEl) {
+          Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.remove('is-on'); c.classList.add('is-done'); });
+        }
+        svgEl.setAttribute('data-done', '1');
+        if (opt.onPhase) opt.onPhase('done', segs.length);
+        if (opt.onDone) opt.onDone();
+      }
+    }
+    MM.raf = requestAnimationFrame(frame);
+
+    function runTry() {
+      if (chipsEl) chipsEl.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(function (_, i) { return '<span class="mm-step" data-key="try' + i + '">' + (i + 1) + ' ✗</span>'; }).join('');
+      var step = -1;
+      function applyK(k) {
+        var dkk = decompose(k);
+        apply(dkk.theta === 270 ? -90 : dkk.theta, dkk.flip ? -1 : 1, ct[0], ct[1]);
+      }
+      apply(0, 1, ct[0] + sep, ct[1]);
+      if (lab) lab.textContent = opt.labelB || '이미 찾은 모양';
+      MM.timer = setTimeout(next, 420);
+      function next() {
+        step++;
+        if (step < 8) {
+          applyK(step);
+          if (chipsEl) {
+            Array.prototype.forEach.call(chipsEl.children, function (c, ci) {
+              c.classList.toggle('is-on', ci === step);
+              c.classList.toggle('is-done', ci < step);
+            });
+          }
+          stampG.innerHTML = '<text class="tick" x="' + (tx + 112) + '" y="' + (ty - 92) + '">✗</text>';
+          if (opt.onPhase) opt.onPhase('try', step);
+          MM.timer = setTimeout(next, 430);
+        } else {
+          applyK(7);
+          stampG.innerHTML = '<text class="tick" x="' + (tx + 112) + '" y="' + (ty - 92) + '">✗</text>' +
+            '<text class="slot-label" x="' + tx + '" y="' + (ty - 112) + '" text-anchor="middle" style="fill:var(--bad-ink);font-weight:900;font-size:19px">8가지 모두 안 겹쳐요 — 다른 모양!</text>';
+          if (lab) lab.textContent = '다른 모양';
+          if (chipsEl) Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.remove('is-on'); c.classList.add('is-done'); });
+          svgEl.setAttribute('data-done', '1');
+          if (opt.onPhase) opt.onPhase('done', 8);
+          if (opt.onDone) opt.onDone();
+        }
+      }
+    }
+  }
+
+  /* ---------------- 6. 모션 모달 (중복 안내) ---------------- */
+  function openMotionModal(opt) {
+    $('#mmBadge').textContent = opt.badge || '이미 찾은 모양';
+    $('#mmBadge').className = 'mm-badge ' + (opt.badgeCls || '');
+    $('#mmTitle').textContent = opt.title || '';
+    $('#mmMsg').innerHTML = opt.msg || '';
+    $('#mmLegend').innerHTML = '<span class="lg lg-a"><i></i>' + (opt.legendA || '내가 만든 모양') + '</span><span class="lg lg-b"><i></i>' + (opt.legendB || '이미 찾은 모양') + '</span>';
+    $('#motionModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    MM.timer2 = setTimeout(function () {
+      playOverlay($('#mmSvg'), {
+        kind: opt.kind, k: opt.k, targetAtoms: opt.targetAtoms, sourceAtoms: opt.sourceAtoms,
+        targetPoly: opt.targetPoly, sourcePoly: opt.sourcePoly,
+        labelA: opt.legendA || '내가 만든 모양', labelB: opt.legendB || '이미 찾은 모양',
+        chipsEl: $('#mmSteps')
+      });
+    }, 70);
+  }
+  function closeMotionModal() {
+    cancelAnimationFrame(MM.raf); clearTimeout(MM.timer); clearTimeout(MM.timer2);
+    $('#motionModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function openDupModal(c, isNewLine) {
+    var st = D.sets[BOARD.set];
+    var userLine = st.lines[c.lIdx];
+    var cmpLine = st.lines[c.compareIdx];
+    var k = findMap(userLine.edges, cmpLine.edges);
+    if (k < 0) k = 0;
+    var cmpNo = (S.basis === 'outline' ? cmpLine.outline : cmpLine.idx) + 1;
+    var title, msg, badge, badgeCls;
+    if (c.kind === 'dup-outline') {
+      badge = '같은 겉모양'; badgeCls = '';
+      title = '겉모양은 똑같아요!';
+      msg = '겉 테두리는 이미 찾은 <b>' + cmpNo + '번 모양</b>과 꼭 같아요' + (k !== 0 ? ' (' + kLabel(k) + ' 하면 딱 겹쳐요)' : '') +
+        '. <b>안쪽 칼선만 달라요.</b> 겉모양 기준에서는 1가지, 안쪽 칼선 기준으로 세면 새로운 모양이에요!' +
+        (isNewLine ? ' → 칼선 기준 도감에 추가했어요.' : '');
+    } else if (k === 0) {
+      badge = '이미 찾은 모양'; badgeCls = '';
+      title = '완전히 똑같은 모양이에요!';
+      msg = '이미 찾은 <b>' + cmpNo + '번 모양</b>과 같은 자리에 그대로 겹쳐요. 같은 모양은 몇 번 만들어도 <b>1가지</b>로만 세요.';
+    } else {
+      badge = '이미 찾은 모양'; badgeCls = '';
+      title = '회전·뒤집으면 같은 모양!';
+      msg = '이미 찾은 <b>' + cmpNo + '번 모양</b>을 <b>' + kLabel(k) + '</b> → 내 모양과 완전히 겹쳐요! 그래서 <b>1가지</b>예요.';
+    }
+    openMotionModal({
+      badge: badge, badgeCls: badgeCls, title: title, msg: msg,
+      kind: 'overlap', k: k,
+      targetAtoms: userLine.atoms, sourceAtoms: cmpLine.atoms, targetPoly: userLine.lpoly || userLine.poly,
+      legendA: '내가 만든 모양', legendB: '이미 찾은 모양'
+    });
+  }
+
+  /* ---------------- 7. Tab 1 : 4단계 비법 모션 ---------------- */
+  var stepTimer = null, stepInterval = null, stepRaf = 0;
+  function clearStepAnims() {
+    clearTimeout(stepTimer); clearInterval(stepInterval); cancelAnimationFrame(stepRaf);
+    stepTimer = null; stepInterval = null; stepRaf = 0;
+  }
+
+  var STEP_META = {
+    1: {
+      tag: '1단계', title: '기준 조각을 딱 고정!',
+      explain: '<h3>1단계 — 기준 조각 고정</h3>' +
+        '<p>조각 하나를 딱 정해 바닥에 고정해요. 나머지 조각은 그 조각의 <b>빈 변</b>에만 차례로 붙여요. 기준이 흔들리면 같은 모양을 여러 번 세게 돼요.</p>' +
+        '<div class="kv">' +
+        '<div class="kv-item"><span class="knum">1</span><span>제일 먼저 놓은 조각은 움직이지 않게 <b>고정</b>해요.</span></div>' +
+        '<div class="kv-item"><span class="knum">2</span><span>기준 조각의 변(길이 1)과 빗변(길이 √2)을 눈으로 짚어요.</span></div>' +
+        '<div class="kv-item"><span class="knum">3</span><span>새 조각은 빈 변에 <b>완전히 맞닿게</b>만 붙여요.</span></div>' +
+        '</div>' +
+        '<div class="hint-pill">💡 조각 1개를 “출발점”으로 생각하고, 2·3번 조각을 차례로 붙여요!</div>'
+    },
+    2: {
+      tag: '2단계', title: '변과 꼭짓점을 빠짐없이 스캔',
+      explain: '<h3>2단계 — 변·꼭짓점 스캔</h3>' +
+        '<p>만든 모양의 테두리를 시계 방향으로 한 바퀴 돌며 <b>변마다</b> 새 조각을 붙여 봐요. 꼭짓점도 하나씩 확인하면 빠뜨릴 일이 없어요.</p>' +
+        '<div class="kv">' +
+        '<div class="kv-item"><span class="knum">1</span><span>변의 길이는 딱 두 가지: <b>1</b>(직각을 낀 변)과 <b>√2</b>(빗변).</span></div>' +
+        '<div class="kv-item"><span class="knum">2</span><span>변이 1인 곳에는 변이 1인 조각만, 빗변 √2인 곳에는 빗변이 √2인 조각만 붙어요.</span></div>' +
+        '<div class="kv-item"><span class="knum">3</span><span>한 바퀴 다 돌았으면 처음 모양과 겹치지 않는지도 확인!</span></div>' +
+        '</div>' +
+        '<div class="hint-pill">💡 “이 변에는 뭐가 붙지?”를 변마다 물어보는 게 비법이에요.</div>'
+    },
+    3: {
+      tag: '3단계', title: '회전·뒤집기로 중복 빼기',
+      explain: '<h3>3단계 — 회전·뒤집기로 중복 빼기</h3>' +
+        '<p>새로 만든 모양이 이미 찾은 모양과 같을 수 있어요. 90°씩 돌려 보고, 뒤집어 본 뒤, <b>이미 찾은 모양과 겹치면 하나로</b> 세요.</p>' +
+        '<div class="kv">' +
+        '<div class="kv-item"><span class="knum">1</span><span>돌리기 4가지(0°·90°·180°·270°) + 뒤집기 4가지 = 모두 <b>8가지</b> 방법.</span></div>' +
+        '<div class="kv-item"><span class="knum">2</span><span>8가지 중 <b>하나라도</b> 겹치면 같은 모양이에요.</span></div>' +
+        '<div class="kv-item"><span class="knum">3</span><span>8가지 모두 안 겹치면 정말 새로운 모양!</span></div>' +
+        '</div>' +
+        '<div class="hint-pill">💡 위의 두 버튼으로 “겹치는 짝”과 “안 겹치는 짝”을 직접 돌려 보세요.</div>'
+    },
+    4: {
+      tag: '4단계', title: '겉모양 vs 안쪽 칼선 확인',
+      explain: '<h3>4단계 — 겉모양 vs 안쪽 칼선</h3>' +
+        '<p>같은 겉모양인데 <b>안쪽 칼선(조각 이음선)</b>이 다른 경우가 있어요. 1031과 시험 문제는 보통 <b>겉 테두리 모양</b>만 보고 세요.</p>' +
+        '<div class="kv">' +
+        '<div class="kv-item"><span class="knum">1</span><span>겉모양 기준: 돌리거나 뒤집어 테두리가 같으면 1가지 → <b>직각이등변삼각형 3조각 = 4가지</b> (1031 정답)</span></div>' +
+        '<div class="kv-item"><span class="knum">2</span><span>안쪽 칼선 기준: 조각을 붙인 선까지 다르면 따로 셈 → <b>5가지</b></span></div>' +
+        '<div class="kv-item"><span class="knum">3</span><span>4조각은 겉모양 <b>14가지</b>, 칼선까지 세면 <b>21가지</b>!</span></div>' +
+        '</div>' +
+        '<button class="link-btn" id="toBoardC">🧩 작업판에서 직접 붙여 보기 →</button>'
+    }
+  };
+
+  function gotoStep(n) {
+    S.step = Math.max(1, Math.min(4, n));
+    $$('.step-btn').forEach(function (b) {
+      var sn = Number(b.dataset.step);
+      b.classList.toggle('is-on', sn === S.step);
+      b.setAttribute('aria-selected', sn === S.step ? 'true' : 'false');
+    });
+    var meta = STEP_META[S.step];
+    $('#stepTag').textContent = meta.tag;
+    $('#stepTitle').textContent = meta.title;
+    $('#stepCap').innerHTML = '';
+    $('#stepExplain').innerHTML = meta.explain;
+    $('#stepPrev').disabled = (S.step === 1);
+    $('#stepNext').textContent = (S.step === 4) ? '작업판에서 해보기 →' : '다음 단계 →';
+    $('#stepReplay').hidden = (S.step === 4);
+    $('#stepReplay').parentElement.classList.toggle('no-replay', S.step === 4);
+    var link = $('#toBoardC');
+    if (link) link.addEventListener('click', function () { setBoardSet('C'); switchTab('t2'); });
+    buildStepStage(S.step);
+  }
+
+  function buildStepStage(n) {
+    clearStepAnims();
+    cancelAnimationFrame(MM.raf); clearTimeout(MM.timer);
+    var stage = $('#stepStage');
+    if (n === 1) {
+      stage.innerHTML = '<svg id="s1svg" viewBox="0 0 600 340" style="width:100%;display:block" aria-hidden="true"></svg>';
+      playStep1();
+    } else if (n === 2) {
+      stage.innerHTML = '<svg id="s2svg" viewBox="0 0 600 340" style="width:100%;display:block" aria-hidden="true"></svg>';
+      playStep2();
+    } else if (n === 3) {
+      stage.innerHTML = '<div style="width:100%;display:flex;flex-direction:column;align-items:center">' +
+        '<svg id="s3svg" class="mm-svg" viewBox="0 0 600 320" style="width:100%;display:block" aria-hidden="true"></svg>' +
+        '<div class="row2" style="width:100%;max-width:540px;padding:0 10px 10px">' +
+        '<button class="btn ghost sm" id="s3Same">겹치는 짝 겹쳐 보기</button>' +
+        '<button class="btn ghost sm" id="s3Diff">안 겹치는 짝 돌려 보기</button>' +
+        '</div></div>';
+      $('#s3Same').addEventListener('click', function () {
+        $('#s3Same').classList.add('primary'); $('#s3Same').classList.remove('ghost');
+        $('#s3Diff').classList.remove('primary'); $('#s3Diff').classList.add('ghost');
+        playStep3('same');
+      });
+      $('#s3Diff').addEventListener('click', function () {
+        $('#s3Diff').classList.add('primary'); $('#s3Diff').classList.remove('ghost');
+        $('#s3Same').classList.remove('primary'); $('#s3Same').classList.add('ghost');
+        playStep3('diff');
+      });
+      $('#s3Same').classList.add('primary'); $('#s3Same').classList.remove('ghost');
+      playStep3('same');
+    } else {
+      buildStep4();
+    }
+  }
+
+  /* --- Step 1 --- */
+  function playStep1() {
+    clearStepAnims();
+    var svg = $('#s1svg');
+    var C = 88, ox = 124, oy = 40;
+    var pieces = [
+      { start: [1, 1, 0], end: [1, 1, 0], cls: 'c0', id: 's1a' },
+      { start: [3, 0, 0], end: [1, 0, 3], cls: 'c1', id: 's1b' },
+      { start: [2, 2, 0], end: [1, 0, 1], cls: 'c2', id: 's1c' }
+    ];
+    var h = '<g transform="translate(' + ox + ',' + oy + ') scale(' + C + ')">';
+    var i, j;
+    for (i = 0; i <= 4; i++) h += '<line class="grid-line" vector-effect="non-scaling-stroke" x1="' + i + '" y1="0" x2="' + i + '" y2="3"/>';
+    for (j = 0; j <= 3; j++) h += '<line class="grid-line" vector-effect="non-scaling-stroke" x1="0" y1="' + j + '" x2="4" y2="' + j + '"/>';
+    pieces.forEach(function (p) {
+      var vs = TRI_VERTS[p.start[2]].map(function (q) { return [p.start[0] + q[0], p.start[1] + q[1]]; });
+      h += '<g id="' + p.id + '" class="piece-g ' + p.cls + '"><polygon points="' + pts(vs) + '"/></g>';
+    });
+    h += '</g>';
+    h += '<g id="s1pin" class="pin-g" transform="translate(' + (ox + 1 * C - 18) + ',' + (oy + 2 * C + 14) + ')"><rect x="0" y="0" width="124" height="36" rx="18" stroke-width="2"/><text x="62" y="25" text-anchor="middle">기준 ① 고정</text></g>';
+    svg.innerHTML = h;
+
+    var gB = svg.querySelector('#s1b'), gC = svg.querySelector('#s1c');
+    function setG(el, start, end, p) {
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      var ang = ((end[2] - start[2] + 4) % 4) * 90;
+      var cx = start[0] + 0.5 + (end[0] - start[0]) * e;
+      var cy = start[1] + 0.5 + (end[1] - start[1]) * e;
+      el.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') rotate(' + (ang * e) + ') translate(' + (-(start[0] + 0.5)) + ' ' + (-(start[1] + 0.5)) + ')');
+    }
+    setG(gB, pieces[1].start, pieces[1].end, 0);
+    setG(gC, pieces[2].start, pieces[2].end, 0);
+    var t0 = performance.now();
+    var T_B0 = 500, T_B1 = 1300, T_C0 = 1400, T_C1 = 2200, T_END = 2600;
+    var cap = $('#stepCap');
+    function frame(now) {
+      var t = now - t0;
+      var pB = Math.max(0, Math.min(1, (t - T_B0) / (T_B1 - T_B0)));
+      var pC = Math.max(0, Math.min(1, (t - T_C0) / (T_C1 - T_C0)));
+      setG(gB, pieces[1].start, pieces[1].end, pB);
+      setG(gC, pieces[2].start, pieces[2].end, pC);
+      if (t < T_B0) cap.innerHTML = '① 제일 처음 조각을 딱 고정! <b>기준 조각</b>은 움직이지 않아요.';
+      else if (t < T_C0) cap.innerHTML = '② 두 번째 조각을 기준 조각의 <b>빈 변</b>에 착!';
+      else if (t < T_END) cap.innerHTML = '③ 세 번째 조각도 빈 변에 착! — 세 조각이 하나로 합쳐지고 있어요.';
+      else {
+        cap.innerHTML = '✅ 완성! <b>기준 ① → ② → ③</b> 순서로 붙이면 빠뜨리지 않아요.';
+        svg.setAttribute('data-done', '1');
+        return;
+      }
+      stepRaf = requestAnimationFrame(frame);
+    }
+    stepRaf = requestAnimationFrame(frame);
+  }
+
+  /* --- Step 2 --- */
+  function playStep2() {
+    clearStepAnims();
+    var svg = $('#s2svg');
+    var line = D.sets.C.lines[0];
+    var poly = line.poly;
+    var C = 84, ox = 250, oy = 100;
+    var P = poly.map(function (p) { return [ox + p[0] * C, oy + p[1] * C]; });
+    var n = P.length;
+    var edges = [], cum = [0], totalLen = 0, t;
+    for (t = 0; t < n; t++) {
+      var a = P[t], b = P[(t + 1) % n];
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      var len = Math.sqrt(dx * dx + dy * dy);
+      var units = len / C;
+      edges.push({ a: a, b: b, len: len, units: units, lab: (Math.abs(units - 1) < 0.01 ? '1' : '√2') });
+      totalLen += len; cum.push(totalLen);
+    }
+    // 무게중심 (라벨 바깥쪽 방향)
+    var gx = 0, gy = 0;
+    P.forEach(function (p) { gx += p[0]; gy += p[1]; });
+    gx /= n; gy /= n;
+
+    var h = '<g transform="translate(' + ox + ',' + oy + ') scale(' + C + ')">';
+    line.atoms.forEach(function (a, idx) {
+      h += '<g class="piece-g c' + idx + '"><polygon points="' + pts(atomVerts(a)) + '"/></g>';
+    });
+    h += '</g>';
+    for (t = 0; t < n; t++) {
+      h += '<line class="scan-edge" id="s2e' + t + '" x1="' + edges[t].a[0] + '" y1="' + edges[t].a[1] + '" x2="' + edges[t].b[0] + '" y2="' + edges[t].b[1] + '"/>';
+    }
+    for (t = 0; t < n; t++) {
+      var mx = (edges[t].a[0] + edges[t].b[0]) / 2, my = (edges[t].a[1] + edges[t].b[1]) / 2;
+      var vx = mx - gx, vy = my - gy, vl = Math.sqrt(vx * vx + vy * vy) || 1;
+      vx /= vl; vy /= vl;
+      var isHyp = edges[t].lab === '√2';
+      var lx = mx + vx * (isHyp ? 52 : 40), ly = my + vy * 46 + 7;
+      h += '<text class="len-label" id="s2l' + t + '" x="' + lx + '" y="' + ly + '" text-anchor="middle">' + (isHyp ? '√2' : '1') + '</text>';
+      var px = mx + vx * 74, py = my + vy * 74 + 9;
+      h += '<text class="plus-mark" id="s2p' + t + '" x="' + px + '" y="' + py + '" text-anchor="middle">+</text>';
+    }
+    for (t = 0; t < n; t++) {
+      h += '<circle class="vtx" id="s2v' + t + '" cx="' + P[t][0] + '" cy="' + P[t][1] + '" r="9"/>';
+    }
+    h += '<circle class="scan-dot" id="s2dot" cx="' + P[0][0] + '" cy="' + P[0][1] + '" r="11"/>';
+    // 안내 텍스트
+    h += '<text class="svg-label-sm" x="592" y="30" text-anchor="end">시계 방향으로 한 바퀴!</text>';
+    h += '<text class="svg-label-sm" id="s2cnt" x="592" y="60" text-anchor="end">꼭짓점 0 / ' + n + '</text>';
+    svg.innerHTML = h;
+
+    var dot = svg.querySelector('#s2dot');
+    var cnt = svg.querySelector('#s2cnt');
+    var cap = $('#stepCap');
+    var LAP = 3200, PLUS_T = 3200, END_T = 4400;
+    var t0 = performance.now(), litEdge = -1;
+    function frame(now) {
+      var t = now - t0;
+      var d = Math.min(t, LAP) / LAP * totalLen;
+      var ei = 0;
+      while (ei < n - 1 && d >= cum[ei + 1]) ei++;
+      var f = (d - cum[ei]) / edges[ei].len;
+      f = Math.max(0, Math.min(1, f));
+      var px = edges[ei].a[0] + (edges[ei].b[0] - edges[ei].a[0]) * f;
+      var py = edges[ei].a[1] + (edges[ei].b[1] - edges[ei].a[1]) * f;
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+      // lit edges & vertices & labels
+      for (var i = 0; i < n; i++) {
+        var on = (i < ei) || (i === ei && t >= LAP);
+        var e = svg.querySelector('#s2e' + i), l = svg.querySelector('#s2l' + i), v = svg.querySelector('#s2v' + i);
+        e.classList.toggle('lit', on);
+        l.classList.toggle('lit', i < ei || (i === ei && f > 0.35));
+        v.classList.toggle('lit', i <= ei);
+      }
+      var vcount = Math.min(n, ei + 1);
+      cnt.textContent = '꼭짓점 ' + vcount + ' / ' + n;
+      if (t < LAP) {
+        cap.innerHTML = '변 ' + (ei + 1) + ' — 길이 <b>' + edges[ei].lab + '</b>' + (edges[ei].lab === '√2' ? ' (빗변)' : ' (직각을 낀 변)') + ' · 이 변에 붙일 수 있는 조각은?';
+      } else if (t < END_T) {
+        for (var q = 0; q < n; q++) {
+          var show = (t - PLUS_T) > q * 220;
+          svg.querySelector('#s2p' + q).classList.toggle('lit', show);
+        }
+        cap.innerHTML = '한 바퀴 완료! <b>빈 변 ' + n + '곳</b>마다 새 조각을 하나씩 붙여 봐요.';
+      } else {
+        for (var r = 0; r < n; r++) svg.querySelector('#s2p' + r).classList.add('lit');
+        cap.innerHTML = '✅ 꼭짓점 <b>' + n + '개</b> · 변 <b>' + n + '개</b> — 모두 확인했어요!';
+        svg.setAttribute('data-done', '1');
+        return;
+      }
+      stepRaf = requestAnimationFrame(frame);
+    }
+    stepRaf = requestAnimationFrame(frame);
+  }
+
+  /* --- Step 3 --- */
+  function playStep3(kind) {
+    clearStepAnims();
+    var st = D.sets.C;
+    var target = st.lines[0];
+    var source = (kind === 'same') ? st.lines[1] : st.lines[2];
+    var k = (kind === 'same') ? 4 : 0;
+    var cap = $('#stepCap');
+    playOverlay($('#s3svg'), {
+      kind: (kind === 'same') ? 'overlap' : 'try',
+      k: k, targetAtoms: target.atoms, sourceAtoms: source.atoms, targetPoly: target.lpoly || target.poly,
+      labelA: '이미 찾은 모양 ①', labelB: (kind === 'same') ? '새로 만든 모양 ②' : '다른 모양 ③',
+      onPhase: function (key, step) {
+        if (!cap) return;
+        if (kind === 'same') {
+          if (key === 'rot') cap.innerHTML = '같은 모양을 돌려 보는 중…';
+          else if (key === 'flip') cap.innerHTML = '⇄ 좌우로 뒤집는 중… <b>앗, 내 모양에 딱 맞네!</b>';
+          else if (key === 'move') cap.innerHTML = '겹쳐 보기 → 테두리가 <b>완전히 같아요!</b>';
+          else if (key === 'hold' || key === 'done') cap.innerHTML = '정답: <b>같은 모양!</b> 돌리거나 뒤집어 겹치면 <b>1가지</b>로 세요.';
+        } else {
+          if (key === 'try') cap.innerHTML = '돌리기·뒤집기 <b>' + (step + 1) + ' / 8</b> — 아직 안 겹쳐요 ✗';
+          else if (key === 'done') cap.innerHTML = '정답: <b>다른 모양!</b> 어떻게 돌리고 뒤집어도 겹치지 않아요.';
+        }
+      }
+    });
+  }
+
+  /* --- Step 4 --- */
+  var S4 = { mode: 'outline', period: 0 };
+  function buildStep4() {
+    clearStepAnims();
+    var st = D.sets.C;
+    var stage = $('#stepStage');
+    var bigA = svgAtoms(st.lines[0].atoms, 'lay-a');
+    var bigB = svgAtoms(st.lines[1].atoms, 'lay-b');
+    var cards = '';
+    for (var i = 0; i < st.lines.length; i++) {
+      cards += '<div class="s4-card" data-i="' + i + '">' + svgAtoms(st.lines[i].atoms) + '<span class="s4-cap"></span></div>';
+    }
+    stage.innerHTML = '<div class="s4-wrap">' +
+      '<div class="s4-top">' +
+      '<div class="s4-big" id="s4big">' + bigA + bigB + '</div>' +
+      '<div class="s4-count"><div class="s4-num"><span id="s4num">4</span><small>가지</small></div><div class="s4-name" id="s4name">겉모양 기준<br>(1031·시험 표준)</div></div>' +
+      '</div>' +
+      '<div class="s4-cards" id="s4cards">' + cards + '</div>' +
+      '<div class="seg seg-2" id="s4toggle" style="width:100%;margin-top:0">' +
+      '<button class="seg-btn" data-b4="outline" aria-pressed="true">겉모양 기준<span class="seg-sub">테두리만 비교 · 4가지</span></button>' +
+      '<button class="seg-btn" data-b4="lines" aria-pressed="false">안쪽 칼선 기준<span class="seg-sub">이음선까지 구분 · 5가지</span></button>' +
+      '</div></div>';
+
+    $('#s4toggle').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-b4]'); if (!b) return;
+      S4.mode = b.getAttribute('data-b4');
+      layoutS4();
+    });
+    layoutS4(true);
+    // 큰 사다리꼴: 칼선 ①↔② 번갈아 보기
+    S4.period = 0;
+    stepInterval = setInterval(function () {
+      var big = $('#s4big'); if (!big) { clearInterval(stepInterval); return; }
+      S4.period++;
+      big.classList.toggle('show-b', S4.period % 2 === 1);
+    }, 1500);
+    var cap = $('#stepCap');
+    if (S4.mode === 'outline') cap.innerHTML = '겉모양 기준 <b>4가지</b> — 큰 사다리꼴은 안쪽 칼선만 다른 2가지가 <b>1가지로 합쳐져요!</b>';
+    else cap.innerHTML = '안쪽 칼선 기준 <b>5가지</b> — 사다리꼴 안쪽 칼선이 다른 2가지(①·②)를 따로 세요.';
+  }
+  function layoutS4(first) {
+    var cardsEl = $('#s4cards'); if (!cardsEl) return;
+    var els = Array.prototype.slice.call(cardsEl.children);
+    var mode = S4.mode;
+    $('#s4toggle').querySelectorAll('.seg-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-b4') === mode ? 'true' : 'false'); });
+    $('#s4num').textContent = (mode === 'outline') ? '4' : '5';
+    $('#s4name').innerHTML = (mode === 'outline') ? '겉모양 기준<br>(1031·시험 표준)' : '안쪽 칼선 기준<br>(이음선 구분)';
+    var marks = '①②③④⑤';
+    if (mode === 'lines') {
+      for (var i = 0; i < 5; i++) {
+        els[i].className = 's4-card';
+        els[i].style.left = (i * 19.6) + '%';
+        els[i].style.width = '18.6%';
+        els[i].style.zIndex = 1;
+        els[i].querySelector('.s4-cap').textContent = '칼선 ' + marks.charAt(i);
+      }
+    } else {
+      els[0].className = 's4-card merged';
+      els[0].style.left = '0%'; els[0].style.width = '23.5%'; els[0].style.zIndex = 2;
+      els[0].querySelector('.s4-cap').textContent = '겉모양 ① · 칼선 2가지';
+      els[1].className = 's4-card is-ghost';
+      els[1].style.left = '0%'; els[1].style.width = '23.5%'; els[1].style.zIndex = 1;
+      els[1].querySelector('.s4-cap').textContent = '';
+      for (var j = 2; j < 5; j++) {
+        els[j].className = 's4-card';
+        els[j].style.left = (25 + (j - 2) * 25.2) + '%';
+        els[j].style.width = '23.5%';
+        els[j].style.zIndex = 1;
+        els[j].querySelector('.s4-cap').textContent = '겉모양 ' + marks.charAt(j - 1);
+      }
+    }
+    var cap = $('#stepCap');
+    if (cap) {
+      if (mode === 'outline') cap.innerHTML = '겉모양 기준 <b>4가지</b> — 큰 사다리꼴은 안쪽 칼선만 다른 2가지가 <b>1가지로 합쳐져요!</b>';
+      else cap.innerHTML = '안쪽 칼선 기준 <b>5가지</b> — 사다리꼴 안쪽 칼선이 다른 2가지(①·②)를 따로 세요.';
+    }
+  }
+
+  /* ---------------- 8. Tab 3 : 도감 + 함정 Top 5 ---------------- */
+  function renderGChips() {
+    var wrap = $('#gChips');
+    wrap.innerHTML = SES.map(function (sid) {
+      var st = D.sets[sid];
+      var nm = (st.kind === 'sq' ? '정사각형 ' : '삼각형 ') + st.n + '조각';
+      var letter = sid.charAt(0) === 'A' ? ('A' + st.n) : sid;
+      return '<button class="chip' + (sid === S.gSet ? ' is-on' : '') + '" data-gset="' + sid + '" aria-pressed="' + (sid === S.gSet) + '"><span class="chip-id">' + letter + '</span><span class="chip-tx">' + nm + '</span><span class="chip-n">' + st.outlines.length + '</span></button>';
+    }).join('');
+  }
+  function renderGBasisUI() {
+    var st = D.sets[S.gSet];
+    $('#gBasisOutline').setAttribute('aria-pressed', S.gBasis === 'outline' ? 'true' : 'false');
+    $('#gBasisLines').setAttribute('aria-pressed', S.gBasis === 'lines' ? 'true' : 'false');
+    $('#gBasisOutlineSub').textContent = st.outlines.length + '가지' + (st.dual ? ' · 1031·시험 표준' : '');
+    $('#gBasisLinesSub').textContent = st.lines.length + '가지' + (st.dual ? ' · 이음선 구분' : '');
+    var note = $('#gBasisNote');
+    if (st.dual) {
+      note.innerHTML = st.id === 'C'
+        ? '겉모양은 같은데 안쪽 칼선만 다른 짝이 <b>1쌍</b> → 칼선 5가지가 겉모양 <b>4가지</b>로 합쳐져요.'
+        : '겉모양은 같은데 안쪽 칼선만 다른 짝이 <b>7쌍</b> → 칼선 21가지가 겉모양 <b>14가지</b>로 합쳐져요.';
+    } else if (st.kind === 'tri') {
+      note.textContent = '삼각형 2조각은 겉모양과 칼선 기준이 둘 다 3가지로 같아요.';
+    } else {
+      note.textContent = '정사각형 조각은 안쪽 칼선이 없어서 두 기준이 같아요.';
+    }
+  }
+  function renderGallery() {
+    renderGChips(); renderGBasisUI();
+    var st = D.sets[S.gSet];
+    var basis = S.gBasis;
+    var f = S.found[st.id];
+    var items = (basis === 'outline') ? st.outlines : st.lines;
+    var foundShown = 0;
+    var h = '';
+    items.forEach(function (it, i) {
+      var isFound = false, shapeHtml = '', badge = '';
+      if (basis === 'outline') {
+        var fm = it.members.filter(function (mi) { return f[st.lines[mi].lkey]; });
+        isFound = fm.length > 0;
+        if (isFound) foundShown++;
+        if (it.members.length > 1) badge = '<span class="g-badge' + (fm.length === it.members.length ? ' ok' : '') + '">칼선 ' + fm.length + '/' + it.members.length + '</span>';
+        if (isFound) shapeHtml = svgAtoms(st.lines[fm[0]].atoms);
+        else if (S.gHint) shapeHtml = svgPoly(it.poly, 'svg-ghost');
+        else shapeHtml = '<div class="g-q">?</div>';
+      } else {
+        isFound = !!f[it.lkey];
+        if (isFound) foundShown++;
+        if (isFound) shapeHtml = svgAtoms(it.atoms);
+        else if (S.gHint) shapeHtml = svgPoly(it.poly, 'svg-ghost');
+        else shapeHtml = '<div class="g-q">?</div>';
+      }
+      h += '<div class="g-card ' + (isFound ? 'found' : 'miss') + '">' +
+        '<span class="g-num">' + (i + 1) + '</span>' +
+        '<span class="g-check">' + (isFound ? '✅' : '') + '</span>' +
+        '<div class="g-shape">' + shapeHtml + '</div>' +
+        '<span class="g-name">' + (isFound ? '찾음' : (S.gHint ? '힌트 실루엣' : '아직')) + '</span>' + badge +
+        '</div>';
+    });
+    $('#gGrid').innerHTML = h;
+    $('#gSummary').innerHTML = st.name + ' · ' + (basis === 'outline' ? '겉모양 기준' : '안쪽 칼선 기준') +
+      ' — <b>' + items.length + '가지</b> 중 <b>' + foundShown + '가지</b> 찾음';
+    $('#gHintBtn').setAttribute('aria-pressed', S.gHint ? 'true' : 'false');
+  }
+  function gallerySet(sid) { S.gSet = sid; lsSet(K.prefGSet, sid); renderGallery(); }
+  function galleryBasis(b) { S.gBasis = b; lsSet(K.prefGBasis, b); renderGallery(); }
+
+  /* --- 함정 Top 5 --- */
+  function buildTraps() {
+    var T = D.traps;
+    var list = $('#trapList');
+    var trap4Svg = '<svg viewBox="0 0 2.5 2.05" aria-hidden="true" style="width:132px;height:110px">' +
+      '<rect x="0.62" y="0.28" width="1" height="1" fill="var(--p0)" fill-opacity=".35" stroke="var(--p0d)" stroke-width="0.05"/>' +
+      '<line x1="0.62" y1="0.28" x2="1.62" y2="1.28" stroke="var(--p1d)" stroke-width="0.07" stroke-dasharray="0.13 0.09"/>' +
+      '<text x="1.12" y="1.68" text-anchor="middle" font-size="0.25" font-weight="800" fill="var(--ink)">변 1</text>' +
+      '<text x="0.52" y="0.86" text-anchor="end" font-size="0.25" font-weight="800" fill="var(--ink)">1</text>' +
+      '<text x="1.7" y="0.68" font-size="0.25" font-weight="800" fill="var(--coral-ink)">√2</text>' +
+      '<text x="1.7" y="1.0" font-size="0.21" font-weight="800" fill="var(--coral-ink)">≈1.41</text>' +
+      '</svg>';
+
+    list.innerHTML =
+      '<div class="trap-card"><div class="trap-num">1</div><div><div class="trap-title">회전 착시 — “돌린 건 다른 모양?”</div><div class="trap-body">똑같은 모양을 <b>90° 돌려 놓으면</b> 달라 보여요. 90°씩 네 번 돌려 보고 <b>겹치면 하나</b>로 세요.</div></div>' +
+      '<div class="trap-demo">' + svgAtoms(T.t1.a_atoms) + svgAtoms(T.t1.b_atoms) +
+      '<span class="trap-txt">두 모양, 돌리면 겹칠까요?</span><button class="btn ghost sm" data-trap="t1">↻ 겹쳐 보기</button></div></div>' +
+
+      '<div class="trap-card"><div class="trap-num">2</div><div><div class="trap-title">뒤집기 착시 — “거울에 비친 건 다른 모양?”</div><div class="trap-body">좌우로 <b>뒤집으면(거울상)</b> 완전히 겹쳐요. 특히 삼각형 3조각 사다리꼴 ①·②가 대표 함정!</div></div>' +
+      '<div class="trap-demo">' + svgAtoms(T.t2.a_atoms) + svgAtoms(T.t2.b_atoms) +
+      '<span class="trap-txt">①·②는 좌우 뒤집기 짝이에요.</span><button class="btn ghost sm" data-trap="t2">⇄ 겹쳐 보기</button></div></div>' +
+
+      '<div class="trap-card"><div class="trap-num">3</div><div><div class="trap-title">겉모양 vs 안쪽 칼선 — 4가지? 5가지?</div><div class="trap-body">1031과 시험 문제는 <b>겉 테두리 모양</b>만 세요 → 직각이등변삼각형 3조각은 <b>4가지</b>. 같은 사다리꼴 안에 칼선이 다른 2가지가 들어 있어요. 아래를 번갈아 보세요!</div></div>' +
+      '<div class="trap-demo"><div id="t3shape" style="width:104px;height:104px;flex:none">' + svgAtoms(T.t3.a_atoms) + '</div>' +
+      '<span class="trap-txt">①칼선 ⇄ ②칼선 — 겉 테두리는 똑같아요.</span><button class="btn ghost sm" id="t3swap">① ⇄ ② 바꿔 보기</button></div></div>' +
+
+      '<div class="trap-card"><div class="trap-num">4</div><div><div class="trap-title">대각선 변 길이 실수 — 1과 √2를 헷갈리지 마요</div><div class="trap-body">삼각형의 <b>빗변은 √2(≈1.41)</b>라서 직각을 낀 변 1보다 길어요. 빗변 자리에는 빗변이 √2인 조각만, 변 자리에는 변이 1인 조각만 붙어요.</div></div>' +
+      '<div class="trap-demo">' + trap4Svg + '<span class="trap-txt">정사각형을 대각선으로 자르면 변 1 → 빗변 √2!</span></div></div>' +
+
+      '<div class="trap-card"><div class="trap-num">5</div><div><div class="trap-title">빠짐없이 세는 체계 — 순서를 정해요</div><div class="trap-body"><b>①</b> 기준 조각 고정 → <b>②</b> 빈 변마다 차례로 붙이기 → <b>③</b> 90°씩 돌려 보고 뒤집어 보기 → <b>④</b> 이미 찾은 모양과 겹치면 하나로 세기. 이 순서면 빠뜨리지 않아요!</div></div>' +
+      '<div class="trap-demo"><span class="trap-txt">긴 변·짧은 변 길이 순서로 정리하며 세면 더 빨라요.</span></div></div>';
+
+    $$('#trapList [data-trap]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('data-trap') === 't1') {
+          openMotionModal({
+            badge: '회전 착시', badgeCls: 'ok', title: '↻ 90° 돌리면 꼭 겹쳐요!',
+            msg: '똑같은 정사각형 4조각(T 모양)을 90° 돌린 것뿐이에요. <b>같은 모양 1가지</b>로 세요.',
+            kind: 'overlap', k: T.t1.k, targetAtoms: T.t1.a_atoms, sourceAtoms: T.t1.b_atoms, targetPoly: T.t1.a_poly,
+            legendA: '원래 모양', legendB: '90° 돌린 모양'
+          });
+        } else if (b.getAttribute('data-trap') === 't2') {
+          openMotionModal({
+            badge: '뒤집기 착시', badgeCls: 'ok', title: '⇄ 좌우로 뒤집으면 꼭 겹쳐요!',
+            msg: '겉 테두리가 완전히 같아요. 1031 기준으로는 <b>1가지</b>, 안쪽 칼선까지 세면 2가지예요.',
+            kind: 'overlap', k: 4, targetAtoms: T.t2.a_atoms, sourceAtoms: T.t2.b_atoms, targetPoly: T.t2.poly,
+            legendA: '칼선 ①', legendB: '칼선 ②'
+          });
+        }
+      });
+    });
+    var swap = $('#t3swap');
+    if (swap) {
+      var which = 0;
+      swap.addEventListener('click', function () {
+        which = 1 - which;
+        $('#t3shape').innerHTML = svgAtoms(which ? T.t3.b_atoms : T.t3.a_atoms);
+        swap.textContent = which ? '② → ① 로 바꾸기' : '① ⇄ ② 바꿔 보기';
+      });
+    }
+  }
+
+  /* ---------------- 9. Tab 4 : 퀴즈 & 스피드 ---------------- */
+  var BEST_KEY = { same: K.bestSame, impossible: K.bestImp, missing: K.bestMiss, speed: K.bestSpeed };
+  var QZ = { mode: 'same', round: [], idx: 0, score: 0, answered: false, done: false, speed: null, best: {}, inited: false };
+
+  function shuffle(arr) {
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function loadBests() {
+    QZ.best = {
+      same: Number(lsGet(K.bestSame, '0')) || 0,
+      impossible: Number(lsGet(K.bestImp, '0')) || 0,
+      missing: Number(lsGet(K.bestMiss, '0')) || 0,
+      speed: Number(lsGet(K.bestSpeed, '0')) || 0
+    };
+  }
+
+  function quizStart(mode) {
+    stopSpeed();
+    QZ.mode = mode; S.quizMode = mode;
+    $$('#quizModes .seg-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.qmode === mode ? 'true' : 'false'); });
+    QZ.answered = false; QZ.done = false; QZ.idx = 0; QZ.score = 0; QZ.round = [];
+    if (mode === 'speed') { startSpeed(); return; }
+    var bankKey = mode === 'same' ? 'same' : (mode === 'impossible' ? 'impossible' : 'missing');
+    var n = mode === 'missing' ? 8 : 10;
+    QZ.round = shuffle(D.quiz[bankKey]).slice(0, n);
+    renderQuiz();
+  }
+
+  function updateQuizStat() {
+    if (QZ.mode === 'speed') return;
+    $('#qStat').innerHTML = '문제 <b>' + (QZ.idx + 1) + '</b> / ' + QZ.round.length + ' · 맞힌 개수 <b>' + QZ.score + '</b> · 최고 기록 <b>' + QZ.best[QZ.mode] + '</b>';
+  }
+
+  function renderQuiz() {
+    var card = $('#quizCard');
+    if (QZ.mode === 'speed') return;
+    if (QZ.done) {
+      $('#qStat').innerHTML = '최고 기록 <b>' + QZ.best[QZ.mode] + '</b> / ' + QZ.round.length;
+      var nm = { same: '같은 모양일까?', impossible: '만들 수 없는 모양', missing: '빠진 모양 찾기' }[QZ.mode];
+      var n = QZ.round.length, sc = QZ.score;
+      card.innerHTML = '<div class="q-done"><div style="font-size:44px">🏆</div><div class="qq">' + nm + ' 결과</div>' +
+        '<div class="big-num">' + sc + ' / ' + n + '</div>' +
+        '<p>' + (sc === n ? '완벽해요! 모두 맞혔어요!' : (sc >= n - 2 ? '아주 잘했어요! 거의 다 맞혔어요.' : '한 번 더 도전해 보면 더 잘할 수 있어요!')) + '</p>' +
+        '<p>최고 기록: ' + QZ.best[QZ.mode] + ' / ' + n + '</p>' +
+        '<div class="q-actions"><button class="btn primary" id="qRetry">↻ 다시 도전</button><button class="btn ghost" id="qOther">다른 퀴즈 고르기</button></div></div>';
+      $('#qRetry').addEventListener('click', function () { quizStart(QZ.mode); });
+      $('#qOther').addEventListener('click', function () { try { window.scrollTo(0, 0); } catch (e) { } });
+      return;
+    }
+    updateQuizStat();
+    var q = QZ.round[QZ.idx];
+    var h = '';
+    if (QZ.mode === 'same') {
+      h = '<div class="qhead"><span class="qidx">' + (QZ.idx + 1) + '</span><span class="qq">두 모양은 같은 모양일까요?</span></div>' +
+        '<p class="qsub">90°씩 돌려 보거나 뒤집었을 때 완전히 겹치면 “같아요”!</p>' +
+        '<div class="qshapes">' +
+        '<div class="qshape"><div class="qs-svg">' + svgPoly(q.a, 'svg-quiz-a') + '</div><span class="qs-lab"><b>A</b> 모양</span></div>' +
+        '<span class="q-vs">?</span>' +
+        '<div class="qshape"><div class="qs-svg">' + svgPoly(q.b, 'svg-quiz-b') + '</div><span class="qs-lab"><b>B</b> 모양</span></div>' +
+        '</div>' +
+        '<div class="qopts">' +
+        '<button class="qopt" data-opt="same"><span class="qo-key">○</span><span class="qo-txt">같아요 (겹쳐요)</span></button>' +
+        '<button class="qopt" data-opt="diff"><span class="qo-key">✕</span><span class="qo-txt">달라요 (안 겹쳐요)</span></button>' +
+        '</div><div class="qfb" id="qFb"></div><div class="q-actions" id="qActions"></div>';
+    } else if (QZ.mode === 'impossible') {
+      var marks = '가나다라';
+      h = '<div class="qhead"><span class="qidx">' + (QZ.idx + 1) + '</span><span class="qq">' + q.q + '</span></div>' +
+        '<p class="qsub">' + q.sub + '</p>' +
+        '<div class="qopts opts-shape">';
+      q.opts.forEach(function (o, i) {
+        h += '<button class="qopt" data-i="' + i + '"><span class="qo-key">' + marks.charAt(i) + '</span><div class="qo-svg">' + svgPoly(o.poly, 'svg-opt') + '</div></button>';
+      });
+      h += '</div><div class="qfb" id="qFb"></div><div class="q-actions" id="qActions"></div>';
+    } else {
+      var marks2 = '가나다라';
+      h = '<div class="qhead"><span class="qidx">' + (QZ.idx + 1) + '</span><span class="qq">' + q.q + '</span></div>' +
+        '<p class="qsub">' + q.sub + '</p>' +
+        '<div class="qshapes small">';
+      q.shown.forEach(function (s) {
+        h += '<div class="qshape"><div class="qs-svg">' + (s.atoms ? svgAtoms(s.atoms) : svgPoly(s.poly, 'svg-sil')) + '</div></div>';
+      });
+      h += '</div><div class="qopts opts-shape">';
+      q.opts.forEach(function (o, i) {
+        h += '<button class="qopt" data-i="' + i + '"><span class="qo-key">' + marks2.charAt(i) + '</span><div class="qo-svg">' + (o.atoms ? svgAtoms(o.atoms) : svgPoly(o.poly, 'svg-opt')) + '</div></button>';
+      });
+      h += '</div><div class="qfb" id="qFb"></div><div class="q-actions" id="qActions"></div>';
+    }
+    card.innerHTML = h;
+    QZ.answered = false;
+    wireQuizCard(q);
+  }
+
+  function wireQuizCard(q) {
+    $$('#quizCard .qopt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (QZ.answered) return;
+        if (QZ.mode === 'same') finishAnswer(btn.dataset.opt === q.ans, btn, q);
+        else finishAnswer(Number(btn.dataset.i) === q.ans, btn, q);
+      });
+    });
+  }
+
+  function finishAnswer(ok, btn, q) {
+    QZ.answered = true;
+    if (ok) QZ.score++;
+    var opts = $$('#quizCard .qopt');
+    if (QZ.mode === 'same') {
+      btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+      opts.forEach(function (o) { o.disabled = true; });
+    } else {
+      opts.forEach(function (o, i) {
+        o.disabled = true;
+        if (i === q.ans) o.classList.add('is-correct');
+        else if (o === btn) o.classList.add('is-wrong');
+      });
+    }
+    var fb = $('#qFb');
+    fb.classList.add('show', ok ? 'ok' : 'bad');
+    var msg = ok ? '🎉 정답!' : '아쉬워요!';
+    var why = '';
+    if (QZ.mode === 'same') {
+      why = q.ans === 'same'
+        ? '두 모양은 돌리거나 뒤집으면 완전히 겹쳐요 → <b>같은 모양 1가지!</b>'
+        : '어떻게 돌리고 뒤집어도 겹치지 않아요 → <b>서로 다른 모양!</b>';
+    } else if (QZ.mode === 'impossible') {
+      why = '정답은 <b>' + '가나다라'.charAt(q.ans) + '</b>! ' + q.why;
+    } else {
+      why = q.why;
+    }
+    fb.innerHTML = '<div>' + msg + ' ' + why + '</div><div class="qfb-row" id="qfbRow"></div>';
+    var row = $('#qfbRow');
+    var isLast = (QZ.idx === QZ.round.length - 1);
+    var nextLabel = isLast ? '결과 보기 →' : '다음 문제 →';
+    if (QZ.mode === 'same') {
+      row.innerHTML = '<button class="btn ghost sm" id="qReplay">🎬 겹쳐 보기</button><button class="btn primary sm" id="qNext">' + nextLabel + '</button>';
+      $('#qReplay').addEventListener('click', function () { replaySame(q); });
+    } else {
+      row.innerHTML = '<button class="btn primary sm" id="qNext">' + nextLabel + '</button>';
+    }
+    $('#qNext').addEventListener('click', nextQuizQuestion);
+    updateQuizStat();
+  }
+
+  function nextQuizQuestion() {
+    if (QZ.idx >= QZ.round.length - 1) {
+      QZ.done = true;
+      if (QZ.score > (QZ.best[QZ.mode] || 0)) {
+        QZ.best[QZ.mode] = QZ.score;
+        lsSet(BEST_KEY[QZ.mode], QZ.score);
+      }
+      renderQuiz();
+      return;
+    }
+    QZ.idx++;
+    renderQuiz();
+  }
+
+  function replaySame(q) {
+    var k = findMap(edgesFromPoly(q.a), edgesFromPoly(q.b));
+    if (q.ans === 'same') {
+      openMotionModal({
+        badge: '같은 모양', badgeCls: 'ok', title: k === 0 ? '그대로 겹쳐요!' : (kLabel(k) + ' → 딱 겹쳐요!'),
+        msg: '두 모양은 <b>같은 모양 1가지</b>예요.', kind: 'overlap', k: (k < 0 ? 0 : k),
+        targetPoly: q.a, sourcePoly: q.b, legendA: 'A 모양', legendB: 'B 모양'
+      });
+    } else {
+      openMotionModal({
+        badge: '다른 모양', badgeCls: 'bad', title: '8가지 방법 모두 안 겹쳐요!',
+        msg: '어떻게 돌리고 뒤집어도 겹치지 않아요 → <b>서로 다른 모양</b>이에요.', kind: 'try',
+        targetPoly: q.a, sourcePoly: q.b, legendA: 'A 모양', legendB: 'B 모양'
+      });
+    }
+  }
+
+  /* --- 스피드 60초 --- */
+  function startSpeed() {
+    QZ.speed = { order: shuffle(D.quiz.speed.slice()), qi: -1, q: null, score: 0, streak: 0, endAt: performance.now() + 60000, timer: null, answered: false };
+    QZ.round = []; QZ.idx = 0; QZ.score = 0; QZ.done = false; QZ.answered = false;
+    $('#qStat').innerHTML = '⏱ 60초 동안 “같은 모양일까?”를 최대한 많이 맞혀 보세요! · 최고 기록 <b>' + QZ.best.speed + '</b>';
+    nextSpeedQuestion();
+    QZ.speed.timer = setInterval(speedTick, 100);
+    speedTick();
+  }
+  function speedTick() {
+    var sp = QZ.speed; if (!sp) return;
+    var left = Math.max(0, sp.endAt - performance.now());
+    var bar = $('#spBar'), tl = $('#spLeft');
+    if (bar) bar.style.width = (left / 60000 * 100) + '%';
+    if (tl) tl.textContent = (left / 1000).toFixed(1) + '초';
+    if (left <= 0) endSpeed();
+  }
+  function nextSpeedQuestion() {
+    var sp = QZ.speed; if (!sp) return;
+    sp.qi++;
+    if (sp.qi >= sp.order.length) { sp.order = shuffle(D.quiz.speed.slice()); sp.qi = 0; }
+    var q = sp.order[sp.qi];
+    sp.q = q; sp.answered = false;
+    $('#quizCard').innerHTML =
+      '<div class="speed-hud"><span>⏱ <b id="spLeft">60.0초</b></span><span>점수 <b id="spScore">' + sp.score + '</b></span><span>연속 <b id="spStreak">' + sp.streak + '</b></span></div>' +
+      '<div class="speed-bar"><i id="spBar" style="width:100%"></i></div>' +
+      '<div class="qshapes">' +
+      '<div class="qshape"><div class="qs-svg">' + svgPoly(q.a, 'svg-quiz-a') + '</div><span class="qs-lab"><b>A</b> 모양</span></div>' +
+      '<span class="q-vs">?</span>' +
+      '<div class="qshape"><div class="qs-svg">' + svgPoly(q.b, 'svg-quiz-b') + '</div><span class="qs-lab"><b>B</b> 모양</span></div>' +
+      '</div>' +
+      '<div class="qopts"><button class="qopt" data-s="same"><span class="qo-key">○</span><span class="qo-txt">같아요</span></button><button class="qopt" data-s="diff"><span class="qo-key">✕</span><span class="qo-txt">달라요</span></button></div>';
+    $$('#quizCard .qopt').forEach(function (btn) {
+      btn.addEventListener('click', function () { answerSpeed(btn.dataset.s, btn); });
+    });
+  }
+  function answerSpeed(choice, btn) {
+    var sp = QZ.speed; if (!sp || sp.answered) return;
+    sp.answered = true;
+    var ok = choice === sp.q.ans;
+    if (ok) { sp.score++; sp.streak++; } else { sp.streak = 0; }
+    btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+    var sc = $('#spScore'), st = $('#spStreak');
+    if (sc) sc.textContent = sp.score; if (st) st.textContent = sp.streak;
+    $$('#quizCard .qopt').forEach(function (o) { o.disabled = true; });
+    setTimeout(function () { if (QZ.speed === sp) nextSpeedQuestion(); }, 230);
+  }
+  function endSpeed() {
+    var sp = QZ.speed; if (!sp) return;
+    clearInterval(sp.timer); sp.timer = null;
+    var prev = QZ.best.speed || 0;
+    if (sp.score > prev) { QZ.best.speed = sp.score; lsSet(K.bestSpeed, sp.score); }
+    QZ.speed = null;
+    $('#qStat').innerHTML = '⏱ 스피드 60초 — 최고 기록 <b>' + QZ.best.speed + '</b>문제';
+    $('#quizCard').innerHTML = '<div class="q-done"><div style="font-size:44px">⏱</div><div class="qq">스피드 60초 결과</div>' +
+      '<div class="big-num">' + sp.score + '문제</div>' +
+      '<p>최고 기록: ' + QZ.best.speed + '문제' + (sp.score > prev ? ' 🎉 신기록!' : '') + '</p>' +
+      '<div class="q-actions"><button class="btn primary" id="spRetry">↻ 다시 도전</button></div></div>';
+    $('#spRetry').addEventListener('click', function () { quizStart('speed'); });
+  }
+  function stopSpeed() { if (QZ.speed) { clearInterval(QZ.speed.timer); QZ.speed = null; } }
+
+  /* ---------------- 10. 초기화 ---------------- */
+  function init() {
+    initTheme();
+    loadBests();
+
+    // 저장된 환경 설정
+    var ps = lsGet(K.prefSet, 'C'); if (!D.sets[ps]) ps = 'C';
+    var pb = lsGet(K.prefBasis, 'outline'); if (pb !== 'outline' && pb !== 'lines') pb = 'outline';
+    var pg = lsGet(K.prefGSet, ps); if (!D.sets[pg]) pg = ps;
+    var pgb = lsGet(K.prefGBasis, pb); if (pgb !== 'outline' && pgb !== 'lines') pgb = pb;
+    S.basis = pb; S.gBasis = pgb; S.gSet = pg;
+    S.gHint = lsGet(K.prefHint, '') === '1';
+    BOARD.set = ps;
+    BOARD.pieces = initialPieces(ps);
+    BOARD.sel = 0;
+
+    // 탭
+    $$('.tab').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.dataset.tab); }); });
+    $('#themeBtn').addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      S.theme = next; lsSet(K.prefTheme, next); applyTheme(next);
+    });
+
+    // Tab1
+    $('#stepbar').addEventListener('click', function (e) {
+      var b = e.target.closest('.step-btn'); if (!b) return;
+      gotoStep(Number(b.dataset.step));
+    });
+    $('#stepPrev').addEventListener('click', function () { if (S.step > 1) gotoStep(S.step - 1); });
+    $('#stepNext').addEventListener('click', function () {
+      if (S.step < 4) gotoStep(S.step + 1);
+      else { setBoardSet('C'); switchTab('t2'); }
+    });
+    $('#stepReplay').addEventListener('click', function () { buildStepStage(S.step); });
+
+    // Tab2
+    $('#setChips').addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      setBoardSet(b.dataset.set);
+    });
+    $('#basisWrap').addEventListener('click', function (e) {
+      var b = e.target.closest('.seg-btn'); if (!b) return;
+      setBasis(b.getAttribute('data-basis'));
+    });
+    $('#rotBtn').addEventListener('click', rotateSel);
+    $('#flipBtn').addEventListener('click', flipSel);
+    $('#regBtn').addEventListener('click', registerShape);
+    $('#resetBtn').addEventListener('click', function () { BOARD.pieces = initialPieces(BOARD.set); BOARD.sel = 0; afterBoardChange(); });
+    $$('.pad-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = b.dataset.move;
+        if (m === 'up') moveSel(0, -1);
+        else if (m === 'down') moveSel(0, 1);
+        else if (m === 'left') moveSel(-1, 0);
+        else moveSel(1, 0);
+      });
+    });
+    var svg = $('#boardSvg');
+    svg.addEventListener('pointerdown', onBoardDown);
+    svg.addEventListener('pointermove', onBoardMove);
+    svg.addEventListener('pointerup', onBoardUp);
+    svg.addEventListener('pointercancel', onBoardUp);
+
+    // Tab3
+    $('#gChips').addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      gallerySet(b.dataset.gset);
+    });
+    $('#gBasisWrap').addEventListener('click', function (e) {
+      var b = e.target.closest('.seg-btn'); if (!b) return;
+      galleryBasis(b.getAttribute('data-basis'));
+    });
+    $('#gHintBtn').addEventListener('click', function () {
+      S.gHint = !S.gHint; lsSet(K.prefHint, S.gHint ? '1' : '0');
+      renderGallery();
+    });
+
+    // Tab4
+    $('#quizModes').addEventListener('click', function (e) {
+      var b = e.target.closest('.seg-btn'); if (!b) return;
+      quizStart(b.dataset.qmode);
+    });
+
+    // 모달
+    $('#mmClose').addEventListener('click', closeMotionModal);
+    $('#motionModal').addEventListener('click', function (e) { if (e.target === $('#motionModal')) closeMotionModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#motionModal').hidden) closeMotionModal(); });
+
+    buildTraps();
+    renderSetChips();
+    renderBasisUI();
+    renderBoard();
+    refreshBoardUI();
+    gotoStep(1);
+
+    // 화면 크기·방향이 바뀌면 작업판 크기 다시 맞춤
+    window.addEventListener('resize', fitBoard);
+    window.addEventListener('orientationchange', function () { setTimeout(fitBoard, 120); });
+    if (window.visualViewport) { try { window.visualViewport.addEventListener('resize', fitBoard); } catch (e) { } }
+    if (document.fonts && document.fonts.ready) { try { document.fonts.ready.then(fitBoard); } catch (e) { } }
+  }
+
+  /* ---------------- 11. 검증용 노출 ---------------- */
+  window.SCM = {
+    D: D, S: S, BOARD: BOARD, QZ: QZ,
+    canonAtoms: canonAtoms, transformAtoms: transformAtoms, lkeyOf: lkeyOf, boundaryEdges: boundaryEdges,
+    okeyOfEdges: okeyOfEdges, findMap: findMap, decompose: decompose, kLabel: kLabel,
+    edgesFromPoly: edgesFromPoly, atomVerts: atomVerts, evaluateBoard: evaluateBoard, classify: classify,
+    switchTab: switchTab, gotoStep: gotoStep, setBoardSet: setBoardSet, setBasis: setBasis,
+    registerShape: registerShape, openMotionModal: openMotionModal, closeMotionModal: closeMotionModal,
+    gallerySet: gallerySet, galleryBasis: galleryBasis, renderGallery: renderGallery,
+    quizStart: quizStart, quizAnswerSame: function (choice) {
+      var q = QZ.round[QZ.idx];
+      var btn = document.querySelector('#quizCard .qopt[data-opt="' + choice + '"]');
+      if (btn) btn.click();
+    },
+    place: function (list) {
+      BOARD.pieces = list.map(function (p) { return p.k === 'S' ? { k: 'S', i: p.i, j: p.j } : { k: 'T', i: p.i, j: p.j, c: p.c }; });
+      BOARD.sel = 0;
+      afterBoardChange();
+    },
+    getStepStage: function () { return $('#stepStage').innerHTML; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
